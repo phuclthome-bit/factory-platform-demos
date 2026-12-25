@@ -108,7 +108,7 @@ Publish: push to GitHub, Settings → Pages → Source: *GitHub Actions* (workfl
 - [Feature notes: automatic notifications, face-recognition trial, 3D and assembly tools](docs/features.md)
 
 ## Not included on purpose
-The full back ends, databases, bot, and per-hub front ends contain company data models and rules. Only the two self-contained demos above are published. More hubs can be added the same way (a fetch shim with synthetic data), see `NOTICE.md`.
+The real back ends, databases and bot code contain company data models and rules, so they are not published.
 
-## Before publishing
-Read `NOTICE.md`: confirm with the employer that publishing is allowed, and choose a licence (none is set, so by default all rights are reserved).
+## Copyright
+All rights reserved. See `NOTICE.md`.
