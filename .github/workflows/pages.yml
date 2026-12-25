@@ -1,0 +1,22 @@
+name: Deploy demos to GitHub Pages
+on:
+  push:
+    paths: ['site.txz.*']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat site.txz.* > /tmp/site.txz
+          echo "7b4079ab7b905a224ab0c1d1a93efe1665412f48e5b4dceac6f0dc3be4160746  /tmp/site.txz" | sha256sum -c
+          tar xJf /tmp/site.txz
+          git rm -q --cached site.txz.*
+          rm site.txz.*
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Factory platform demos (synthetic data)"
+          git push
