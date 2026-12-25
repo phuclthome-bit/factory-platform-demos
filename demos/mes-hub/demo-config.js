@@ -1,0 +1,5 @@
+window.DEMO = {api: '/mes-api', dataUrl: '/__BASE__/demos/mes-hub/demo-data.json', imgRe: /\/uploads\//,
+  route: function (d, path, qs) { var q = []; qs.forEach(function (v, k) { if (k !== 't' && k !== '_') q.push(k + '=' + encodeURIComponent(v)); }); var key = path + (q.length ? '?' + q.join('&') : ''); if (d[key] !== undefined) return d[key]; if (d[path] !== undefined) return d[path]; return undefined; },
+  write: function (m, p) { if (/auth\/login/.test(p)) return {status: 'success', token: 'demo.token', data: {id: 1, employee_code: 'E001', full_name: 'Demo Manager', role: 'Manager', department: null, line: null}}; return {ok: true, demo: true}; },
+  fallback: function (path) { if (/\/(notes|workers)$/.test(path)) return {status: 'success', data: []}; return undefined; } };
+(function(){ function WS(){ this.readyState = 3; } WS.prototype = { close: function(){}, send: function(){}, addEventListener: function(){}, removeEventListener: function(){} }; WS.CONNECTING=0; WS.OPEN=1; WS.CLOSING=2; WS.CLOSED=3; try { window.WebSocket = WS; } catch (e) {} })();

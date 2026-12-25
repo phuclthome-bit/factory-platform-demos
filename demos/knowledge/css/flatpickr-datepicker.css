@@ -1,0 +1,208 @@
+/**
+ * css/flatpickr-datepicker.css
+ * Flatpickr calendar widget overrides (layout, colors, sizing).
+ * Part of the Acme Knowledge Portal — split from the original monolithic index.html.
+ */
+        /* ---------------- TÙY CHỈNH GIAO DIỆN FLATPICKR (CHƯẨN HÓA KHÔNG BỊ TRÀN/XÉN) ---------------- */
+        .flatpickr-calendar {
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.25) !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 14px !important;
+            padding: 12px 10px 10px 10px !important;
+            font-family: 'Inter', sans-serif;
+            z-index: 999999 !important;
+            width: 320px !important;
+            min-width: 320px !important;
+            max-width: 320px !important;
+            box-sizing: border-box !important;
+        }
+
+        .flatpickr-months {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+            margin-bottom: 8px !important;
+            position: relative !important;
+            height: auto !important;
+        }
+
+        .flatpickr-months .flatpickr-prev-month,
+        .flatpickr-months .flatpickr-next-month {
+            position: absolute !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            padding: 6px !important;
+            z-index: 10 !important;
+            color: #475569 !important;
+            height: auto !important;
+            width: auto !important;
+        }
+
+        .flatpickr-months .flatpickr-prev-month {
+            left: 4px !important;
+        }
+
+        .flatpickr-months .flatpickr-next-month {
+            right: 4px !important;
+        }
+
+        .flatpickr-current-month {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 6px !important;
+            width: calc(100% - 68px) !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
+            left: auto !important;
+            box-sizing: border-box !important;
+            font-size: 13px !important;
+            height: auto !important;
+        }
+
+        .flatpickr-current-month .flatpickr-monthDropdown-months {
+            flex: 1 1 auto !important;
+            width: auto !important;
+            min-width: 115px !important;
+            margin: 0 !important;
+            background: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 6px !important;
+            padding: 4px 6px !important;
+            font-weight: bold !important;
+            color: #0f172a !important;
+            font-size: 13px !important;
+        }
+
+        .flatpickr-current-month .numInputWrapper {
+            flex: 0 0 76px !important;
+            width: 76px !important;
+            min-width: 76px !important;
+            background: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 6px !important;
+            margin: 0 !important;
+        }
+
+        .flatpickr-current-month .numInputWrapper input.cur-year {
+            width: 100% !important;
+            padding: 4px 6px !important;
+            font-weight: bold !important;
+            color: #0f172a !important;
+            font-size: 13px !important;
+            box-sizing: border-box !important;
+        }
+
+        .flatpickr-current-month .numInputWrapper:hover {
+            border-color: #0055b8 !important;
+        }
+
+        .flatpickr-innerContainer,
+        .flatpickr-rContainer,
+        .flatpickr-weekdays,
+        .flatpickr-days,
+        .dayContainer {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            overflow: visible !important;
+        }
+
+        .flatpickr-weekdays {
+            height: 28px !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .flatpickr-weekdaycontainer {
+            display: flex !important;
+            width: 100% !important;
+            justify-content: space-between !important;
+        }
+
+        span.flatpickr-weekday {
+            flex: 1 1 0% !important;
+            text-align: center !important;
+            font-weight: 800 !important;
+            color: #64748b !important;
+            font-size: 12px !important;
+            line-height: 28px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .dayContainer {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            justify-content: space-around !important;
+            padding: 4px 0 !important;
+        }
+
+        .flatpickr-day {
+            flex: 0 0 14.2857% !important;
+            max-width: 14.2857% !important;
+            height: 36px !important;
+            line-height: 36px !important;
+            margin: 1px 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            font-size: 13px !important;
+            box-sizing: border-box !important;
+            border: 1px solid transparent !important;
+        }
+
+        .flatpickr-day.selected,
+        .flatpickr-day.startRange,
+        .flatpickr-day.endRange {
+            background: #0055b8 !important;
+            border-color: #0055b8 !important;
+            color: #ffffff !important;
+            font-weight: bold !important;
+        }
+
+        /* Ngày hôm nay: viền xanh + nền nhạt + chấm nhỏ — rule .flatpickr-day phía trên ép border trong suốt
+           (!important) nên phải ghi đè lại tường minh, nếu không không thấy được hôm nay là ngày nào. */
+        .flatpickr-day.today:not(.selected):not(.startRange):not(.endRange) {
+            border-color: #0055b8 !important;
+            background: #eaf2fc !important;
+            color: #0055b8 !important;
+            font-weight: 800 !important;
+            position: relative !important;
+        }
+        .flatpickr-day.today:not(.selected):not(.startRange):not(.endRange)::after {
+            content: '' !important;
+            position: absolute !important;
+            bottom: 3px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 4px !important;
+            height: 4px !important;
+            border-radius: 50% !important;
+            background: #0055b8 !important;
+        }
+        .flatpickr-day.today.selected::after {
+            content: '' !important;
+            position: absolute !important;
+            bottom: 3px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 4px !important;
+            height: 4px !important;
+            border-radius: 50% !important;
+            background: #ffffff !important;
+        }
+        .flatpickr-day.today.flatpickr-disabled,
+        .flatpickr-day.today.prevMonthDay,
+        .flatpickr-day.today.nextMonthDay { opacity: .6; }
+
+        .flatpickr-day:hover:not(.selected):not(.startRange):not(.endRange):not(.flatpickr-disabled) {
+            background: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+        }
+

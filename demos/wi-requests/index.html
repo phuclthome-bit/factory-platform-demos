@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yêu cầu WI — Acme Marine Knowledge</title>
+<link rel="icon" type="image/jpeg" href="assets/logo.png">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Cùng ngôn ngữ thiết kế với trang Acme Marine Knowledge: đầu trang xanh navy, chữ cyan, nút kính mờ, thẻ trắng bo tròn, nhấn xanh dương / hổ phách */
+  :root{
+    --navy:#0b1220; --navy2:#14213d; --ink:#0f172a; --text:#1e293b; --muted:#64748b; --line:#e2e8f0; --line2:#cbd5e1;
+    --bg:#e9eff7; --panel:#ffffff; --soft:#f1f5f9;
+    --blue:#2563eb; --blue-d:#1d4ed8; --blue-soft:#eaf0fe; --cyan:#0891b2; --cyan-l:#7dd3fc; --amber:#d97706; --amber-soft:#fffbeb; --ok:#059669; --ok-soft:#ecfdf5; --bad:#dc2626; --bad-soft:#fee2e2; --violet:#6d28d9; --violet-soft:#f1ecfe;
+    --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px -14px rgba(15,23,42,.22);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;background:radial-gradient(900px 420px at 10% -6%,rgba(37,99,235,.13),transparent 62%),radial-gradient(900px 420px at 96% -10%,rgba(8,145,178,.13),transparent 60%),var(--bg);background-attachment:fixed}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline;text-underline-offset:3px}
+  button,input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  [hidden]{display:none!important}
+  .wrap{max-width:1560px;margin:0 auto;padding:16px 20px 56px}
+  /* ── đầu trang ── */
+  .hd{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:22px;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 14px 34px -16px rgba(11,18,32,.7);border:1px solid rgba(255,255,255,.08)}
+  .gbtn{display:inline-flex;align-items:center;gap:7px;color:#e2e8f0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 13px;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
+  .gbtn:hover{background:rgba(255,255,255,.16);text-decoration:none}
+  .hd .logo{height:34px;background:#fff;border-radius:7px;padding:3px 7px;display:block}
+  .hd .ttl{min-width:0}
+  .hd .ttl small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#94a3b8}
+  .hd h1{margin:2px 0 0;font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-l);line-height:1.1}
+  .hd .sub{font-size:12.5px;color:#cbd5e1;margin-top:3px}
+  .grow{flex:1}
+  .lang{display:inline-flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px;gap:2px}
+  .lang button{border:0;background:transparent;color:#cbd5e1;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
+  .lang button.on{background:#fff;color:var(--ink)}
+  .me{display:flex;align-items:center;gap:10px;padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
+  .avatar{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;flex:none;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;font-size:13px;font-weight:700}
+  .me .nm{color:#fff;font-weight:600;font-size:13.5px;line-height:1.2} .me .rl{font-size:11px;color:var(--cyan-l);margin-top:2px}
+  .me a{color:#94a3b8;font-size:12px;margin-left:4px} .me a:hover{color:#fff}
+  /* ── tab ── */
+  .tabs{display:flex;gap:6px;align-items:center;margin:18px 0 18px;flex-wrap:wrap}
+  .tab{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:rgba(255,255,255,.7);color:var(--text);padding:9px 18px;border-radius:12px;font-weight:600;font-size:13.5px;cursor:pointer;transition:all .15s}
+  .tab:hover{background:#fff;border-color:var(--blue)}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:var(--shadow)}
+  .tab.cta{background:linear-gradient(135deg,var(--blue),var(--blue-d));border-color:transparent;color:#fff}
+  .tab.cta:hover{filter:brightness(1.08)}
+  .tab.cta.on{box-shadow:0 0 0 3px rgba(37,99,235,.3),var(--shadow)}
+  .tab .n{background:rgba(100,116,139,.15);border-radius:999px;padding:0 8px;font-size:11px;font-weight:700} .tab.on .n{background:rgba(255,255,255,.2)}
+  /* ── nút / ô nhập ── */
+  .btn{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:8px 16px;cursor:pointer;color:var(--text);font-size:13px;font-weight:600;transition:all .15s}
+  .btn:hover{border-color:var(--blue);color:var(--blue-d)}
+  .btn.pri{background:linear-gradient(135deg,var(--blue),var(--blue-d));border-color:transparent;color:#fff;box-shadow:0 8px 20px -10px rgba(37,99,235,.8)}
+  .btn.pri:hover{filter:brightness(1.08);color:#fff}
+  .btn.danger{border-color:#fca5a5;color:var(--bad)} .btn.danger:hover{background:var(--bad-soft);color:var(--bad)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;padding:6px 14px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:12.5px;font-weight:600}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.15)}
+  .fld{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:9px 13px;min-width:0;width:100%}
+  .fld:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  textarea.fld{resize:vertical}
+  .note{font-size:12px;color:var(--muted)}
+  .err{color:var(--bad);font-size:13px;margin-top:12px;min-height:18px}
+  .card-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+  /* ── đăng nhập ── */
+  .login{max-width:440px;margin:64px auto;padding:34px 32px 30px}
+  .login .lg-logo{height:36px;display:block;margin:0 0 18px}
+  .login h2{margin:0 0 6px;font-size:24px;font-weight:700;color:var(--ink)} .login p{margin:0 0 20px;color:var(--muted);font-size:13px}
+  .msbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border:1px solid var(--line2);background:#fff;border-radius:12px;font-weight:600;cursor:pointer}
+  .msbtn:hover{border-color:var(--blue);background:var(--blue-soft)}
+  /* ── thống kê ── */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+  .stat{padding:13px 16px;position:relative;overflow:hidden}
+  .stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc,var(--blue))}
+  .stat .l{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-size:28px;font-weight:700;line-height:1.2;margin-top:3px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .stat .v small{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .toolbar .fld{width:auto}
+  /* ── kanban ── */
+  .board{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:14px;overflow-x:auto;padding:2px 2px 10px;align-items:start}
+  .col{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:18px;min-height:150px;max-height:calc(100vh - 360px);display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .col h3{margin:0;padding:12px 14px;min-height:62px;flex:none;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:9px;background:#fff;border-bottom:3px solid var(--cc)}
+  .col h3 i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+  .col h3 .cnt{margin-left:auto;background:var(--soft);border-radius:999px;padding:0 9px;font-size:11px;color:var(--muted)}
+  .cards{padding:10px;display:flex;flex-direction:column;gap:9px;flex:1;overflow-y:auto}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;cursor:pointer;text-align:left;width:100%;flex:none;transition:transform .15s,box-shadow .15s,border-color .15s}
+  .card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .card.cid{border-left:4px solid var(--violet)}
+  .card.ret{background:#fff1f2;border-color:#fda4af;border-left:5px solid #e11d48;box-shadow:0 0 0 2px rgba(225,29,72,.10)}
+  .card.ret .pill.urg{background:#e11d48;border-color:#e11d48;color:#fff}
+  .card.flash{animation:flash 4s ease-out}
+  @keyframes flash{0%{box-shadow:0 0 0 3px var(--blue)}100%{box-shadow:0 0 0 0 transparent}}
+  .card .top{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin-bottom:4px}
+  .card .id{font-weight:800;color:var(--blue-d);letter-spacing:.05em}
+  .card .sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.35;font-size:13.5px;color:var(--ink)}
+  .card .meta{margin-top:8px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center}
+  .card .who{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .av2,.avatar{background-size:cover;background-position:center}
+  .av2{width:20px;height:20px;border-radius:50%;background:var(--blue-soft);color:var(--blue-d);font-size:8.5px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+  .pbar{display:flex;gap:3px;margin-top:9px} .pbar i{flex:1;height:4px;border-radius:3px;background:var(--line)} .pbar i.on{background:var(--cc)}
+  .pill{border-radius:999px;padding:1px 9px;font-size:11px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:4px;background:#fff}
+  .pill.urg{border-color:#fca5a5;color:var(--bad);background:var(--bad-soft);font-weight:700}
+  .pill.late{border-color:#fcd34d;color:#b45309;background:var(--amber-soft)}
+  .pill.cid{border-color:#c4b5fd;color:var(--violet);background:var(--violet-soft)}
+  .pill.rev{border-color:#93c5fd;color:var(--blue-d);background:var(--blue-soft)}
+  .pill.ok{border-color:#6ee7b7;color:var(--ok);background:var(--ok-soft)}
+  .empty{padding:22px 10px;text-align:center;color:var(--muted);font-size:12px}
+  .recent{margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:8px;align-items:center} .recent .rt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+  .rchip{display:inline-flex;align-items:center;gap:7px;max-width:290px;padding:4px 12px;border:1px solid var(--line2);border-radius:999px;background:#fff;font-size:12px;cursor:pointer}.rchip:hover{border-color:var(--blue)}
+  .rchip i{width:7px;height:7px;border-radius:50%;flex:none}.rchip b{color:var(--blue-d)}.rchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+  #listWrap{overflow:auto}
+  #listWrap table{width:100%;border-collapse:collapse;font-size:13px}
+  #listWrap th{position:sticky;top:0;background:var(--soft);text-align:left;padding:10px 12px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  #listWrap td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle} #listWrap tbody tr{cursor:pointer} #listWrap tbody tr:hover{background:var(--blue-soft)}
+  #listWrap td.sm{white-space:nowrap;color:var(--muted);font-size:12px}
+  .st{display:inline-block;padding:2px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--sc);color:var(--sc);background:color-mix(in srgb,var(--sc) 9%,#fff)}
+  /* ── tab "Gửi yêu cầu" ── */
+  .newgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start}
+  .form{padding:24px 26px 26px}
+  .form h2,.side h2{margin:0 0 4px;font-size:19px;font-weight:700;color:var(--ink)}
+  .form label.l{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+  .form .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .req{color:var(--bad)}
+  .pick{position:relative}
+  .dd{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 18px 40px -16px rgba(15,23,42,.4);z-index:30;max-height:300px;overflow:auto}
+  .dd button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:#fff;padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+  .dd button:hover,.dd button.hot{background:var(--blue-soft)} .dd button:last-child{border-bottom:0}
+  .code{flex:none;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--blue-d);background:var(--blue-soft);border-radius:6px;padding:2px 7px;margin-top:1px}
+  .dd .nm{font-weight:600;color:var(--ink);font-size:13px} .dd .en{font-size:11.5px;color:var(--muted)}
+  .chosen{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #93c5fd;background:var(--blue-soft);border-radius:12px;margin-top:8px}
+  .chosen .nm{font-weight:600;color:var(--ink);flex:1;min-width:0}
+  .side{padding:20px 22px;position:sticky;top:12px}
+  .sug{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#fff}
+  .sug .h{display:flex;gap:8px;align-items:flex-start} .sug .nm{font-weight:600;color:var(--ink);font-size:13px;flex:1;min-width:0}
+  .sug .ac{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap;align-items:center}
+  .sug .ac a,.sug .ac button{font-size:12px;font-weight:600;border:1px solid var(--line2);background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer;color:var(--blue-d)}
+  .sug .ac a:hover,.sug .ac button:hover{border-color:var(--blue);text-decoration:none}
+  .tip{background:var(--amber-soft);border:1px solid #fcd34d;color:#92400e;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-top:10px}
+  .good-box{background:var(--ok-soft);border:1px solid #6ee7b7;border-radius:14px;padding:18px 20px;margin-top:6px}
+  .good-box h3{margin:0 0 6px;color:var(--ok);font-size:16px}
+  .att{display:flex;gap:8px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;font-size:13px;background:#fff}
+  .att a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+  .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .th{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:var(--soft);cursor:pointer}
+  .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .th a{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(15,23,42,.75);color:#fff;display:grid;place-items:center;font-size:11px;cursor:pointer}
+  .th .ph,.ph{display:grid;place-items:center;width:100%;height:100%;font-size:11px;font-weight:700;color:var(--muted)}
+  .am{font-size:13px;margin-top:10px;min-height:18px} .am.good{color:var(--ok)} .am.bad{color:var(--bad)}
+  /* ── ngăn kéo chi tiết ── */
+  .veil{position:fixed;inset:0;background:rgba(11,18,32,.5);backdrop-filter:blur(2px);display:none;z-index:20} .veil.on{display:block}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:#fff;border-left:1px solid var(--line2);z-index:21;transform:translateX(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:24px 26px 32px}
+  .drawer.on{transform:none;box-shadow:-30px 0 60px -30px rgba(15,23,42,.5)}
+  .drawer .dh{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .drawer h2{margin:0;font-size:24px;font-weight:800;color:var(--blue-d);letter-spacing:.03em}
+  .drawer .sumtx{font-size:16px;font-weight:600;margin:12px 0 0;line-height:1.45;color:var(--ink)}
+  dl.kv{display:grid;grid-template-columns:120px 1fr;gap:9px 14px;margin:18px 0;font-size:13px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  dl.kv dt{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-top:2px} dl.kv dd{margin:0;word-break:break-word}
+  .quote{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:12px 14px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+  .sec{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:20px 0 6px}
+  .steps{display:flex;align-items:flex-start;margin:16px 0 4px}
+  .stp{flex:1;text-align:center;position:relative;font-size:11px;color:var(--muted);font-weight:600}
+  .stp::before{content:"";position:absolute;top:10px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0} .stp:first-child::before{display:none}
+  .stp.on::before{background:var(--blue)}
+  .stp b{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;margin:0 auto 5px;border-radius:50%;background:#fff;border:2px solid var(--line2);font-size:11px;color:var(--muted)}
+  .stp.on{color:var(--ink)} .stp.on b{background:var(--blue);border-color:var(--blue);color:#fff}
+  .stp.cur b{box-shadow:0 0 0 4px rgba(37,99,235,.2)}
+  .endnote{margin:10px 0 0;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600}
+  .tl{list-style:none;margin:10px 0 0;padding:0 0 0 4px;border-left:2px solid var(--line);margin-left:5px}
+  .tl li{position:relative;padding:0 0 15px 18px;font-size:13px} .tl li::before{content:"";position:absolute;left:-7px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--blue-soft)}
+  .tl .t{color:var(--muted);font-size:11px;margin-top:2px}
+  .acts{margin-top:18px;padding:14px 16px;border:1px solid var(--line2);border-radius:14px;background:var(--soft)} .acts .ab{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .acts textarea,.acts select,.acts input{margin-top:8px}
+  .cfgbox{padding:22px 26px}
+
+  /* ── Sổ WI & báo cáo ── */
+  .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+  .rpanel{padding:16px 18px;min-width:0;overflow-x:auto} .rpanel h3{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .rtab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums} .rtab th{text-align:right;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:4px 8px;font-weight:700;white-space:nowrap} .rtab th:first-child,.rtab td:first-child{text-align:left}
+  .rtab td{padding:6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap} .rtab td:first-child{white-space:normal;font-weight:600;color:var(--ink)} .rtab tr.tot td{font-weight:700;background:var(--soft)} .rtab td.dim{color:var(--muted);font-size:12px}
+  .hbar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 34px;align-items:center;gap:10px;margin:5px 0;font-size:13px} .hbar .nm{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .hbar .tr{height:10px;background:var(--soft);border-radius:0 6px 6px 0} .hbar .tr i{display:block;height:100%;background:var(--blue);border-radius:0 6px 6px 0} .hbar b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+  .mchart{display:flex;align-items:flex-end;gap:5px;height:150px;border-bottom:1px solid var(--line2);padding-top:18px} .mchart .c{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+  .mchart .c i{display:block;width:100%;max-width:26px;background:var(--blue);border-radius:4px 4px 0 0;min-height:2px} .mchart .c b{font-size:11px;color:var(--ink);margin-bottom:2px;font-variant-numeric:tabular-nums} .mchart .c.z i{background:var(--line2)}
+  .mlab{display:flex;gap:5px;margin-top:4px} .mlab span{flex:1;min-width:0;text-align:center;font-size:10px;color:var(--muted);white-space:nowrap}
+  .kinds{display:flex;gap:10px;flex-wrap:wrap} .kinds div{flex:1;min-width:84px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--soft)} .kinds b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2} .kinds span{font-size:11.5px;color:var(--muted)}
+  #mapView tr[data-lc],#mapView tr[data-miss]{cursor:pointer} #mapView tr[data-lc]:hover,#mapView tr[data-miss]:hover{background:var(--blue-soft)} #mapView tr[data-lc] td:first-child{font-weight:600;color:var(--blue-d)}
+  #regTable{width:100%;border-collapse:collapse;font-size:13px} #regTable th{position:sticky;top:0;background:var(--soft);text-align:left;padding:10px 12px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;cursor:pointer;user-select:none} #regTable th:hover{color:var(--blue-d)}
+  #regTable td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top} #regTable tbody tr{cursor:pointer} #regTable tbody tr:hover{background:var(--blue-soft)} #regTable .cd{font-weight:700;color:var(--blue-d);white-space:nowrap} #regTable .sm{color:var(--muted);font-size:12.5px;white-space:nowrap}
+  #regView .toolbar{position:sticky;top:0;z-index:30;margin:0 -10px 10px;padding:10px 10px;background:rgba(238,242,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)} #regTable th{top:var(--tbh,64px);z-index:5}
+  .rwrap{overflow-x:clip;border-radius:18px} @media(max-width:900px){.rwrap{overflow-x:auto}} #regTable a.rp{color:#b45309;text-decoration:underline;cursor:pointer} .rmask{position:fixed;inset:0;background:rgba(11,18,32,.5);backdrop-filter:blur(2px);z-index:40;display:grid;place-items:center;padding:14px} .rbox{background:#fff;border-radius:18px;max-width:740px;width:100%;max-height:94vh;overflow:auto;padding:22px 24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+  .rform{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px} .rform label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px} .rform .w2{grid-column:1/-1} @media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}.rgrid>.rpanel{grid-column:auto!important}} @media(max-width:700px){.rform{grid-template-columns:1fr}.hbar{grid-template-columns:90px 1fr 30px}}
+  @media(max-width:980px){.newgrid{grid-template-columns:1fr}.side{position:static}.form .two{grid-template-columns:1fr}.board{grid-template-columns:repeat(5,82vw)}}
+  @media(max-width:700px){.wrap{padding:10px 10px 40px}.hd{padding:12px 14px;gap:10px}.hd h1{font-size:20px}.me{border-left:0;padding-left:0}.drawer{padding:18px 16px 28px}}
+</style>
+<style>#mapView>div[style*="grid-template-columns"]{grid-template-columns:repeat(auto-fill,minmax(min(430px,100%),1fr))!important}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd">
+  <a class="gbtn" id="backLink" href="../knowledge/index.html">← Acme Marine Knowledge</a>
+  <img class="logo" src="assets/logo.png" alt="Acme Marine Catamarans" onerror="this.style.display='none'">
+  <div class="ttl"><small id="eyebrow">Acme Marine Knowledge</small><h1 id="title">Yêu cầu WI</h1><div class="sub" id="subtitle"></div></div>
+  <span class="grow"></span>
+  <span class="lang" id="langSeg"><button data-l="vi" class="on">VI</button><button data-l="en">EN</button></span>
+  <div class="me" id="userBox" hidden><span class="avatar" id="userAv"></span><div><div class="nm" id="userName"></div><div class="rl" id="userRole"></div></div><a href="#" id="logout"></a></div>
+</header>
+
+<section id="loginView" class="login card-box" hidden>
+  <img class="lg-logo" src="assets/logo.png" alt="Acme Marine Catamarans" onerror="this.style.display='none'">
+  <h2 id="lgTitle"></h2><p id="lgDesc"></p>
+  <div id="m365Box">
+    <button type="button" class="msbtn" id="m365Btn"><svg width="18" height="18" viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg><span id="m365Txt"></span></button>
+    <p class="note" id="m365Hint" style="margin:10px 0 0;text-align:center"></p>
+  </div>
+  <p class="note" id="m365Off" hidden></p>
+  <div class="err" id="lgErr" role="alert"></div>
+</section>
+
+<main id="appView" hidden>
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-t="board" type="button"><span id="tBoard"></span><span class="n" id="nBoard">0</span></button>
+    <button class="tab cta" data-t="new" type="button"><span id="tNew"></span></button>
+    <button class="tab" data-t="cfg" type="button" id="tabCfg" hidden><span id="tCfg"></span></button>
+    <button class="tab" data-t="reg" type="button" id="tabReg"><span id="tReg"></span></button>
+    <button class="tab" data-t="map" type="button" id="tabMap"><span id="tMap"></span></button>
+    <a class="tab" href="../wi-editor/index.html" id="tabEd" hidden style="text-decoration:none">✎ Soạn WI (GWI)</a>
+  </nav>
+
+  <!-- TAB 1: BẢNG THEO DÕI -->
+  <section id="boardView">
+    <div class="stats" id="kStats"></div>
+    <div class="toolbar">
+      <span class="seg" id="kView"><button data-v="board" class="on" type="button"></button><button data-v="list" type="button"></button></span>
+      <span class="seg" id="kMode"><button data-m="all" class="on" type="button"></button><button data-m="mine" type="button"></button><button data-m="todo" type="button"></button></span>
+      <input class="fld" id="kSearch" type="search" style="min-width:240px">
+      <select class="fld" id="kModel"></select>
+      <span class="grow"></span>
+      <span class="note" id="kUpd"></span>
+      <button class="btn" id="kRef" type="button"></button>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="recent" id="recent"></div>
+    <div id="listWrap" class="card-box" hidden></div>
+  </section>
+
+  <!-- TAB 2: GỬI YÊU CẦU -->
+  <section id="newView" hidden></section>
+
+  <!-- TAB: SỔ WI & BÁO CÁO -->
+  <section id="regView" hidden></section>
+  <section id="mapView" hidden></section>
+
+  <!-- TAB 3: CẤU HÌNH (admin) -->
+  <section id="cfgView" hidden></section>
+</main>
+</div>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+
+<script src="demo-config.js"></script><script src="demo-shim.js"></script>
+<script>try{localStorage.setItem("wi_token","demo");if(!localStorage.getItem("wi_lang"))localStorage.setItem("wi_lang","en")}catch(e){}</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const fold=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+
+/* ───────── ngôn ngữ ───────── */
+const L={
+vi:{title:'Yêu cầu WI',eyebrow:'Acme Marine Knowledge',sub:'Gửi và theo dõi yêu cầu soạn mới / sửa Work Instruction',back:'← Acme Marine Knowledge',
+ lgTitle:'Yêu cầu WI',lgDesc:'Đăng nhập bằng tài khoản Microsoft 365 của công ty để gửi và theo dõi yêu cầu soạn / sửa WI.',ms:'Đăng nhập bằng Microsoft 365',msHint:'Cần đăng nhập Microsoft 365 để gửi yêu cầu (để biết ai là người yêu cầu).',
+ msOff:'Đăng nhập Microsoft 365 chỉ dùng được qua https://hub.example.com/knowledge/wi/ — hãy mở trang bằng địa chỉ này.',logout:'Đăng xuất',
+ roles:{admin:'Quản trị WI',approver:'Người duyệt WI',writer:'Người soạn WI',qc:'Quality Manager',user:'Nhân viên'},
+ tBoard:'Bảng theo dõi',pubBtn:'📄 Bản PDF đã công bố',cfgAlias:'Tên hiện ở chân trang (khớp chữ ký), vd TECH.LEAD',returnedL:'Bị trả lại',reviewerL:'Người duyệt',doneWait:'Hoàn thành khi người duyệt duyệt bản nháp trên trang Soạn WI.',draftL:'Bản nháp WI',draftOpen:'✎ Mở bản nháp',draftNew:'✎ Soạn bản nháp',dst:{draft:'Đang soạn',review:'Chờ duyệt',approved:'Đã duyệt',returned:'Bị trả lại'},tEd:'✎ Soạn WI (GWI)',tNew:'＋ Gửi yêu cầu mới',tCfg:'⚙ Cấu hình',refresh:'Làm mới',all:'Tất cả',mine:'Của tôi',todo:'Chờ tôi xử lý',board:'Kanban',list:'Danh sách',search:'Tìm mã, tên WI, người yêu cầu…',allModels:'Tất cả dòng tàu',
+ cols:{pending:'Chờ duyệt',approved:'Đang soạn',writing:'Đang soạn',qc:'Review bởi Quality Manager',review:'Chờ duyệt WI bởi Technical Manager',done:'Hoàn thành'},
+ status:{pending:'Chờ duyệt',approved:'Đang soạn',writing:'Đang soạn',qc:'Review bởi Quality Manager',review:'Chờ Technical Manager duyệt WI',done:'Hoàn thành',rejected:'Không duyệt',cancelled:'Đã huỷ'},
+ steps:['Đã gửi','Đang soạn','Quality Manager review','Technical Manager duyệt','Hoàn thành'],
+ st:{total:'Tổng yêu cầu',open:'Đang mở',wait:'Chờ duyệt',prog:'Đang soạn',qc:'Quality Mgr review',rev:'Chờ TM duyệt WI',done:'Hoàn thành',avg:'TB hoàn thành',days:'ngày',late:'Quá hạn'},
+ none:'Không có',recent:'Đã đóng gần đây',recentAll:'Xem tất cả ({n}) →',noData:'Chưa có yêu cầu nào.',upd:'Cập nhật',
+ urgent:'GẤP',late:'Quá hạn',cid:'CID',wiNew:'WI mới',wiRev:'Sửa WI',
+ cId:'Mã',cTitle:'Nội dung',cStatus:'Trạng thái',cBy:'Người yêu cầu',cModel:'Dòng tàu',cDue:'Hạn',cAss:'Người soạn',cAt:'Tạo lúc',
+ requester:'Người yêu cầu',dept:'Bộ phận',model:'Dòng tàu',type:'Loại',due:'Hạn cần xong',created:'Tạo lúc',assignee:'Người soạn',wiCode:'Mã WI đã soạn',cr:'Từ CR',reason:'Lý do',doneNote:'Kết quả',target:'WI cần sửa',
+ detail:'Mô tả chi tiết',files:'File đính kèm',timeline:'Lịch sử & tiến độ',noFiles:'Không có file.',viewWi:'Xem WI',trNote:'🌐 Dịch tự động bằng AI',orig:'Bản gốc',
+ ev:{'draft-submit':'Gửi duyệt bản nháp','draft-qc-pass':'Quality Manager review xong','draft-qc-return':'Quality Manager trả lại bản nháp','draft-return':'Technical Manager trả lại bản nháp','draft-approve':'Technical Manager duyệt bản nháp','draft-withdraw':'Rút bản nháp về sửa',created:'Gửi yêu cầu',approved:'Đã duyệt',rejected:'Không duyệt',assigned:'Giao việc',accepted:'Nhận soạn',released:'Trả lại',done:'Hoàn thành',cancelled:'Huỷ',reopened:'Mở lại',note:'Ghi chú'},
+ endRej:'Yêu cầu không được duyệt',endCan:'Yêu cầu đã huỷ',
+ act:{approve:'✔ Duyệt',approveAs:'Duyệt & giao cho…',reject:'Không duyệt',accept:'👷 Nhận soạn',assign:'Giao việc',reassign:'Giao lại',release:'↩ Trả lại',done:'✔ Hoàn thành',cancel:'Huỷ yêu cầu',reopen:'Mở lại',note:'Thêm ghi chú',confirm:'Xác nhận',
+  reasonL:'Lý do (bắt buộc)',noteL:'Ghi chú (không bắt buộc)',codeL:'Mã WI đã soạn (vd WI-1270-007)',urlL:'Liên kết tới WI (không bắt buộc, http…)',resultL:'Kết quả / ghi chú',pickWriter:'— Chọn người soạn —',searchP:'Hoặc tìm người khác theo tên…',sending:'Đang gửi…',ok:'Đã cập nhật.',
+  helpPending:'Người duyệt xem yêu cầu rồi duyệt (có thể giao luôn cho người soạn) hoặc từ chối kèm lý do.',helpApproved:'Đã duyệt. Người soạn nhận việc, hoặc người duyệt giao cho một người.',helpWriting:'Soạn xong thì bấm Hoàn thành và ghi mã WI.',helpOther:'Thao tác của bạn với yêu cầu này:'},
+ newTitle:'Gửi yêu cầu WI mới',newDesc:'Yêu cầu được gửi tới người duyệt WI qua Zalo. Bạn cũng nhận tin Zalo xác nhận và mỗi lần có cập nhật (duyệt, giao người soạn, soạn xong).',
+ fKind:'Loại yêu cầu',fPickWi:'Chọn WI cần sửa',fPickPh:'Gõ tên hoặc mã WI đang có (vd: két nước, sơn, WI-1270-004)…',fPickNone:'Không thấy trong danh sách — dùng chữ vừa gõ làm mã WI',fPickChange:'Đổi',fPickHelp:'Tìm trong các WI / GWI đang có trên Knowledge.',
+ fTitle:'Tên WI / việc cần soạn',fTitlePh:'Ví dụ: Quy trình lắp đặt tấm năng lượng mặt trời AM1370',fModel:'Dòng tàu',fNone:'— Không chọn —',fDetail:'Mô tả chi tiết',fDetailPh:'Soạn / sửa cho công đoạn nào, ai sẽ dùng, vì sao cần, tài liệu / bản vẽ tham khảo…',fDetailRevPh:'Cần sửa gì trong WI này (bước nào, sai gì, thay đổi gì), vì sao…',fUrgent:'Gấp',fDue:'Hạn cần xong',fAtt:'Ảnh / file đính kèm (tối đa 10, mỗi file ≤ 20 MB)',fAttBtn:'+ Thêm ảnh / file',fAttMax:'Tối đa 10 ảnh / file cho mỗi yêu cầu.',fTrHint:'Bạn gõ tiếng Việt hay tiếng Anh đều được — hệ thống tự dịch bằng AI để mỗi người xem theo ngôn ngữ mình chọn.',send:'Gửi yêu cầu',
+ short:'Tên quá ngắn (ít nhất 6 ký tự).',needRef:'Hãy chọn (hoặc nhập mã) WI cần sửa.',attBad:'File không hợp lệ hoặc quá lớn: ',attUp:'Đang tải file',
+ sentOk:'Đã gửi yêu cầu',sentSub:'Mình đã gửi tin Zalo xác nhận cho bạn và báo người duyệt. Bạn sẽ nhận tin mỗi khi có cập nhật tiến độ.',sentView:'Xem yêu cầu',sentAgain:'Gửi yêu cầu khác',
+ sugTitle:'Đã có quy trình tương tự chưa?',sugHint:'Gõ tên WI ở bên trái, hệ thống sẽ gợi ý các WI và yêu cầu đã có để tránh trùng.',sugWi:'WI đang có trên Knowledge',sugReq:'Yêu cầu tương tự đã gửi',sugNone:'Chưa thấy WI hay yêu cầu nào tương tự — có thể gửi.',sugEdit:'Sửa WI này',sugOpen:'Mở yêu cầu',
+ sugWarn:'Nếu một WI ở trên đã đáp ứng, bạn không cần gửi yêu cầu mới. Nếu cần chỉnh nội dung, hãy chọn "Sửa WI này".',
+ needLogin:'Cần đăng nhập Microsoft 365.',close:'Đóng',err:'Có lỗi, thử lại.',session:'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.',
+ cfgTitle:'Cấu hình quy trình WI',cfgDesc:'Người duyệt: duyệt / giao việc / từ chối. Người soạn: được nhận việc soạn WI. Quản trị WI (admin) luôn có đủ quyền.',cfgAppr:'Người duyệt (Technical Manager)',cfgWr:'Người soạn',cfgQc:'Người review Quality Manager (bước tuỳ chọn trước Technical Manager)',cfgAdd:'Thêm người (gõ tên)…',cfgSave:'Lưu cấu hình',cfgSaved:'Đã lưu.',remove:'bỏ'},
+en:{title:'WI Requests',eyebrow:'Acme Marine Knowledge',sub:'Submit and follow requests to write / revise a Work Instruction',back:'← Acme Marine Knowledge',
+ lgTitle:'WI Requests',lgDesc:'Sign in with your company Microsoft 365 account to submit and follow requests to write / revise a WI.',ms:'Sign in with Microsoft 365',msHint:'Microsoft 365 sign-in is required to submit (so we know who is asking).',
+ msOff:'Microsoft 365 sign-in only works at https://hub.example.com/knowledge/wi/ — please open the page at that address.',logout:'Sign out',
+ roles:{admin:'WI admin',approver:'WI approver',writer:'WI writer',qc:'Quality Manager',user:'Employee'},
+ tBoard:'Tracking board',pubBtn:'📄 Published PDF',cfgAlias:'Footer name (matches the signature), e.g. TECH.LEAD',returnedL:'Returned',reviewerL:'Approver',doneWait:'Completes when the approver approves the draft in the WI editor.',draftL:'WI draft',draftOpen:'✎ Open the draft',draftNew:'✎ Write the draft',dst:{draft:'Drafting',review:'Awaiting approval',approved:'Approved',returned:'Returned'},tEd:'✎ Draft WI (GWI)',tNew:'＋ Submit a request',tCfg:'⚙ Settings',refresh:'Refresh',all:'All',mine:'Mine',todo:'Waiting for me',board:'Kanban',list:'List',search:'Search code, WI title, requester…',allModels:'All boat models',
+ cols:{pending:'Awaiting approval',approved:'In progress',writing:'In progress',qc:'Quality Manager Review',review:'WI awaiting Technical Manager approval',done:'Done'},
+ status:{pending:'Awaiting approval',approved:'In progress',writing:'In progress',qc:'Quality Manager review',review:'Awaiting Technical Manager approval',done:'Done',rejected:'Rejected',cancelled:'Cancelled'},
+ steps:['Submitted','Writing','Quality Manager review','Technical Manager approval','Done'],
+ st:{total:'Total requests',open:'Open',wait:'Awaiting approval',prog:'In progress',qc:'Quality Mgr review',rev:'Awaiting TM approval',done:'Done',avg:'Avg. to finish',days:'days',late:'Overdue'},
+ none:'None',recent:'Recently closed',recentAll:'View all ({n}) →',noData:'No requests yet.',upd:'Updated',
+ urgent:'URGENT',late:'Overdue',cid:'CID',wiNew:'New WI',wiRev:'Revise WI',
+ cId:'Code',cTitle:'Subject',cStatus:'Status',cBy:'Requester',cModel:'Model',cDue:'Due',cAss:'Writer',cAt:'Created',
+ requester:'Requester',dept:'Department',model:'Boat model',type:'Type',due:'Needed by',created:'Created',assignee:'Writer',wiCode:'Finished WI code',cr:'From CR',reason:'Reason',doneNote:'Result',target:'WI to revise',
+ detail:'Details',files:'Attachments',timeline:'History & progress',noFiles:'No files.',viewWi:'View WI',trNote:'🌐 Auto-translated by AI',orig:'Original',
+ ev:{'draft-submit':'Draft submitted for review','draft-qc-pass':'Quality Manager review done','draft-qc-return':'Draft returned by Quality Manager','draft-return':'Draft returned by Technical Manager','draft-approve':'Draft approved by Technical Manager','draft-withdraw':'Draft withdrawn for editing',created:'Submitted',approved:'Approved',rejected:'Rejected',assigned:'Assigned',accepted:'Accepted',released:'Released',done:'Done',cancelled:'Cancelled',reopened:'Reopened',note:'Note'},
+ endRej:'This request was rejected',endCan:'This request was cancelled',
+ act:{approve:'✔ Approve',approveAs:'Approve & assign to…',reject:'Reject',accept:'👷 Take it',assign:'Assign',reassign:'Reassign',release:'↩ Release',done:'✔ Mark done',cancel:'Cancel request',reopen:'Reopen',note:'Add a note',confirm:'Confirm',
+  reasonL:'Reason (required)',noteL:'Note (optional)',codeL:'Finished WI code (e.g. WI-1270-007)',urlL:'Link to the WI (optional, http…)',resultL:'Result / note',pickWriter:'— Pick a writer —',searchP:'Or search someone by name…',sending:'Sending…',ok:'Updated.',
+  helpPending:'An approver reviews the request, then approves (optionally assigning a writer) or rejects with a reason.',helpApproved:'Approved. A writer takes it, or an approver assigns someone.',helpWriting:'When finished, press Mark done and enter the WI code.',helpOther:'Your actions on this request:'},
+ newTitle:'Submit a new WI request',newDesc:'The request goes to the WI approvers on Zalo. You also get a Zalo confirmation and a message on every update (approved, assigned, finished).',
+ fKind:'Request type',fPickWi:'Choose the WI to revise',fPickPh:'Type the name or code of an existing WI (e.g. tank, paint, WI-1270-004)…',fPickNone:'Not in the list — use what I typed as the WI code',fPickChange:'Change',fPickHelp:'Searches the WI / GWI documents already on Knowledge.',
+ fTitle:'WI title / what needs writing',fTitlePh:'e.g. Solar panel installation procedure AM1370',fModel:'Boat model',fNone:'— None —',fDetail:'Details',fDetailPh:'Which operation, who will use it, why it is needed, reference documents / drawings…',fDetailRevPh:'What must change in this WI (which step, what is wrong, what to change), and why…',fUrgent:'Urgent',fDue:'Needed by',fAtt:'Photos / files (max 10, each ≤ 20 MB)',fAttBtn:'+ Add photos / files',fAttMax:'Maximum 10 photos / files per request.',fTrHint:'Write in Vietnamese or English — it is auto-translated by AI so everyone reads it in the language they choose.',send:'Submit request',
+ short:'Title too short (min 6 characters).',needRef:'Choose (or type the code of) the WI to revise.',attBad:'Invalid or too large: ',attUp:'Uploading file',
+ sentOk:'Request submitted',sentSub:'A Zalo confirmation was sent to you and the approvers were notified. You will get a message on every progress update.',sentView:'View request',sentAgain:'Submit another',
+ sugTitle:'Is there already a similar procedure?',sugHint:'Type the WI title on the left — existing WIs and requests that look similar are suggested here to avoid duplicates.',sugWi:'WIs already on Knowledge',sugReq:'Similar requests already submitted',sugNone:'No similar WI or request found — go ahead and submit.',sugEdit:'Revise this WI',sugOpen:'Open request',
+ sugWarn:'If one of the WIs above already covers it, you do not need a new request. If it needs changes, choose "Revise this WI".',
+ needLogin:'Microsoft 365 sign-in required.',close:'Close',err:'Something went wrong, try again.',session:'Your session expired, please sign in again.',
+ cfgTitle:'WI workflow settings',cfgDesc:'Approvers: approve / assign / reject. Writers: may take WI writing work. The WI admin always has full rights.',cfgAppr:'Approvers (Technical Manager)',cfgWr:'Writers',cfgQc:'Quality Manager reviewers (optional step before the Technical Manager)',cfgAdd:'Add a person (type a name)…',cfgSave:'Save settings',cfgSaved:'Saved.',remove:'remove'}
+};
+let lang=lsGet('wi_lang')==='en'?'en':'vi'; const T=()=>L[lang];
+
+/* ───────── API ───────── */
+const proto=location.protocol==='https:'?'https:':'http:';
+const BASES=[]; BASES.push('acme-api/api/wi');
+let baseOK=0, token=lsGet('wi_token')||'', ME=null, reqs=[], CAT=[], loadedAt=0;
+async function call(path,opt){
+  opt=opt||{}; const hdr=Object.assign({},opt.headers||{}); if(token) hdr.Authorization='Bearer '+token;
+  for(let n=0;n<BASES.length;n++){
+    const i=(baseOK+n)%BASES.length; let r;
+    try{ r=await fetch(BASES[i]+path,Object.assign({},opt,{headers:hdr})); }catch(e){ continue; }
+    baseOK=i; if(opt.raw&&r.ok) return r;
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(r.status===401&&token){ logout(true); throw {status:401,detail:T().session}; }
+    if(!r.ok) throw {status:r.status,detail:(typeof j.detail==='string'?j.detail:(Array.isArray(j.detail)&&j.detail[0]&&j.detail[0].msg)||T().err)};
+    return j;
+  }
+  throw {status:0,detail:T().err};
+}
+const api=p=>call(p), post=(p,b)=>call(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}), put=(p,b)=>call(p,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}), del=p=>call(p,{method:'DELETE'});
+
+/* ───────── đăng nhập Microsoft 365 ───────── */
+const M365={clientId:'00000000-0000-0000-0000-000000000000',authority:'https://login.microsoftonline.com/00000000-0000-0000-0000-000000000001',callback:'/callback-disabled.html',pending:null,popup:null};
+const m365OK=()=>window.isSecureContext&&!!(window.crypto&&crypto.subtle)&&['hub.example.com','localhost'].includes(location.hostname);
+const b64u=buf=>btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const rnd=n=>b64u(crypto.getRandomValues(new Uint8Array(n)));
+function lgErr(t,info){ const e=$('lgErr'); e.textContent=t||''; e.style.color=info?'var(--muted)':''; }
+async function startLogin(){
+  if(!m365OK()) return; lgErr('');
+  const popup=window.open('','m365wi','width=520,height=700');
+  if(!popup){ lgErr(lang==='vi'?'Trình duyệt đã chặn cửa sổ đăng nhập — hãy cho phép popup cho trang này rồi thử lại.':'The browser blocked the sign-in window — allow pop-ups for this site and retry.'); return; }
+  const verifier=rnd(48), state=rnd(18), nonce=rnd(18);
+  const challenge=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+  M365.pending={verifier,state,nonce,t:Date.now()}; M365.popup=popup;
+  const p=new URLSearchParams({client_id:M365.clientId,response_type:'code',redirect_uri:location.origin+M365.callback,response_mode:'query',scope:'openid profile email User.Read',state,nonce,code_challenge:challenge,code_challenge_method:'S256',prompt:'select_account'});
+  popup.location.href=M365.authority+'/oauth2/v2.0/authorize?'+p;
+}
+window.addEventListener('message',async ev=>{
+  const d=ev.data||{};
+  if(d.type!=='m365-callback'||ev.origin!==location.origin||!M365.pending||ev.source!==M365.popup) return;
+  const pend=M365.pending; M365.pending=null; try{M365.popup.close()}catch(e){}
+  const vi=lang==='vi';
+  if(d.error){ lgErr((vi?'Đăng nhập Microsoft không thành công: ':'Microsoft sign-in did not complete: ')+d.error); return; }
+  if(!d.code||d.state!==pend.state||Date.now()-pend.t>15*60*1000){ lgErr(vi?'Phiên đăng nhập Microsoft không hợp lệ, vui lòng thử lại.':'Invalid Microsoft sign-in session, please retry.'); return; }
+  let idToken='';
+  try{
+    const r=await fetch(M365.authority+'/oauth2/v2.0/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:M365.clientId,grant_type:'authorization_code',code:d.code,redirect_uri:location.origin+M365.callback,code_verifier:pend.verifier,scope:'openid profile email User.Read'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.id_token){ lgErr((vi?'Không lấy được thông tin đăng nhập từ Microsoft: ':'Could not get the sign-in token from Microsoft: ')+String(j.error_description||j.error||r.status).split('\r')[0].slice(0,200)); return; }
+    idToken=j.id_token;
+  }catch(e){ lgErr(vi?'Không kết nối được Microsoft (cần truy cập được login.microsoftonline.com).':'Cannot reach Microsoft (login.microsoftonline.com must be reachable).'); return; }
+  try{ const j=await call('/auth/m365',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken,nonce:pend.nonce})}); token=j.token; lsSet('wi_token',token); await enter(); }
+  catch(e){ lgErr(e.detail||T().err); }
+});
+function logout(expired){ token=''; ME=null; lsDel('wi_token'); closeDrawer(); render(); if(expired) lgErr(T().session,true); }
+
+/* ───────── tiện ích hiển thị ───────── */
+const COLORS={pending:'#d97706',approved:'#0891b2',writing:'#0891b2',qc:'#db2777',review:'#9333ea',done:'#059669',rejected:'#dc2626',cancelled:'#64748b'};
+const COLS=['pending','writing','qc','review','done'], IDX={pending:0,approved:1,writing:1,qc:2,review:3,done:4};
+/* cột "Chờ duyệt WI": yêu cầu đang soạn mà bản nháp đã gửi người duyệt */
+/* cột trên bảng: đã duyệt (chờ nhận) gộp vào Đang soạn; bản nháp đang review Quality Manager hoặc chờ Technical Manager có cột riêng */
+const dispStatus=r=>{ const s=r.status==='approved'?'writing':r.status; if(s==='writing'&&r.draft){ if(r.draft.status==='qc') return 'qc'; if(r.draft.status==='review') return 'review'; } return s; };
+const fmtDT=iso=>{ if(!iso) return ''; const d=new Date(iso); if(isNaN(d)) return ''; const p=n=>String(n).padStart(2,'0'); return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes()); };
+const fmtD=s=>s&&/^\d{4}-\d{2}-\d{2}$/.test(s)?s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const fmtSize=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const today=()=>{ const d=new Date(),p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); };
+const isOpen=r=>['pending','approved','writing'].includes(r.status);
+const isLate=r=>isOpen(r)&&r.due&&r.due<today();
+/* ảnh đại diện từ HR Hub (thư mục ảnh dùng chung); không có ảnh thì giữ chữ cái */
+const AVC=new Map();
+function avatarUrl(key){ key=String(key||''); if(!key||key==='cid') return Promise.resolve(''); if(AVC.has(key)) return AVC.get(key); const pr=call('/avatar/'+encodeURIComponent(key),{raw:true}).then(async r=>r&&r.ok?URL.createObjectURL(await r.blob()):'').catch(()=>''); AVC.set(key,pr); return pr; }
+function hydrateAv(root){ (root||document).querySelectorAll('[data-av]').forEach(el=>{ const k=el.dataset.av; if(!k||el.dataset.avd===k) return; avatarUrl(k).then(u=>{ if(u){ el.style.backgroundImage='url("'+u+'")'; el.style.backgroundSize='cover'; el.style.backgroundPosition='center'; el.style.backgroundRepeat='no-repeat'; el.dataset.avd=k; el.classList.add('hasph'); el.textContent=''; } }); }); }
+async function openPub(ref,sameTab){ if(sameTab){ viewPub(ref); return; } try{ const r=await call('/published/'+encodeURIComponent(ref),{raw:true}); const u=URL.createObjectURL(await r.blob()); if(sameTab) location.replace(u); else window.open(u,'_blank'); }catch(e){ alert(e.detail||T().err); } }
+
+/* ───────── xem PDF đã công bố: Rev hiệu lực, cảnh báo bản giấy cũ, xác nhận "đã đọc" ───────── */
+async function dlPub(ref){ try{ const r=await call('/published/'+encodeURIComponent(ref),{raw:true}); const u=URL.createObjectURL(await r.blob()), a=document.createElement('a'); a.href=u; a.download=(()=>{ const z=(typeof REG!=='undefined'?REG:[]).find(q=>(q.code||'').toUpperCase()===String(ref).toUpperCase()), fold=t=>String(t||'').replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFD').replace(/[\u0300-\u036f]/g,''); return fold(ref+(z&&z.title?'-'+z.title:'')+(z&&z.pub&&z.pub.rev!=null?'-Rev'+z.pub.rev:'')).replace(/[\\/:*?"<>|\r\n]+/g,' ').replace(/\s+/g,' ').trim().slice(0,150)+'.pdf'; })(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),3000); }catch(e){ alert(e.detail||R().err); } }
+async function viewPub(arg){
+  const m=/^([^&]+)(?:&REV=(\d+))?/i.exec(arg||''), ref=((m&&m[1])||arg||'').toUpperCase(), prev=m&&m[2]!=null?+m[2]:null, tt=(a,b)=>lang==='en'?b:a;
+  let a=null, u='';
+  try{ a=await api('/ack/'+encodeURIComponent(ref)); }catch(e){}
+  try{ const r=await call('/published/'+encodeURIComponent(ref),{raw:true}); u=URL.createObjectURL(await r.blob()); }catch(e){ alert(e.detail||T().err); return; }
+  document.getElementById('pubView')&&document.getElementById('pubView').remove();
+  const w=document.createElement('div'); w.id='pubView'; w.style.cssText='position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;font:14px system-ui,sans-serif';
+  const old=a&&prev!=null&&prev<a.latestRev, newer=a&&prev!=null&&prev>a.latestRev;
+  const draw=()=>{
+    w.innerHTML='<div style="padding:8px 14px;border-bottom:1px solid #e2e8f0;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b>'+esc(ref)+'</b>'+(a?'<span style="background:#dcfce7;color:#166534;border-radius:999px;padding:2px 10px;font-weight:600">'+tt('Rev hiện hành','Current Rev')+' '+a.latestRev+'</span>':'')+'<span style="flex:1"></span>'+
+      (a?(a.mine?'<span style="color:#166534;font-weight:600">✔ '+tt('Bạn đã xác nhận đã đọc Rev '+a.latestRev,'You confirmed reading Rev '+a.latestRev)+'</span>':'<button id="pvAck" style="background:#0f766e;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer">✔ '+tt('Tôi đã đọc & hiểu Rev '+a.latestRev,'I have read & understood Rev '+a.latestRev)+'</button>')+'<span class="note" style="color:#64748b">👁 '+a.count+' '+tt('người đã xác nhận','confirmed')+(a.people&&a.people.length?' · <a href="#" id="pvWho">'+tt('xem danh sách','list')+'</a>':'')+'</span>':'')+
+      '<button id="pvX" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer">'+tt('Đóng','Close')+'</button></div>'+
+      (old?'<div style="background:#fee2e2;color:#991b1b;padding:10px 14px;font-weight:600">⚠ '+tt('Bản giấy bạn đang cầm là Rev '+prev+' — Rev hiện hành là Rev '+a.latestRev+'. Không dùng bản giấy này, hãy theo bản bên dưới.','The paper copy you hold is Rev '+prev+' — the current Rev is '+a.latestRev+'. Do not use the paper copy; follow the version below.')+'</div>':(newer?'<div style="background:#fef3c7;color:#92400e;padding:8px 14px">ℹ '+tt('Bản giấy của bạn là Rev '+prev+' — mới hơn bản đã công bố (Rev '+a.latestRev+'). Có thể chưa được duyệt / công bố.','Your paper copy is Rev '+prev+' — newer than the published one (Rev '+a.latestRev+'). It may not be approved / published yet.')+'</div>':a&&prev!=null?'<div style="background:#dcfce7;color:#166534;padding:6px 14px">✔ '+tt('Bản giấy của bạn (Rev '+prev+') là bản hiện hành.','Your paper copy (Rev '+prev+') is the current one.')+'</div>':''))+
+      '<iframe src="'+u+'" style="flex:1;border:0;width:100%"></iframe>';
+    w.querySelector('#pvX').onclick=()=>{ if(/&BACK=1/i.test(arg||'')){ try{ const rf=new URL(document.referrer); if(rf.origin===location.origin&&!/\/wi\//.test(rf.pathname)){ location.href=document.referrer; return; } }catch(e){} } w.remove(); if(/^#pdf=/i.test(location.hash)) history.replaceState(null,'',location.pathname); };
+    const b=w.querySelector('#pvAck'); if(b) b.onclick=async()=>{ b.disabled=true; try{ a=await post('/ack',{ref,rev:a.latestRev}); draw(); }catch(e){ alert(e.detail||T().err); b.disabled=false; } };
+    const wh=w.querySelector('#pvWho'); if(wh) wh.onclick=e=>{ e.preventDefault(); alert(a.people.map(x=>x.name+' · '+String(x.at||'').slice(0,16).replace('T',' ')).join('\n')||'—'); };
+  };
+  draw(); document.body.appendChild(w);
+}
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(-2).map(w=>w[0]||'').join('').toUpperCase();
+const isMine=r=>ME&&(r.requesterKey===ME.key||r.assigneeKey===ME.key);
+const needsMe=r=>{ if(!ME) return false; const ro=ME.roles, ds=dispStatus(r); return (ds==='pending'&&ro.approver)||(ds==='approved'&&(ro.writer||ro.approver))||(ds==='review'&&r.draft&&r.draft.reviewerKey===ME.key)||(ds==='writing'&&r.assigneeKey===ME.key); };
+const stPill=s=>`<span class="st" style="--sc:${COLORS[s]}">${esc(T().status[s]||s)}</span>`;
+const tt=r=>lang==='en'?(r.titleEn||r.title):(r.titleVi||r.title);
+const dt=r=>lang==='en'?(r.detailEn||r.detail):(r.detailVi||r.detail);
+const IMG=/\.(png|jpe?g|webp|heic|heif)$/i;
+const MAXF=10;
+const catTag=c=>c&&c.state==='replaced'?` <span class="pill" style="color:#b45309;border-color:#fcd34d;background:var(--amber-soft)">→ ${esc(c.replacedBy||'')}</span>`:c&&c.state==='obsolete'?' <span class="pill">⛔</span>':c&&c.lost?' <span class="pill">scan</span>':'';
+const catOf=code=>CAT.find(c=>c.code===String(code||'').toUpperCase());
+const roleOf=ro=>ro.admin?'admin':ro.approver?'approver':ro.writer?'writer':ro.qc?'qc':'user';
+
+/* ───────── Tab bảng theo dõi ───────── */
+let kView=lsGet('wi_view')==='list'?'list':'board', kMode='all', changed=new Set(), sig='', tab='board';
+function matchFn(){ const q=fold($('kSearch').value), m=$('kModel').value; return r=>(!m||r.model===m)&&(kMode!=='mine'||isMine(r))&&(kMode!=='todo'||needsMe(r))&&(!q||fold([r.id,r.title,r.titleVi,r.titleEn,r.requester,r.assignee,r.wiRef,r.wiCode,r.model,r.cr&&r.cr.no].join(' ')).includes(q)); }
+const pbar=r=>{ const ds=dispStatus(r), n=IDX[ds]; return n==null?'':`<div class="pbar" style="--cc:${COLORS[ds]}">${[0,1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`; };
+const isRet=r=>dispStatus(r)==='writing'&&!!r.draft&&r.draft.status==='returned';
+function cardHtml(r){
+  const t=T();
+  return `<button class="card${isRet(r)?' ret':''}${r.source==='cid'?' cid':''}${changed.has(r.id)?' flash':''}" type="button" data-id="${esc(r.id)}"><div class="top"><span class="id">${esc(r.id)}</span><span>${esc(fmtD(r.createdAt.slice(0,10)))}</span></div><div class="sum">${esc(tt(r))}</div><div class="meta"><span class="who"><span class="av2" data-av="${esc(r.requesterKey)}">${esc(initials(r.requester))}</span>${esc(r.requester)}</span>`
+   +(r.priority==='urgent'?`<span class="pill urg">⚡ ${esc(t.urgent)}</span>`:'')+(r.source==='cid'?`<span class="pill cid">${esc(t.cid)}${r.cr?' '+esc(r.cr.no):''}</span>`:'')+(r.kind==='revise'?`<span class="pill rev">${esc(t.wiRev)}</span>`:'')
+   +(r.qcReview?`<span class="pill" style="border-color:#f9a8d4;color:#be185d;background:#fdf2f8" title="${esc(t.cols.qc)}">Quality Manager</span>`:'')+(r.model?`<span class="pill">${esc(r.model)}</span>`:'')+(r.due?`<span class="pill${isLate(r)?' late':''}">${isLate(r)?'⚠ ':''}${esc(fmtD(r.due))}</span>`:'')+(r.assignee&&r.status!=='done'?`<span class="pill">👷 ${esc(r.assignee)}</span>`:'')+(dispStatus(r)==='review'&&r.draft&&r.draft.reviewer?`<span class="pill" style="border-color:#d8b4fe;color:#7e22ce;background:#faf5ff">🖋 ${esc(r.draft.reviewer)}</span>`:'')+(isRet(r)?`<span class="pill urg">↩ ${esc(t.returnedL)}</span>`:'')+(r.status==='done'&&r.wiCode?`<span class="pill ok">${esc(r.wiCode)}</span>`:'')+`</div>${pbar(r)}</button>`;
+}
+function renderKanban(){
+  const t=T(), all=reqs, open=all.filter(isOpen), done=all.filter(r=>r.status==='done');
+  const days=done.filter(r=>r.closedAt).map(r=>(Date.parse(r.closedAt)-Date.parse(r.createdAt))/864e5), avg=days.length?(days.reduce((a,b)=>a+b,0)/days.length).toFixed(1):'–';
+  const late=open.filter(isLate).length;
+  $('nBoard').textContent=open.length;
+  $('kStats').innerHTML=[[all.length,t.st.total,'#475569'],[open.length,t.st.open,'#2563eb'],[all.filter(r=>r.status==='pending').length,t.st.wait,COLORS.pending],[all.filter(r=>dispStatus(r)==='writing').length,t.st.prog,COLORS.writing],[all.filter(r=>dispStatus(r)==='qc').length,t.st.qc,COLORS.qc],[all.filter(r=>dispStatus(r)==='review').length,t.st.rev,COLORS.review],[done.length,t.st.done,COLORS.done],[avg+(days.length?'<small>'+esc(t.st.days)+'</small>':''),t.st.avg,'#7c3aed'],[late,t.st.late,late?COLORS.rejected:'#94a3b8']].map(([v,l,c])=>`<div class="stat card-box" style="--sc:${c}"><div class="l">${esc(l)}</div><div class="v">${v}</div></div>`).join('');
+  const sel=$('kModel'), cur=sel.value, models=[...new Set(all.map(r=>r.model).filter(Boolean))].sort();
+  sel.innerHTML=`<option value="">${esc(t.allModels)}</option>`+models.map(m=>`<option>${esc(m)}</option>`).join(''); sel.value=models.includes(cur)?cur:'';
+  document.querySelectorAll('#kView button').forEach(b=>{ b.classList.toggle('on',b.dataset.v===kView); b.textContent=t[b.dataset.v]; });
+  document.querySelectorAll('#kMode button').forEach(b=>{ b.classList.toggle('on',b.dataset.m===kMode); b.textContent=t[b.dataset.m]; });
+  const match=matchFn(), isList=kView==='list'; $('board').hidden=isList; $('recent').hidden=isList; $('listWrap').hidden=!isList;
+  if(isList){ renderList(match); return; }
+  const cutoff=Date.now()-30*864e5;
+  $('board').innerHTML=COLS.map(st=>{
+    let list=all.filter(r=>dispStatus(r)===st&&match(r)); if(st==='done') list=list.filter(r=>Date.parse(r.closedAt||r.createdAt)>=cutoff);
+    list.sort((a,b)=>st==='done'?String(b.closedAt).localeCompare(String(a.closedAt)):(isRet(b)-isRet(a))||(a.priority==='urgent'?0:1)-(b.priority==='urgent'?0:1)||String(a.due||'9999').localeCompare(String(b.due||'9999'))||a.createdAt.localeCompare(b.createdAt));
+    return `<div class="col" style="--cc:${COLORS[st]}"><h3><i></i>${esc(t.cols[st])}<span class="cnt">${list.length}</span></h3><div class="cards">${list.length?list.map(cardHtml).join(''):`<div class="empty">${esc(all.length?t.none:t.noData)}</div>`}</div></div>`; }).join('');
+  const closed=all.filter(r=>(r.status==='rejected'||r.status==='cancelled')&&match(r)).sort((a,b)=>String(b.closedAt).localeCompare(String(a.closedAt)));
+  $('recent').innerHTML=closed.length?`<span class="rt">${esc(t.recent)}</span>`+closed.slice(0,6).map(r=>`<button class="rchip" data-id="${esc(r.id)}" type="button" title="${esc(tt(r))}"><i style="background:${COLORS[r.status]}"></i><b>${esc(r.id)}</b><span>${esc(tt(r))}</span></button>`).join('')+(closed.length>6?`<button class="rchip" id="rmore" type="button">${esc(t.recentAll.replace('{n}',closed.length))}</button>`:''):'';
+  document.querySelectorAll('.card,.rchip[data-id]').forEach(c=>c.addEventListener('click',()=>openDrawer(c.dataset.id)));
+  hydrateAv($('board'));
+  const rm=$('rmore'); if(rm) rm.addEventListener('click',()=>{ kView='list'; lsSet('wi_view','list'); renderKanban(); });
+}
+function renderList(match){
+  const t=T(), rows=reqs.filter(match);
+  $('listWrap').innerHTML=rows.length?`<table><thead><tr><th>${esc(t.cId)}</th><th>${esc(t.cTitle)}</th><th>${esc(t.cStatus)}</th><th>${esc(t.cBy)}</th><th>${esc(t.cModel)}</th><th>${esc(t.cDue)}</th><th>${esc(t.cAss)}</th><th>${esc(t.cAt)}</th></tr></thead><tbody>`
+   +rows.map(r=>`<tr data-id="${esc(r.id)}"><td class="sm"><b style="color:var(--blue-d)">${esc(r.id)}</b></td><td>${r.priority==='urgent'?'⚡ ':''}${esc(tt(r))}</td><td>${stPill(dispStatus(r))}</td><td class="sm">${esc(r.requester)}</td><td class="sm">${esc(r.model)}</td><td class="sm">${esc(fmtD(r.due))}${isLate(r)?' ⚠':''}</td><td class="sm">${esc(r.assignee)}</td><td class="sm">${esc(fmtDT(r.createdAt))}</td></tr>`).join('')+`</tbody></table>`:`<div class="empty">${esc(t.noData)}</div>`;
+  document.querySelectorAll('#listWrap tbody tr').forEach(tr=>tr.addEventListener('click',()=>openDrawer(tr.dataset.id)));
+}
+
+/* ───────── ngăn kéo chi tiết ───────── */
+let cur=null;
+function openShell(html){ const d=$('drawer'); d.innerHTML=html; d.classList.add('on'); $('veil').classList.add('on'); d.setAttribute('aria-hidden','false'); const x=$('dx'); if(x) x.addEventListener('click',closeDrawer); }
+function closeDrawer(){ cur=null; $('drawer').classList.remove('on'); $('veil').classList.remove('on'); $('drawer').setAttribute('aria-hidden','true'); if(/^#WR-/i.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); }
+function stepper(r){
+  const t=T(); let n=IDX[dispStatus(r)];
+  const noQc=!r.qcReview&&dispStatus(r)!=='qc', steps=noQc?t.steps.filter((_,i)=>i!==2):t.steps; if(noQc&&n>2) n--;
+  if(n==null) return `<div class="endnote" style="background:${r.status==='rejected'?'var(--bad-soft)':'var(--soft)'};color:${r.status==='rejected'?'var(--bad)':'var(--muted)'}">${esc(r.status==='rejected'?t.endRej:t.endCan)}</div>`;
+  return `<div class="steps">${steps.map((s,i)=>`<div class="stp${i<=n?' on':''}${i===n?' cur':''}"><b>${i<n||(i===n&&r.status==='done')?'✓':i+1}</b>${esc(s)}</div>`).join('')}</div>`;
+}
+async function openDrawer(id,quiet){
+  const t=T(); let r;
+  try{ r=await api('/requests/'+encodeURIComponent(id)); }catch(e){ if(!quiet) alert(e.detail||t.err); return; }
+  cur=r.id; if(!quiet) history.replaceState(null,'','#'+r.id);
+  const target=r.kind==='revise'&&r.wiRef?catOf(r.wiRef):null;
+  const kv=[[t.requester,esc(r.requester)+(r.source==='cid'?` <span class="pill cid">${esc(t.cid)}</span>`:'')],[t.dept,esc(r.dept)||'—'],[t.type,esc(r.kind==='revise'?t.wiRev:t.wiNew)],[t.model,esc(r.model)||'—'],[lang==='en'?'Quality Manager review':'Review Quality Manager',r.qcReview?(lang==='en'?'Yes — before the Technical Manager':'Có — trước khi Technical Manager duyệt'):(lang==='en'?'No — straight to the Technical Manager':'Không — gửi thẳng Technical Manager')],
+    [t.due,r.due?esc(fmtD(r.due))+(isLate(r)?' <span class="pill late">⚠ '+esc(t.late)+'</span>':''):'—'],[t.created,esc(fmtDT(r.createdAt))],[t.assignee,esc(r.assignee)||'—']];
+  if(r.kind==='revise'&&r.wiRef) kv.splice(3,0,[t.target,`<b>${esc(r.wiRef)}</b>${target?' · '+esc(target.name):''}${target&&target.url?` · <a href="${esc(target.url)}" target="_blank" rel="noopener">${esc(t.viewWi)}</a>`:''}`]);
+  if(r.cr) kv.push([t.cr,`<a href="../cid-hub/index.html" target="_blank" rel="noopener">${esc(r.cr.no)}</a>`]);
+  if(r.wiCode){ const c=catOf(r.wiCode); kv.push([t.wiCode,(r.wiUrl&&/^https?:\/\//i.test(r.wiUrl)?`<a href="${esc(r.wiUrl)}" target="_blank" rel="noopener"><b>${esc(r.wiCode)}</b></a>`:(c&&c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(r.wiCode)}</b></a>`:`<b>${esc(r.wiCode)}</b>`))]); }
+  if(r.draft) kv.push([t.draftL,`<a href="../wi-editor/index.html#d${r.draft.id}"><b>${esc(r.draft.ref||'—')}</b></a> · ${esc(t.dst[r.draft.status]||r.draft.status)}${(r.draft.reviewedBy&&/returned|approved/.test(r.draft.status))?` · ${esc(lang==='en'?(r.draft.status==='approved'?'Approved by':'Returned by'):(r.draft.status==='approved'?'Duyệt bởi':'Trả lại bởi'))}: <b>${esc(r.draft.reviewedBy)}</b>`:(r.draft.reviewer?` · ${esc(t.reviewerL)}: <b>${esc(r.draft.reviewer)}</b>`:'')}`]);
+  if(r.reason) kv.push([t.reason,esc(r.reason)]); if(r.doneNote) kv.push([t.doneNote,esc(r.doneNote)]);
+  openShell(`<div class="dh"><h2>${esc(r.id)}</h2>${r.priority==='urgent'?`<span class="pill urg">⚡ ${esc(t.urgent)}</span>`:''}<span class="grow"></span><button class="btn" id="dx" type="button">${esc(t.close)}</button></div>${stPill(dispStatus(r))}<p class="sumtx">${esc(tt(r))}</p>${tt(r)!==r.title?`<div class="note" style="margin-top:4px">${esc(t.trNote)} · ${esc(t.orig)}: ${esc(r.title)}</div>`:''}${stepper(r)}`
+   +`<dl class="kv">${kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`
+   +(r.detail?`<div class="sec">${esc(t.detail)}</div><div class="quote">${esc(dt(r))}</div>${dt(r)!==r.detail?`<details style="margin-top:6px"><summary class="note" style="cursor:pointer">${esc(t.trNote)} · ${esc(t.orig)}</summary><div class="quote" style="margin-top:6px">${esc(r.detail)}</div></details>`:''}`:'')
+   +`<div class="sec">${esc(t.files)}</div><div id="dfiles">${(r.files||[]).length?`<div class="thumbs">${r.files.filter(f=>IMG.test(f.name)).map(f=>`<div class="th" data-img="${f.id}" data-n="${esc(f.name)}" title="${esc(f.name)}"><span class="ph">…</span></div>`).join('')}</div>`+r.files.filter(f=>!IMG.test(f.name)).map(f=>`<div class="att">📄 <a data-f="${f.id}" data-n="${esc(f.name)}">${esc(f.name)}</a><span class="note">${esc(fmtSize(f.size))}</span></div>`).join(''):`<div class="note">${esc(t.noFiles)}</div>`}</div>`
+   +`<div id="dacts"></div><div class="sec">${esc(t.timeline)}</div><ul class="tl">${(r.events||[]).map(e=>`<li><b>${esc(t.ev[e.kind]||e.kind)}</b> · ${esc(e.by)}${e.text?`<div>${esc(e.text)}</div>`:''}${e.draft?`<div><a href="../wi-editor/index.html#d${e.draft}">${/return/.test(e.kind)?(lang==='en'?'Open the draft and read the comments':'Mở bản nháp để xem các góp ý review'):(lang==='en'?'Open the draft':'Mở bản nháp')}</a></div>`:''}<div class="t">${esc(fmtDT(e.at))}</div></li>`).join('')}</ul>`);
+  document.querySelectorAll('#dfiles a[data-f]').forEach(a=>a.addEventListener('click',()=>download(+a.dataset.f,a.dataset.n)));
+  document.querySelectorAll('#dfiles .th[data-img]').forEach(async el=>{ try{ const resp=await call('/files/'+el.dataset.img,{raw:true}); const blob=await resp.blob(); const u=URL.createObjectURL(blob); if(/\.(heic|heif)$/i.test(el.dataset.n)){ el.innerHTML='<span class="ph">HEIC</span>'; el.onclick=()=>download(+el.dataset.img,el.dataset.n); return; } el.innerHTML=`<img src="${u}" alt="">`; el.onclick=()=>window.open(u,'_blank'); }catch(e){ el.innerHTML='<span class="ph">×</span>'; } });
+  renderActions(r);
+}
+async function download(fid,name){
+  try{ const resp=await call('/files/'+fid,{raw:true}); const blob=await resp.blob(); const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); }
+  catch(e){ alert(e.detail||T().err); }
+}
+function renderActions(r){
+  const t=T(), a=t.act, box=$('dacts'); if(!box||!ME) return;
+  const ro=ME.roles, mine=r.requesterKey===ME.key, assigned=r.assigneeKey===ME.key;
+  const help=(r.status==='writing'&&r.draft&&r.draft.status!=='approved')?(a.helpWriting+' '+t.doneWait):r.status==='pending'?a.helpPending:r.status==='approved'?a.helpApproved:r.status==='writing'?a.helpWriting:a.helpOther;
+  const btns=[];
+  if(r.status==='pending'&&ro.approver){ btns.push(['approve',a.approve,'pri','note']); btns.push(['approveAs',a.approveAs,'','approveAs']); btns.push(['reject',a.reject,'danger','reason']); }
+  if(r.status==='approved'){ if(ro.writer||ro.approver) btns.push(['accept',a.accept,'pri','']); if(ro.approver){ btns.push(['assign',a.assign,'','assign']); btns.push(['reject',a.reject,'danger','reason']); } }
+  if(r.status==='writing'&&(assigned||ro.approver||ro.writer)) btns.push(['draft',r.draft?t.draftOpen:t.draftNew,r.draft?'':'pri','']);
+  if(r.status==='writing'){ if((assigned||ro.approver)&&(!r.draft||r.draft.status==='approved')) btns.push(['done',a.done,'pri','done']); if(assigned||ro.approver) btns.push(['release',a.release,'','note']); if(ro.approver) btns.push(['assign',a.reassign,'','assign']); }
+  if(isOpen(r)&&((mine&&r.status!=='writing')||ro.approver)) btns.push(['cancel',a.cancel,'danger','reason']);
+  if(!isOpen(r)&&ro.approver) btns.push(['reopen',a.reopen,'','note']);
+  if(isOpen(r)&&(mine||assigned||ro.approver||ro.writer)) btns.push(['qcToggle',r.qcReview?(lang==='en'?'Skip Quality Manager review':'Bỏ qua review Quality Manager'):(lang==='en'?'Add Quality Manager review step':'Thêm bước review Quality Manager'),'','']);
+  if(mine||assigned||ro.approver||ro.writer) btns.push(['note',a.note,'','reason']);
+  if(!btns.length){ box.innerHTML=''; return; }
+  box.innerHTML=`<div class="acts"><div class="note">${esc(help)}</div><div class="ab" id="abtn">${btns.map(([k,l,c])=>`<button class="btn ${c}" type="button" data-a="${k}">${esc(l)}</button>`).join('')}</div><div id="aform"></div><div class="am" id="amsg" role="status"></div></div>`;
+  document.querySelectorAll('#abtn button').forEach(b=>b.addEventListener('click',()=>{ const spec=btns.find(x=>x[0]===b.dataset.a); if(spec[0]==='draft'){ location.href=r.draft?'../wi-editor/index.html#d'+r.draft.id:'../wi-editor/index.html#new='+r.id; return; } if(spec[0]==='qcToggle'){ qcToggle(r); return; } if(!spec[3]) run(r,spec[0],{}); else form(r,spec[0],spec[3]); }));
+}
+async function qcToggle(r){ say(T().act.sending); try{ await post('/requests/'+r.id+'/qc',{on:!r.qcReview}); await loadReqs(); await openDrawer(r.id,true); say(T().act.ok,'good'); }catch(e){ say(e.detail||T().err,'bad'); } }
+const say=(txt,cls)=>{ const m=$('amsg'); if(m){ m.className='am'+(cls?' '+cls:''); m.textContent=txt; } };
+async function run(r,action,extra){
+  say(T().act.sending); document.querySelectorAll('#abtn button').forEach(b=>b.disabled=true);
+  try{ await post('/requests/'+r.id+'/action',Object.assign({action:action==='approveAs'?'approve':action},extra)); await loadReqs(); await openDrawer(r.id,true); if($('amsg')) say(T().act.ok,'good'); }
+  catch(e){ say(e.detail||T().err,'bad'); document.querySelectorAll('#abtn button').forEach(b=>b.disabled=false); }
+}
+function form(r,action,needs){
+  const a=T().act, f=$('aform'); let h='';
+  if(needs==='approveAs'||needs==='assign') h+=`<select class="fld" id="fsel" style="margin-top:8px"><option value="">${esc(a.pickWriter)}</option>${(ME.writers||[]).map(w=>`<option value="${esc(w.key)}">${esc(w.name)}</option>`).join('')}</select><input class="fld" id="fq" placeholder="${esc(a.searchP)}" autocomplete="off"><select class="fld" id="fres" hidden></select>`;
+  if(needs==='done') h+=`<input class="fld" id="fcode" maxlength="60" placeholder="${esc(a.codeL)}" value="${esc(r.kind==='revise'?r.wiRef:((r.draft&&r.draft.ref)||''))}"><input class="fld" id="furl" maxlength="500" placeholder="${esc(a.urlL)}">`;
+  h+=`<textarea class="fld" id="fnote" rows="2" maxlength="500" placeholder="${esc(needs==='reason'?a.reasonL:needs==='done'?a.resultL:a.noteL)}"></textarea><div class="ab"><button class="btn pri" id="fgo" type="button">${esc(a.confirm)}</button></div>`;
+  f.innerHTML=h;
+  if($('fq')){ let tm; $('fq').addEventListener('input',()=>{ clearTimeout(tm); const q=$('fq').value.trim(); if(q.length<2){ $('fres').hidden=true; return; } tm=setTimeout(async()=>{ try{ const j=await api('/people?q='+encodeURIComponent(q)); const s=$('fres'); s.innerHTML=j.people.map(p=>`<option value="${esc(p.key)}">${esc(p.name)} · ${esc(p.dept||'')}</option>`).join(''); s.hidden=!j.people.length; if(j.people.length) s.size=Math.min(5,j.people.length); }catch(e){} },300); }); }
+  $('fgo').addEventListener('click',()=>{
+    const note=($('fnote').value||'').trim(), extra={};
+    if(needs==='reason'&&action!=='note'&&note.length<3){ say(a.reasonL,'bad'); return; } if(action==='note'&&note.length<2){ say(a.reasonL,'bad'); return; }
+    if(needs==='approveAs'||needs==='assign'){ const k=($('fres')&&!$('fres').hidden&&$('fres').value)||$('fsel').value; if(!k){ say(a.pickWriter,'bad'); return; } extra.assignee=k; }
+    if(needs==='done'){ extra.wiCode=$('fcode').value.trim(); extra.wiUrl=$('furl').value.trim(); }
+    extra.note=note; run(r,action,extra);
+  });
+}
+
+/* ───────── Tab "Gửi yêu cầu mới": chọn WI cần sửa + gợi ý quy trình tương tự ───────── */
+const STOP=new Set(['quy','trinh','wi','gwi','sop','huong','dan','cho','cua','va','voi','the','and','for','of','to','a','an','in','on','procedure','instruction','instructions','work','lap','dat','can','soan','sua','moi','yeu','cau']);
+const toks=s=>[...new Set(fold(s).split(/[^a-z0-9]+/).filter(w=>w.length>=2&&!STOP.has(w)))];
+function score(tk,text){ if(!tk.length) return 0; const f=fold(text); let m=0; for(const w of tk) if(f.includes(w)) m++; return m>=Math.min(2,tk.length)&&m/tk.length>=.5?m/tk.length+m*.01:0; }
+function similarWis(q,n){ const tk=toks(q); return CAT.map(c=>({c,s:score(tk,c.code+' '+c.name+' '+c.en)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.c); }
+function similarReqs(q,n){ const tk=toks(q); return reqs.filter(r=>r.status!=='cancelled'&&r.status!=='rejected').map(r=>({r,s:score(tk,r.title+' '+r.titleVi+' '+r.titleEn+' '+r.wiRef+' '+r.wiCode)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.r); }
+function searchCat(q,n){ const tk=fold(q).split(/[^a-z0-9]+/).filter(Boolean); if(!tk.length) return CAT.slice(0,n); return CAT.filter(c=>{ const f=fold(c.code+' '+c.name+' '+c.en); return tk.every(w=>f.includes(w)); }).slice(0,n); }
+
+let nf=null; // trạng thái form
+function resetNew(){ nf={kind:'new',ref:'',refName:'',files:[],done:null}; }
+function renderNew(){
+  const t=T(); if(!nf) resetNew(); const box=$('newView');
+  if(nf.done){ const r=nf.done; box.innerHTML=`<div class="card-box form" style="max-width:720px"><div class="good-box"><h3>✓ ${esc(t.sentOk)}: ${esc(r.id)}</h3><div>${esc(t.sentSub)}</div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="nview" type="button">${esc(t.sentView)}</button><button class="btn" id="nagain" type="button">${esc(t.sentAgain)}</button></div></div></div>`; $('nview').onclick=()=>{ setTab('board'); openDrawer(r.id); }; $('nagain').onclick=()=>{ resetNew(); renderNew(); }; return; }
+  const rev=nf.kind==='revise';
+  box.innerHTML=`<div class="newgrid"><div class="card-box form"><h2>${esc(t.newTitle)}</h2><div class="note">${esc(t.newDesc)}</div>`
+   +`<label class="l">${esc(t.fKind)}</label><span class="seg" id="nkind"><button type="button" data-k="new" class="${rev?'':'on'}">${esc(t.wiNew)}</button><button type="button" data-k="revise" class="${rev?'on':''}">${esc(t.wiRev)}</button></span>`
+   +(rev?`<label class="l">${esc(t.fPickWi)} <span class="req">*</span></label><div class="pick" id="npick">${nf.ref?`<div class="chosen"><span class="code">${esc(nf.ref)}</span><span class="nm">${esc(nf.refName)}</span><button class="btn" id="nchg" type="button">${esc(t.fPickChange)}</button></div>`:`<input class="fld" id="nq" placeholder="${esc(t.fPickPh)}" autocomplete="off"><div class="dd" id="ndd" hidden></div><div class="note" style="margin-top:6px">${esc(t.fPickHelp)}</div>`}</div>`:'')
+   +`<label class="l" for="ntitle">${esc(t.fTitle)} <span class="req">*</span></label><input class="fld" id="ntitle" maxlength="200" placeholder="${esc(t.fTitlePh)}" value="${esc(nf.title||'')}">`
+   +`<div class="two"><div><label class="l" for="nmodel">${esc(t.fModel)}</label><select class="fld" id="nmodel"><option value="">${esc(t.fNone)}</option>${(ME.models||[]).map(m=>`<option${nf.model===m?' selected':''}>${esc(m)}</option>`).join('')}</select></div><div><label class="l" for="ndue">${esc(t.fDue)}</label><input class="fld" type="date" id="ndue" min="${today()}" value="${esc(nf.due||'')}"></div></div>`
+   +`<div class="note" style="margin-top:10px">🌐 ${esc(t.fTrHint)}</div><label class="l" for="ndetail">${esc(t.fDetail)}</label><textarea class="fld" id="ndetail" rows="5" maxlength="2000" placeholder="${esc(rev?t.fDetailRevPh:t.fDetailPh)}">${esc(nf.detail||'')}</textarea>`
+   +`<div class="row"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="nurg"${nf.urg?' checked':''}> ⚡ ${esc(t.fUrgent)}</label></div>`
+   +`<div class="row"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="nqc"${(nf.qc===undefined?!!(ME&&(ME.qc||[]).length):nf.qc)?' checked':''}> 🧪 ${esc(lang==='en'?'Needs Quality Manager review before the Technical Manager approves':'Cần review Quality Manager trước khi Technical Manager duyệt WI')}</label></div>`
+   +`<label class="l">${esc(t.fAtt)}</label><div id="nfl"></div><input type="file" id="nff" multiple hidden><button class="btn" type="button" id="nfb" style="margin-top:6px">${esc(t.fAttBtn)}</button>`
+   +`<div class="row" style="margin-top:20px"><button class="btn pri" type="button" id="nsend" style="padding:10px 26px">${esc(t.send)}</button></div><div class="am" id="nmsg" role="status"></div></div>`
+   +`<aside class="card-box side"><h2>${esc(t.sugTitle)}</h2><div class="note" id="sugnote">${esc(t.sugHint)}</div><div id="sugbox"></div></aside></div>`;
+  const msg=(x,c)=>{ const m=$('nmsg'); if(m){ m.className='am'+(c?' '+c:''); m.textContent=x; } };
+  const keep=()=>{ nf.title=$('ntitle').value; nf.model=$('nmodel').value; nf.due=$('ndue').value; nf.detail=$('ndetail').value; nf.urg=$('nurg').checked; if($('nqc')) nf.qc=$('nqc').checked; };
+  const OK=/\.(pdf|png|jpe?g|webp|heic|heif|dxf|dwg|step|stp|zip|docx|xlsx|pptx|txt|csv|mp4|mov)$/i;
+  const draw=()=>{ const imgs=nf.files.map((f,i)=>[f,i]).filter(([f])=>IMG.test(f.name)), others=nf.files.map((f,i)=>[f,i]).filter(([f])=>!IMG.test(f.name));
+    $('nfl').innerHTML=(imgs.length?`<div class="thumbs">${imgs.map(([f,i])=>`<div class="th"><img data-loc="${i}" alt=""><a data-rm="${i}" title="${esc(t.remove)}">✕</a></div>`).join('')}</div>`:'')+others.map(([f,i])=>`<div class="att">📄 <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name)}</span><span class="note">${esc(fmtSize(f.size))}</span><a data-rm="${i}" style="cursor:pointer">✕</a></div>`).join('')+`<div class="note" style="margin-top:6px">${nf.files.length}/${MAXF}</div>`;
+    document.querySelectorAll('#nfl img[data-loc]').forEach(im=>{ const f=nf.files[+im.dataset.loc]; if(/\.(heic|heif)$/i.test(f.name)){ im.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'HEIC'})); return; } im.src=URL.createObjectURL(f); im.onload=()=>URL.revokeObjectURL(im.src); });
+    document.querySelectorAll('#nfl [data-rm]').forEach(a=>a.onclick=()=>{ nf.files.splice(+a.dataset.rm,1); draw(); }); }; draw();
+  $('nfb').onclick=()=>$('nff').click();
+  $('nff').onchange=()=>{ for(const f of $('nff').files){ if(!OK.test(f.name)||f.size>20*1048576||f.size===0){ msg(t.attBad+f.name,'bad'); continue; } if(nf.files.length>=MAXF){ msg(t.fAttMax,'bad'); break; } nf.files.push(f); } $('nff').value=''; draw(); };
+  document.querySelectorAll('#nkind button').forEach(b=>b.onclick=()=>{ keep(); nf.kind=b.dataset.k; if(nf.kind==='new'){ nf.ref=''; nf.refName=''; } renderNew(); });
+  // gợi ý "đã có quy trình tương tự"
+  const sugs=()=>{ const q=($('ntitle').value+' '+(nf.refName||'')).trim(); const box2=$('sugbox'); if(q.length<3){ box2.innerHTML=''; $('sugnote').textContent=t.sugHint; return; }
+    const w=similarWis(q,5), rq=similarReqs(q,3);
+    $('sugnote').textContent=w.length||rq.length?'':t.sugNone;
+    box2.innerHTML=(w.length?`<div class="sec">${esc(t.sugWi)}</div>`+w.map(c=>`<div class="sug"><div class="h"><span class="code">${esc(c.code)}</span><span class="nm">${esc(c.name)}${catTag(c)}</span></div><div class="ac">${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t.viewWi)}</a>`:''}<button type="button" data-pick="${esc(c.code)}">${esc(t.sugEdit)}</button></div></div>`).join('')+`<div class="tip">${esc(t.sugWarn)}</div>`:'')
+      +(rq.length?`<div class="sec">${esc(t.sugReq)}</div>`+rq.map(r=>`<div class="sug"><div class="h"><span class="code">${esc(r.id)}</span><span class="nm">${esc(tt(r))}</span></div><div class="ac">${stPill(dispStatus(r))}<button type="button" data-open="${esc(r.id)}">${esc(t.sugOpen)}</button></div></div>`).join(''):'');
+    box2.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{ const c=catOf(b.dataset.pick); keep(); nf.kind='revise'; nf.ref=c.code; nf.refName=c.name; if(!nf.title) nf.title='Sửa '+c.code+' '+c.name; renderNew(); });
+    box2.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDrawer(b.dataset.open)); };
+  let tm; $('ntitle').addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(sugs,250); }); sugs();
+  // ô tìm WI cần sửa
+  if(rev){
+    if(nf.ref){ $('nchg').onclick=()=>{ keep(); nf.ref=''; nf.refName=''; renderNew(); setTimeout(()=>{ const q=$('nq'); if(q) q.focus(); },50); }; }
+    else{ const q=$('nq'), dd=$('ndd'); let hot=-1, list=[];
+      const show=()=>{ const v=q.value.trim(); list=searchCat(v,8); const rows=list.map((c,i)=>`<button type="button" data-i="${i}" class="${i===hot?'hot':''}"><span class="code">${esc(c.code)}</span><span><div class="nm">${esc(c.name)}${catTag(c)}</div><div class="en">${esc(c.en)}</div></span></button>`);
+        if(v.length>=3&&!list.some(c=>c.code===v.toUpperCase())) rows.push(`<button type="button" data-free="1"><span class="note">${esc(t.fPickNone)}: <b>${esc(v.toUpperCase())}</b></span></button>`);
+        dd.innerHTML=rows.join(''); dd.hidden=!rows.length;
+        dd.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{ e.preventDefault(); keep(); if(b.dataset.free){ nf.ref=q.value.trim().toUpperCase(); nf.refName=''; } else { const c=list[+b.dataset.i]; nf.ref=c.code; nf.refName=c.name; if(!$('ntitle').value.trim()) nf.title='Sửa '+c.code+' '+c.name; } renderNew(); }); };
+      q.addEventListener('input',()=>{ hot=-1; show(); }); q.addEventListener('focus',show); q.addEventListener('blur',()=>setTimeout(()=>{ dd.hidden=true; },150));
+      q.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'){ hot=Math.min(list.length-1,hot+1); show(); e.preventDefault(); } else if(e.key==='ArrowUp'){ hot=Math.max(0,hot-1); show(); e.preventDefault(); } else if(e.key==='Enter'&&hot>=0&&list[hot]){ const c=list[hot]; keep(); nf.ref=c.code; nf.refName=c.name; if(!$('ntitle').value.trim()) nf.title='Sửa '+c.code+' '+c.name; renderNew(); e.preventDefault(); } });
+      if(!nf.title&&!$('ntitle').value) q.focus(); }
+  } else $('ntitle').focus();
+  $('nsend').onclick=async()=>{
+    keep(); const title=nf.title.replace(/\s+/g,' ').trim(); let ref=nf.ref; if(rev&&!ref){ const q=$('nq'); ref=q?q.value.trim().toUpperCase():''; }
+    if(title.length<6){ msg(t.short,'bad'); return; } if(rev&&ref.length<3){ msg(t.needRef,'bad'); return; }
+    const btn=$('nsend'); btn.disabled=true; msg(t.act.sending);
+    try{
+      const ids=[]; for(let i=0;i<nf.files.length;i++){ msg(t.attUp+' '+(i+1)+'/'+nf.files.length+'…'); const fd=new FormData(); fd.append('file',nf.files[i]); const up=await call('/attachments',{method:'POST',body:fd}); ids.push(up.id); }
+      const j=await post('/requests',{title,detail:nf.detail,kind:nf.kind,wiRef:ref,model:nf.model,priority:nf.urg?'urgent':'',due:nf.due||'',attachments:ids,qc:nf.qc===undefined?undefined:!!nf.qc});
+      nf.done=j; await loadReqs(); renderNew();
+    }catch(e){ msg(e.detail||t.err,'bad'); btn.disabled=false; }
+  };
+}
+
+/* ───────── Tab cấu hình (admin) ───────── */
+function renderCfg(){
+  const t=T(); if(!ME||!ME.roles.admin){ $('cfgView').innerHTML=''; return; }
+  const state={approvers:(ME.approvers||[]).map(x=>({...x})),writers:(ME.writers||[]).map(x=>({...x})),qc:(ME.qc||[]).map(x=>({...x}))};
+  $('cfgView').innerHTML=`<div class="card-box cfgbox" style="max-width:760px"><h2 style="margin:0 0 4px;font-size:19px;color:var(--ink)">${esc(t.cfgTitle)}</h2><div class="note">${esc(t.cfgDesc)}</div><div id="cfgbody"></div><div style="margin-top:18px"><button class="btn pri" id="cfgsave" type="button">${esc(t.cfgSave)}</button></div><div class="am" id="cmsg"></div></div>`;
+  const draw=()=>{ $('cfgbody').innerHTML=['approvers','writers','qc'].map(f=>`<div class="sec">${esc(f==='approvers'?t.cfgAppr:f==='qc'?t.cfgQc:t.cfgWr)}</div>`+state[f].map((p,i)=>`<div class="att"><span style="flex:1">${esc(p.name)} <span class="note">(${esc(p.key)})</span></span>${f==='approvers'?`<input class="fld" data-al="${i}" value="${esc(p.alias||'')}" placeholder="${esc(t.cfgAlias)}" title="${esc(t.cfgAlias)}" style="width:190px;margin-right:8px">`:''}${p.key==='A100'?'':`<a data-f="${f}" data-i="${i}" style="cursor:pointer">✕ ${esc(t.remove)}</a>`}</div>`).join('')+`<input class="fld" data-q="${f}" placeholder="${esc(t.cfgAdd)}" autocomplete="off" style="margin-top:8px"><select data-r="${f}" class="fld" hidden style="margin-top:6px"></select>`).join('');
+    document.querySelectorAll('#cfgbody [data-i]').forEach(a=>a.onclick=()=>{ state[a.dataset.f].splice(+a.dataset.i,1); draw(); });
+    document.querySelectorAll('#cfgbody [data-al]').forEach(inp=>inp.oninput=()=>{ const a=state.approvers[+inp.dataset.al]; if(a) a.alias=inp.value; });
+    document.querySelectorAll('#cfgbody [data-q]').forEach(inp=>{ let tm; inp.oninput=()=>{ clearTimeout(tm); const q=inp.value.trim(), f=inp.dataset.q, sel=document.querySelector(`[data-r="${f}"]`); if(q.length<2){ sel.hidden=true; return; } tm=setTimeout(async()=>{ try{ const j=await api('/people?q='+encodeURIComponent(q)); sel.innerHTML=`<option value="">…</option>`+j.people.map(p=>`<option value="${esc(p.key)}" data-n="${esc(p.name)}">${esc(p.name)} · ${esc(p.dept||'')}</option>`).join(''); sel.hidden=false; sel.onchange=()=>{ const o=sel.selectedOptions[0]; if(o&&o.value&&!state[f].some(x=>x.key===o.value)){ state[f].push({key:o.value,name:o.dataset.n}); draw(); } }; }catch(e){} },300); }; });
+  }; draw();
+  renderMailCfg();
+  $('cfgsave').onclick=async()=>{ const m=$('cmsg'); try{ document.querySelectorAll('#cfgbody [data-al]').forEach(inp=>{ const a=state.approvers[+inp.dataset.al]; if(a) a.alias=inp.value.trim(); }); const aliases={}; state.approvers.forEach(a=>{ if(a.alias) aliases[a.key]=a.alias; }); await put('/config',{approvers:state.approvers.map(x=>x.key),writers:state.writers.map(x=>x.key),qc:state.qc.map(x=>x.key),aliases}); ME=await api('/me'); m.className='am good'; m.textContent=t.cfgSaved; }catch(e){ m.className='am bad'; m.textContent=e.detail||t.err; } };
+}
+
+
+/* ───────── Cấu hình email gửi WI mới (Outlook): Cc cố định + người nhận theo loại WI / dòng tàu ───────── */
+async function renderMailCfg(){
+  const en=lang==='en', tt=(a,b)=>en?b:a, host=document.createElement('div'); host.className='card-box cfgbox'; host.style.cssText='max-width:760px;margin-top:16px'; $('cfgView').appendChild(host);
+  let c; try{ c=await api('/mail/config'); }catch(e){ host.remove(); return; }
+  const fmt=x=>x.name?x.name+' <'+x.email+'>':x.email, L=a=>(a||[]).map(fmt).join('\n');
+  const draw=()=>{ host.innerHTML='<h2 style="margin:0 0 4px;font-size:19px;color:var(--ink)">✉ '+tt('Email gửi WI mới (Outlook)','WI e-mail (Outlook)')+'</h2><div class="note">'+tt('Trong Soạn WI › In / Xuất PDF › “Gửi email (Outlook)” tự điền người nhận theo bảng này (vẫn sửa được từng lần). Mỗi dòng một người: gõ “Tên &lt;email&gt;”, hoặc chỉ gõ tên đúng như danh bạ nhân viên để hệ thống tự lấy email. Quy tắc xét từ trên xuống, dòng nào khớp đầu tiên thì dùng.','In Draft WI › Print / PDF › “E-mail (Outlook)” pre-fills the recipients from this table (still editable each time). One person per line: type “Name &lt;email&gt;”, or just the name as in the staff directory and the e-mail is looked up. Rules are checked top to bottom; the first match wins.')+'</div>'+
+    '<div class="sec">'+tt('Cc cố định (mọi thư)','Fixed Cc (every mail)')+'</div><textarea class="fld" id="mcCc" rows="3">'+esc(L(c.cc))+'</textarea>'+
+    '<div class="sec">'+tt('Người nhận chính theo loại WI / dòng tàu','Main recipients by WI kind / boat model')+'</div>'+
+    c.routes.map((x,i)=>'<div class="att" style="display:block;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0" data-ri="'+i+'"><div style="display:flex;gap:6px;flex-wrap:wrap"><input class="fld" data-k="label" value="'+esc(x.label)+'" placeholder="'+tt('Tên quy tắc','Rule name')+'" style="flex:1;min-width:140px"><input class="fld" data-k="kinds" value="'+esc((x.kinds||[]).join(', '))+'" placeholder="wi, rwi, gwi ('+tt('trống = mọi loại','empty = all')+')" style="width:200px"><input class="fld" data-k="models" value="'+esc((x.models||[]).join(', '))+'" placeholder="AM1270, AM1370 ('+tt('trống = mọi tàu','empty = all')+')" style="width:200px"><a data-del="'+i+'" style="cursor:pointer;align-self:center">✕ '+tt('xoá','remove')+'</a></div>'+
+      '<div style="display:flex;gap:6px;align-items:center;margin-top:6px">'+tt('Lời chào','Greeting')+' “Hi <input class="fld" data-k="hi" value="'+esc(x.hi||'')+'" placeholder="Mr Nhan / all Production Line Managers" style="flex:1">,”</div>'+
+      '<div class="note" style="margin-top:6px">To</div><textarea class="fld" data-k="to" rows="2">'+esc(L(x.to))+'</textarea><div class="note" style="margin-top:6px">'+tt('Cc thêm cho quy tắc này','Extra Cc for this rule')+'</div><textarea class="fld" data-k="cc" rows="2">'+esc(L(x.cc))+'</textarea></div>').join('')+
+    '<div style="margin-top:8px"><button class="btn" id="mcAdd" type="button">＋ '+tt('Thêm quy tắc','Add rule')+'</button></div><div style="margin-top:14px"><button class="btn pri" id="mcSave" type="button">'+tt('Lưu','Save')+'</button></div><div class="am" id="mcMsg"></div>';
+    $('mcAdd').onclick=()=>{ collect(); c.routes.push({label:'',kinds:[],models:[],to:[],cc:[],hi:''}); draw(); };
+    host.querySelectorAll('[data-del]').forEach(a=>a.onclick=()=>{ collect(); c.routes.splice(+a.dataset.del,1); draw(); });
+    $('mcSave').onclick=async()=>{ const m=$('mcMsg'); try{ collect(); const j=await put('/mail/config',payload()); c=j; draw(); const m2=$('mcMsg'); m2.className='am good'; m2.textContent=tt('Đã lưu.','Saved.'); }catch(e){ m.className='am bad'; m.textContent=e.detail||T().err; } };
+  };
+  const split=v=>v.split(/\n/).map(x=>x.trim()).filter(Boolean), csv=v=>v.split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+  const collect=()=>{ c.cc=split($('mcCc').value); c.routes=[...host.querySelectorAll('[data-ri]')].map(el=>{ const f=k=>el.querySelector('[data-k="'+k+'"]').value; return {label:f('label'),kinds:csv(f('kinds')),models:csv(f('models')),hi:f('hi'),to:split(f('to')),cc:split(f('cc'))}; }); };
+  const payload=()=>({cc:c.cc,routes:c.routes});
+  draw();
+}
+
+/* ───────── Tab "Sổ WI · Báo cáo" ───────── */
+const LR={
+vi:{pubBtn:'📄 Bản PDF đã công bố',tab:'📊 Sổ WI · Báo cáo',title:'Sổ WI & báo cáo tổng hợp',desc:'Toàn bộ WI / GWI / RWI đã soạn — nhập từ file Excel "WI Summary List", từ nay tự cập nhật khi một yêu cầu WR-xxx hoàn thành (WI mới → thêm dòng, sửa WI → Rev +1). Báo cáo bên dưới tính theo bộ lọc.',
+ search:'Tìm mã, tên WI, người soạn, ghi chú…',allModels:'Tất cả dòng tàu',allAreas:'Tất cả công đoạn',allStates:'Mọi trạng thái',allBy:'Mọi người soạn',per:{'':'Mọi thời gian',last30:'30 ngày qua','2026':'Năm 2026','2025':'Năm 2025',old:'Từ 2024 trở về trước'},
+ kTotal:'WI đã soạn',kActive:'Đang hiệu lực',kOut:'Thay thế / ngừng dùng',kRev:'Đã sửa đổi (Rev ≥ 1)',kRevN:'{n} lần sửa',kTodo:'Chờ tạo / sửa',kNew:'Mới 30 ngày qua',
+ st:{active:'Đang hiệu lực',replaced:'Đã thay thế',obsolete:'Ngừng dùng',todo:'Chờ tạo / sửa'},
+ pModel:'Theo dòng tàu',pBy:'Theo người soạn',pArea:'Theo công đoạn',pKind:'Theo loại tài liệu',pMonth:'WI hoàn thành theo tháng',
+ cTot:'Tổng',cAct:'Hiệu lực',cOut:'Thay thế / ngừng',cRev:'Rev≥1',cLast:'Gần nhất',cFirst:'Đầu tiên',cPct:'%',total:'Tổng cộng',
+ kind:{wi:'WI theo dòng tàu',gwi:'GWI (chung)',rwi:'RWI (sửa chữa)',pdf:'PDF cũ (chưa có mã)'},
+ older:'Trước {m}: {n} WI · không ghi ngày: {u}',noMonth:'Chưa có dữ liệu ngày hoàn thành.',
+ cCode:'Mã',cTitle:'Tên WI',cModel:'Dòng tàu',cArea:'Công đoạn',cRevN:'Rev',cState:'Trạng thái',cPrep:'Người soạn',cAppr:'Người duyệt',cFin:'Hoàn thành',cNote:'Ghi chú',noCode:'chưa có mã',
+ rows:'{n} dòng',more:'Hiện thêm',csv:'⬇ Xuất CSV',add:'＋ Thêm WI vào sổ',none:'Không có WI nào khớp bộ lọc.',noView:'Mở bản trên Knowledge',scan:'Chỉ còn bản scan',cSrc:'File WI',fLink:'Link file WI (dán link SharePoint để thay link tự dò)',fLinkH:'Để trống = tự dò theo mã. Khi WI có Rev mới được duyệt, link dán tay cũ tự bị xoá (vì trỏ tới file Rev cũ).',dlPdf:'⬇ Tải PDF đã công bố',openRepl:'Mở WI thay thế',noRepl:'Chưa thấy WI thay thế trong sổ',openFile:'Mở file WI',fileInfo:'File trên SharePoint: {rev}{st}',revDiff:'⚠ File đang là {f} nhưng sổ ghi Rev {r} — kiểm tra và sửa cho khớp.',byTitle:'≈ Khớp theo tên (không có mã trùng khớp) — hãy mở xem có đúng WI không.',others:'Các bản / thư mục khác',noFile:'Chưa tìm thấy file trong thư mục Work Instruction trên SharePoint.',
+ mTitleEdit:'Sửa dòng trong sổ WI',mTitleAdd:'Thêm WI vào sổ',mTitleView:'Chi tiết WI',fCode:'Mã WI (để trống nếu chưa có mã)',fOld:'Mã cũ',fTitle:'Tên WI',fModel:'Dòng tàu',fType:'Loại (Type)',fArea:'Công đoạn',fRev:'Rev',fState:'Trạng thái',fRepl:'Thay bằng (mã)',fPrep:'Người soạn',fAppr:'Người duyệt',fFin:'Ngày hoàn thành',fApp:'Áp dụng từ',fNote:'Ghi chú',fLost:'Mất file gốc, chỉ còn bản scan',
+ save:'Lưu',cancel:'Đóng',saved:'Đã lưu.',srcX:'Nguồn: file Excel',srcR:'Nguồn: yêu cầu',srcM:'Nguồn: nhập tay',needTitle:'Tên WI quá ngắn.',loading:'Đang tải sổ WI…',err:'Không tải được sổ WI.'},
+en:{pubBtn:'📄 Published PDF',tab:'📊 WI register · Report',title:'WI register & summary report',desc:'Every WI / GWI / RWI written — imported from the "WI Summary List" Excel, and from now on updated automatically when a WR-xxx request is completed (new WI → new row, revised WI → Rev +1). The report below follows the filters.',
+ search:'Search code, title, author, note…',allModels:'All boat models',allAreas:'All work areas',allStates:'Any status',allBy:'Any author',per:{'':'All time',last30:'Last 30 days','2026':'Year 2026','2025':'Year 2025',old:'2024 and earlier'},
+ kTotal:'WIs written',kActive:'In force',kOut:'Replaced / withdrawn',kRev:'Revised (Rev ≥ 1)',kRevN:'{n} revisions',kTodo:'To create / revise',kNew:'New in last 30 days',
+ st:{active:'In force',replaced:'Replaced',obsolete:'Withdrawn',todo:'To create / revise'},
+ pModel:'By boat model',pBy:'By author',pArea:'By work area',pKind:'By document type',pMonth:'WIs completed per month',
+ cTot:'Total',cAct:'In force',cOut:'Replaced / withdrawn',cRev:'Rev≥1',cLast:'Latest',cFirst:'First',cPct:'%',total:'Total',
+ kind:{wi:'Model WIs',gwi:'GWI (general)',rwi:'RWI (repair)',pdf:'Old PDFs (no code)'},
+ older:'Before {m}: {n} WIs · undated: {u}',noMonth:'No completion dates yet.',
+ cCode:'Code',cTitle:'WI title',cModel:'Model',cArea:'Work area',cRevN:'Rev',cState:'Status',cPrep:'Author',cAppr:'Approver',cFin:'Finished',cNote:'Note',noCode:'no code',
+ rows:'{n} rows',more:'Show more',csv:'⬇ Export CSV',add:'＋ Add a WI to the register',none:'No WI matches the filters.',noView:'Open on Knowledge',scan:'Scan copy only',cSrc:'WI file',fLink:'WI file link (paste a SharePoint link to override the auto-detected one)',fLinkH:'Empty = detected by code. When a new Rev of this WI is approved, a pasted link is cleared automatically (it pointed to the old Rev).',dlPdf:'⬇ Download published PDF',openRepl:'Open replacing WI',noRepl:'Replacing WI not found in the register',openFile:'Open WI file',fileInfo:'File on SharePoint: {rev}{st}',revDiff:'⚠ The file is {f} but the register says Rev {r} — check and fix.',byTitle:'≈ Matched by title (no matching code) — open it to confirm it is the right WI.',others:'Other versions / folders',noFile:'No file found in the Work Instruction folder on SharePoint.',
+ mTitleEdit:'Edit register row',mTitleAdd:'Add a WI to the register',mTitleView:'WI details',fCode:'WI code (leave empty if none)',fOld:'Old code',fTitle:'WI title',fModel:'Boat model',fType:'Type',fArea:'Work area',fRev:'Rev',fState:'Status',fRepl:'Replaced by (code)',fPrep:'Author',fAppr:'Approver',fFin:'Finished date',fApp:'Applying from',fNote:'Note',fLost:'Original file lost, scan copy only',
+ save:'Save',cancel:'Close',saved:'Saved.',srcX:'Source: Excel file',srcR:'Source: request',srcM:'Source: manual entry',needTitle:'Title too short.',loading:'Loading the register…',err:'Could not load the register.'}
+};
+const R=()=>LR[lang], rfmt=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+let Z3D=null; function loadZones3d(force){ if(Z3D&&!force) return Promise.resolve(Z3D); return fetch('assets/zones.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>(Z3D=j.models||{})).catch(()=>(Z3D={})).then(async z=>{ try{ const c=await api('/zones3d'); Object.keys(c.zones||{}).forEach(k=>{ if(!z[k]) return; z[k].zones=z[k].zones.filter(q=>!q.custom); (c.zones[k]||[]).forEach(q=>z[k].zones.push({id:q.id,vn:q.title_vn,en:q.title_en,sv:q.short_vn,se:q.short_en,page:q.page,color:q.color,docs:[],custom:true,placed:!!q.anchor})); }); }catch(e){} return z; }); }
+/* gợi ý khu vực 3D theo tên WI: tách từ (bỏ dấu), gom từ đồng nghĩa Việt ⇄ Anh, so với tên khu vực (trọng số cao) và tên các WI đã nằm trong khu vực đó */
+const ZGRP=[[3,'trampoline tramp'],[1,'net nets luoi'],[3,'mosquito muoi chong screen'],[3,'windlass toi neo anchor xich chain'],[3,'mast cot buom boom spar crane stepping'],[3,'rudder banh lai steering helm'],[3,'engine motor yanmar saildrive propeller prop may'],[3,'fuel nhien lieu diesel filter loc'],[3,'water nuoc watermaker freshwater tank ket'],[3,'hatch hatches ham lewmar'],[3,'window windows glass kinh'],[2,'door cua trifold fold'],[3,'solar pin troi panel'],[2,'deck boong flexiteek teak'],[3,'paint son antifouling gelcoat ky'],[3,'galley bep gas stove oven bbq ice maker fridge freezer'],[3,'bathroom toilet head sink faucet blackwater shower wc tam ve sinh'],[3,'step steps bac thang pvc floor flooring'],[3,'davit targa cau xuong'],[3,'lifeline lifelines lan can stanchion bowsprit xao mui pulpit'],[3,'electric electrical dien cable wire light lights den battery'],[3,'heater heating suoi webasto fan quat ventilation airconditioning'],[3,'sail sails jib furler cuon genoa main'],[3,'seat ghe console nav navigation'],[3,'chainplate shroud giang cap']];
+const ZSTOP=new Set('installation procedure instruction instructions how to the of and for with in on at an wi rwi gwi lap dat quy trinh huong dan cho va cac mot am1160 am1260 am1270 am1370 am1600 repair replace thay thao rev'.split(' '));
+const zfold=t=>String(t||'').replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function ztok(t){ const out=new Map(); zfold(t).split(/[^a-z0-9]+/).filter(w=>w.length>=2&&!ZSTOP.has(w)&&!/^\d+$/.test(w)).forEach(w=>{ let k=w, wt=2; ZGRP.forEach((g,i)=>{ if(g[1].split(' ').includes(w)){ k='g'+i; wt=g[0]; } }); out.set(k,{wt,w}); }); return out; }
+function zsuggest(titles,key){ const Z=(Z3D||{})[key]; if(!Z) return []; const W=ztok(titles); if(!W.size) return []; const max=[...W.values()].reduce((a,b)=>a+b.wt,0);
+  return Z.zones.map(z=>{ const T=ztok([z.vn,z.en,z.sv,z.se].join(' ')), D=new Map(); (z.docs||[]).forEach(d=>ztok(d.join(' ')).forEach((v,k)=>D.set(k,(D.get(k)||0)+1)));
+    let sc=0; const hit=[]; W.forEach((v,k)=>{ if(T.has(k)){ sc+=v.wt; hit.push(v.w); } else if(D.has(k)){ sc+=Math.min(1,D.get(k)*0.3)*v.wt*0.6; hit.push(v.w); } });
+    return {z,pct:Math.round(100*sc/max),hit:[...new Set(hit)]}; }).filter(x=>x.pct>=18).sort((a,b)=>b.pct-a.pct).slice(0,3); }
+let ACKS={}, REG=[], regCan=false, regState='', rf={q:'',model:'',area:'',state:'',by:'',per:''}, rsort={k:'finished',d:-1}, rshow=120;
+const RSC={active:'#059669',replaced:'#d97706',obsolete:'#64748b',todo:'#dc2626'};
+const rdate=x=>x.finished||x.applying||'';
+const rst=s=>`<span class="st" style="--sc:${RSC[s]||'#64748b'}">${esc(R().st[s]||s)}</span>`;
+const rby=x=>x.prepBy||'—';
+function perOK(x){ if(!rf.per) return true; const d=rdate(x); if(!d) return false; if(rf.per==='last30'){ const c=new Date(Date.now()-30*864e5),p=n=>String(n).padStart(2,'0'); return d>=c.getFullYear()+'-'+p(c.getMonth()+1)+'-'+p(c.getDate()); } if(rf.per==='old') return d<'2025-01-01'; return d.slice(0,4)===rf.per; }
+function regFiltered(){ const q=fold(rf.q); return REG.filter(x=>(!rf.model||x.model===rf.model)&&(!rf.area||x.area===rf.area)&&(!rf.state||x.state===rf.state)&&(!rf.by||rby(x)===rf.by)&&perOK(x)&&(!q||fold([x.code,x.oldCode,x.title,x.prepBy,x.apprBy,x.note,x.replacedBy,x.reqCode].join(' ')).includes(q))); }
+const cnt=(arr,fn)=>{ const m=new Map(); arr.forEach(x=>{ const k=fn(x); m.set(k,(m.get(k)||0)+1); }); return [...m.entries()].sort((a,b)=>b[1]-a[1]); };
+const minD=a=>a.filter(Boolean).sort()[0]||'', maxD=a=>a.filter(Boolean).sort().slice(-1)[0]||'';
+async function loadReg(force){
+  if(regState==='loading') return; if(REG.length&&!force){ renderReg(); return; }
+  regState='loading'; $('regView').innerHTML=`<div class="note" style="padding:30px">${esc(R().loading)}</div>`;
+  try{ const j=await api('/registry'); REG=j.items||[]; regCan=!!j.canEdit; regState='ok'; renderReg(); api('/ack-summary').then(a=>{ ACKS=a.items||{}; if(regState==='ok') renderReg(); }).catch(()=>{}); }catch(e){ regState=''; $('regView').innerHTML=`<div class="note" style="padding:30px;color:var(--bad)">${esc(e.detail||R().err)}</div>`; }
+}
+function renderReg(){
+  const r=R(), opt=(arr,all,cur)=>`<option value="">${esc(all)}</option>`+arr.map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('');
+  const uniq=fn=>[...new Set(REG.map(fn).filter(Boolean))].sort();
+  $('regView').innerHTML=`<div class="card-box" style="padding:16px 20px;margin-bottom:14px"><h2 style="margin:0 0 3px;font-size:19px;color:var(--ink)">${esc(r.title)}</h2><div class="note">${esc(r.desc)}</div></div>
+  <div class="toolbar"><input class="fld" id="rQ" type="search" placeholder="${esc(r.search)}" value="${esc(rf.q)}" style="min-width:250px">
+   <select class="fld" id="rModel">${opt(uniq(x=>x.model),r.allModels,rf.model)}</select><select class="fld" id="rArea">${opt(uniq(x=>x.area),r.allAreas,rf.area)}</select>
+   <select class="fld" id="rState"><option value="">${esc(r.allStates)}</option>${['active','replaced','obsolete','todo'].map(s=>`<option value="${s}"${rf.state===s?' selected':''}>${esc(r.st[s])}</option>`).join('')}</select>
+   <select class="fld" id="rBy">${opt([...new Set(REG.map(rby))].sort(),r.allBy,rf.by)}</select>
+   <select class="fld" id="rPer">${Object.keys(r.per).map(k=>`<option value="${k}"${rf.per===k?' selected':''}>${esc(r.per[k])}</option>`).join('')}</select>
+   <span class="grow"></span>${regCan?`<button class="btn pri" id="rAdd" type="button">${esc(r.add)}</button>`:''}<button class="btn" id="rCsv" type="button">${esc(r.csv)}</button></div>
+  <div id="regOut"></div>`;
+  const bind=(id,k)=>{ $(id).addEventListener(k==='q'?'input':'change',e=>{ rf[k]=e.target.value; rshow=120; drawReg(); }); };
+  const tb=document.querySelector('#regView .toolbar'); if(tb){ const set=()=>document.documentElement.style.setProperty('--tbh',(tb.offsetHeight-1)+'px'); set(); if(window.ResizeObserver) new ResizeObserver(set).observe(tb); }
+  bind('rQ','q'); bind('rModel','model'); bind('rArea','area'); bind('rState','state'); bind('rBy','by'); bind('rPer','per');
+  $('rCsv').addEventListener('click',exportReg); if($('rAdd')) $('rAdd').addEventListener('click',()=>regModal(null));
+  drawReg();
+}
+const dgt=z=>String(z||'').replace(/\D/g,'');
+function rowLink(x,r){  // link file của một dòng: dán tay > bản công bố mới hơn file SharePoint > file SharePoint > bản công bố
+  const pubOk=x.pub&&x.code, pubA=pubOk?`<a href="${location.pathname}#pdf=${esc(x.code)}" target="_blank" rel="noopener" data-src title="${esc(r.pubBtn)}">📄 PDF</a>`:'';
+  if(!x.url) return pubA;
+  const stale=pubOk&&x.urlBy!=='manual'&&x.urlRev&&dgt(x.urlRev)!==''&&+dgt(x.urlRev)<+x.pub.rev;
+  if(stale) return pubA;
+  return `<a href="${esc(x.url)}" target="_blank" rel="noopener" data-src title="${esc(r.openFile)}">📄 PDF${x.urlBy&&x.urlBy.startsWith('title')?' ≈':''}</a>`;
+}
+const REPL_RE=/[A-Za-z0-9&]+(?:[-.][A-Za-z0-9&]+)+/g;
+function replHTML(txt){  // "GWI-023" → liên kết bấm mở ngay WI thay thế (có file thì mở file, chưa có thì mở dòng sổ)
+  return esc(txt).replace(REPL_RE,m=>REG.some(z=>(z.code||'').toUpperCase()===m.toUpperCase())?`<a class="rp" data-repl="${m}" title="${esc(R().openRepl)}">${m}</a>`:m);
+}
+function openRepl(code){
+  const z=REG.find(q=>(q.code||'').toUpperCase()===String(code).toUpperCase()); if(!z){ alert(R().noRepl); return; }
+  const lk=rowLinkUrl(z); if(lk) window.open(lk,'_blank','noopener'); else regModal(z);
+}
+function rowLinkUrl(x){ const m=rowLink(x,R()).match(/href="([^"]+)"/); return m?m[1].replace(/&amp;/g,'&'):''; }
+function drawReg(){
+  const r=R(), all=regFiltered(), done=all.filter(x=>x.state!=='todo'), act=done.filter(x=>x.state==='active'), out=done.filter(x=>x.state==='replaced'||x.state==='obsolete'), revd=done.filter(x=>(x.rev||0)>=1);
+  const c30=new Date(Date.now()-30*864e5), p2=n=>String(n).padStart(2,'0'), d30=c30.getFullYear()+'-'+p2(c30.getMonth()+1)+'-'+p2(c30.getDate());
+  const stat=(v,l,c,sub)=>`<div class="card-box stat" style="--sc:${c}"><div class="l">${esc(l)}</div><div class="v">${v}${sub?`<small>${esc(sub)}</small>`:''}</div></div>`;
+  let h=`<div class="stats">${stat(done.length,r.kTotal,'#475569')}${stat(act.length,r.kActive,RSC.active)}${stat(out.length,r.kOut,RSC.replaced)}${stat(revd.length,r.kRev,'#2563eb',rfmt(r.kRevN,{n:revd.reduce((a,x)=>a+(x.rev||0),0)}))}${stat(all.filter(x=>x.state==='todo').length,r.kTodo,RSC.todo)}${stat(done.filter(x=>rdate(x)>=d30).length,r.kNew,'#0891b2')}</div><div class="rgrid">`;
+  // theo dòng tàu
+  const mrows=cnt(done,x=>x.model||'—').map(([m])=>{ const g=done.filter(x=>(x.model||'—')===m); return `<tr><td>${esc(m)}</td><td>${g.length}</td><td>${g.filter(x=>x.state==='active').length}</td><td>${g.filter(x=>x.state==='replaced'||x.state==='obsolete').length}</td><td>${g.filter(x=>(x.rev||0)>=1).length}</td><td class="dim">${esc(fmtD(maxD(g.map(rdate))))}</td></tr>`; }).join('');
+  h+=`<div class="card-box rpanel"><h3>${esc(r.pModel)}</h3><table class="rtab"><thead><tr><th>${esc(r.cModel)}</th><th>${esc(r.cTot)}</th><th>${esc(r.cAct)}</th><th>${esc(r.cOut)}</th><th>${esc(r.cRev)}</th><th>${esc(r.cLast)}</th></tr></thead><tbody>${mrows}<tr class="tot"><td>${esc(r.total)}</td><td>${done.length}</td><td>${act.length}</td><td>${out.length}</td><td>${revd.length}</td><td></td></tr></tbody></table></div>`;
+  // theo người soạn
+  const brows=cnt(done,rby).map(([b,n])=>{ const g=done.filter(x=>rby(x)===b), ds=g.map(rdate); return `<tr><td>${esc(b)}</td><td>${n}</td><td>${done.length?(100*n/done.length).toFixed(1):0}%</td><td>${g.filter(x=>x.state==='active').length}</td><td class="dim">${esc(fmtD(minD(ds)))}</td><td class="dim">${esc(fmtD(maxD(ds)))}</td></tr>`; }).join('');
+  h+=`<div class="card-box rpanel"><h3>${esc(r.pBy)}</h3><table class="rtab"><thead><tr><th>${esc(r.cPrep)}</th><th>${esc(r.cTot)}</th><th>${esc(r.cPct)}</th><th>${esc(r.cAct)}</th><th>${esc(r.cFirst)}</th><th>${esc(r.cLast)}</th></tr></thead><tbody>${brows}</tbody></table></div>`;
+  // theo tháng
+  const mc=new Map(); done.forEach(x=>{ const d=rdate(x); if(d) mc.set(d.slice(0,7),(mc.get(d.slice(0,7))||0)+1); });
+  let mh=`<div class="note">${esc(r.noMonth)}</div>`;
+  if(mc.size){ const last=[...mc.keys()].sort().slice(-1)[0]; let y=+last.slice(0,4), m=+last.slice(5), ms=[]; for(let i=0;i<18;i++){ ms.unshift(y+'-'+p2(m)); if(--m<1){ m=12; y--; } }
+    const mx=Math.max(1,...ms.map(k=>mc.get(k)||0)), first=ms[0], older=done.filter(x=>rdate(x)&&rdate(x).slice(0,7)<first).length, und=done.filter(x=>!rdate(x)).length;
+    mh=`<div class="mchart">${ms.map(k=>{ const n=mc.get(k)||0; return `<div class="c${n?'':' z'}" title="${esc(p2(+k.slice(5))+'/'+k.slice(0,4)+': '+n)}">${n?`<b>${n}</b>`:''}<i style="height:${Math.max(n?3:1,Math.round(100*n/mx*.82))}%"></i></div>`; }).join('')}</div><div class="mlab">${ms.map(k=>`<span>${p2(+k.slice(5))}/${k.slice(2,4)}</span>`).join('')}</div><div class="note" style="margin-top:6px">${esc(rfmt(r.older,{m:p2(+first.slice(5))+'/'+first.slice(0,4),n:older,u:und}))}</div>`; }
+  h+=`<div class="card-box rpanel" style="grid-column:1/-1"><h3>${esc(r.pMonth)}</h3>${mh}</div>`;
+  // theo công đoạn + loại
+  const ar=cnt(done,x=>x.area||'—'), amax=Math.max(1,...ar.map(a=>a[1]));
+  h+=`<div class="card-box rpanel"><h3>${esc(r.pArea)}</h3>${ar.map(([a,n])=>`<div class="hbar"><span class="nm" title="${esc(a)}">${esc(a)}</span><span class="tr"><i style="width:${Math.round(100*n/amax)}%"></i></span><b>${n}</b></div>`).join('')}</div>`;
+  const kc=new Map(cnt(done,x=>x.kind));
+  h+=`<div class="card-box rpanel"><h3>${esc(r.pKind)}</h3><div class="kinds">${['wi','gwi','rwi','pdf'].map(k=>`<div><b>${kc.get(k)||0}</b><span>${esc(r.kind[k])}</span></div>`).join('')}</div></div></div>`;
+  // bảng
+  const k=rsort.k, d=rsort.d, val=x=>k==='rev'?(x.rev==null?-1:x.rev):k==='finished'?(rdate(x)||''):fold(x[k]||'');
+  const rows=all.slice().sort((a,b)=>{ const A=val(a),B=val(b); if(A===B) return 0; if((k==='finished'||k==='code'||k==='prepBy'||k==='apprBy'||k==='model'||k==='area')&&(!A||!B)) return !A?1:-1; return (A>B?1:-1)*d; });
+  const shown=rows.slice(0,rshow), th=(key,lab)=>`<th data-k="${key}">${esc(lab)}${k===key?(d<0?' ▼':' ▲'):''}</th>`;
+  h+=`<div class="note" style="margin:0 2px 6px">${esc(rfmt(r.rows,{n:rows.length}))}</div><div class="card-box rwrap">${rows.length?`<table id="regTable"><thead><tr>${th('code',r.cCode)}${th('title',r.cTitle)}${th('model',r.cModel)}${th('area',r.cArea)}${th('rev',r.cRevN)}${th('state',r.cState)}${th('prepBy',r.cPrep)}${th('apprBy',r.cAppr)}${th('finished',r.cFin)}<th style="cursor:default">${esc(r.cSrc)}</th></tr></thead><tbody>`
+   +shown.map(x=>`<tr data-id="${x.id}"><td class="cd">${x.code?esc(x.code):`<span class="note">${esc(r.noCode)}</span>`}${x.code&&ACKS[String(x.code).replace(/\s+/g,'').toUpperCase()]?(a=>` <span class="pill" title="${lang==='en'?'Confirmed reading the current Rev '+a.rev:'Đã xác nhận đọc Rev hiện hành '+a.rev}" style="${a.count?'':'opacity:.55'}">👁 ${a.count}</span>`)(ACKS[String(x.code).replace(/\s+/g,'').toUpperCase()]):''}</td><td>${esc(x.title)}${x.lostOriginal?` <span class="pill" title="${esc(r.scan)}">scan</span>`:''}${x.oldCode?` <span class="note">(${esc(x.oldCode)})</span>`:''}${x.note?`<div class="note" style="max-width:460px">${esc(x.note.length>110?x.note.slice(0,108)+'…':x.note)}</div>`:''}</td><td class="sm">${esc(x.model)}</td><td class="sm">${esc(x.area)}</td><td class="sm">${x.rev==null?'':x.rev}</td><td>${rst(x.state)}${x.replacedBy?` <span class="note">→ ${replHTML(x.replacedBy)}</span>`:''}</td><td class="sm">${esc(x.prepBy)}</td><td class="sm">${esc(x.apprBy)}</td><td class="sm">${esc(fmtD(rdate(x)))}</td><td class="sm">${rowLink(x,r)}</td></tr>`).join('')
+   +`</tbody></table>`:`<div class="note" style="padding:24px">${esc(r.none)}</div>`}</div>${rows.length>shown.length?`<div style="text-align:center;margin:12px"><button class="btn" id="rMore" type="button">${esc(r.more)} (${rows.length-shown.length})</button></div>`:''}`;
+  $('regOut').innerHTML=h;
+  document.querySelectorAll('#regTable th[data-k]').forEach(t=>t.addEventListener('click',()=>{ const kk=t.dataset.k; rsort=rsort.k===kk?{k:kk,d:-rsort.d}:{k:kk,d:kk==='finished'||kk==='rev'?-1:1}; drawReg(); }));
+  document.querySelectorAll('#regTable tbody tr').forEach(t=>t.addEventListener('click',e=>{ const rp=e.target.closest('[data-repl]'); if(rp){ e.stopPropagation(); openRepl(rp.dataset.repl); return; } if(e.target.closest('[data-src]')) return; regModal(REG.find(z=>z.id===+t.dataset.id)); }));
+  if($('rMore')) $('rMore').addEventListener('click',()=>{ rshow+=200; drawReg(); });
+}
+function exportReg(){
+  const r=R(), rows=regFiltered(), q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const head=['Code','Old code','Title','Model','Type','Work area','Kind','Rev','Status','Replaced by','Author','Approver','Finished','Applying from','Lost original','Note','WI file link','File rev'];
+  const body=rows.map(x=>[x.code,x.oldCode,x.title,x.model,x.type,x.area,x.kind,x.rev,x.state,x.replacedBy,x.prepBy,x.apprBy,x.finished,x.applying,x.lostOriginal?'yes':'',x.note,x.url,x.urlRev].map(q).join(','));
+  const url=URL.createObjectURL(new Blob(['﻿'+head.map(q).join(',')+'\r\n'+body.join('\r\n')],{type:'text/csv;charset=utf-8'})), a=document.createElement('a');
+  a.href=url; a.download='WI-register-'+today()+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function fileBlock(v){
+  const r=R(), pub=v.pub&&v.code?`<div style="margin-top:8px"><button class="btn" type="button" data-pub="${esc(v.code)}">${esc(r.pubBtn)} · Rev ${esc(v.pub.rev)}</button> <button class="btn" type="button" data-dl="${esc(v.code)}">${esc(r.dlPdf)}</button></div>`:'';
+  if(!v.url) return (v.id?`<div class="note">${esc(r.noFile)}</div>`:'')+pub; return fileBlock2(v)+pub; }
+function fileBlock2(v){
+  const r=R();
+  if(v.urlBy==='server') return `<a class="btn pri" href="${esc(v.url)}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">📄 ${esc(r.openFile)}</a> <span class="note">${esc(rfmt(MT().srvInfo,{rev:v.urlRev||'—'}))}</span>`;
+  const dig=z=>String(z||'').replace(/\D/g,''), diff=v.urlRev&&dig(v.urlRev)!==''&&v.rev!=null&&+dig(v.urlRev)!==+v.rev;
+  const st=v.urlStatus&&v.urlStatus!=='other'?' · '+v.urlStatus:'';
+  return `<a class="btn pri" href="${esc(v.url)}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">📄 ${esc(r.openFile)}</a> <span class="note">${esc(rfmt(r.fileInfo,{rev:v.urlRev||'—',st}))}</span>`
+   +(diff?`<div class="am bad" style="margin-top:6px">${esc(rfmt(r.revDiff,{f:v.urlRev,r:v.rev}))}</div>`:'')+(v.urlBy&&v.urlBy.startsWith('title')?`<div class="note" style="margin-top:6px;color:#b45309">${esc(r.byTitle)}</div>`:'')
+   +((v.urlAlts||[]).length?`<div class="note" style="margin-top:8px">${esc(r.others)}: `+v.urlAlts.map((a,i)=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc((a.rev||'#'+(i+1))+(a.status&&a.status!=='other'?' · '+a.status:''))}</a>`).join(' · ')+'</div>':'');
+}
+function regModal(x){
+  const r=R(), edit=regCan, isNew=!x, v=x||{code:'',oldCode:'',model:rf.model||'',type:'',area:'',kind:'',title:'',rev:0,state:'active',replacedBy:'',prepBy:'',apprBy:'',finished:'',applying:'',note:'',lostOriginal:false,source:'manual',url:''};
+  const cat=v.code&&catOf(v.code), src=v.source==='request'?r.srcR+(v.reqCode?' '+v.reqCode:''):v.source==='manual'?r.srcM:r.srcX;
+  const m=document.createElement('div'); m.className='rmask';
+  const inp=(id,lab,val,extra)=>`<div${extra&&extra.w2?' class="w2"':''}><label for="${id}">${esc(lab)}</label><input class="fld" id="${id}" value="${esc(val==null?'':val)}"${edit?'':' disabled'}${extra&&extra.type?` type="${extra.type}"`:''}${extra&&extra.list?` list="${extra.list}"`:''}></div>`;
+  m.innerHTML=`<div class="rbox"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><h2 style="margin:0;font-size:18px;color:var(--ink);flex:1">${esc(isNew?r.mTitleAdd:edit?r.mTitleEdit:r.mTitleView)}</h2><button class="btn" id="mClose" type="button">${esc(r.cancel)}</button></div>
+  <div class="rform">${inp('mCode',r.fCode,v.code)}${inp('mOld',r.fOld,v.oldCode)}${inp('mTitle',r.fTitle,v.title,{w2:1})}${inp('mModel',r.fModel,v.model,{list:'dlModel'})}${inp('mArea',r.fArea,v.area,{list:'dlArea'})}${inp('mType',r.fType,v.type)}${inp('mRev',r.fRev,v.rev==null?'':v.rev,{type:'number'})}
+  <div><label for="mState">${esc(r.fState)}</label><select class="fld" id="mState"${edit?'':' disabled'}>${['active','replaced','obsolete','todo'].map(s=>`<option value="${s}"${v.state===s?' selected':''}>${esc(r.st[s])}</option>`).join('')}</select></div>${inp('mRepl',r.fRepl,v.replacedBy)}
+  ${inp('mPrep',r.fPrep,v.prepBy,{list:'dlPrep'})}${inp('mAppr',r.fAppr,v.apprBy,{list:'dlAppr'})}${inp('mFin',r.fFin,v.finished,{type:'date'})}${inp('mApp',r.fApp,v.applying,{type:'date'})}
+  <div class="w2" id="mFile">${fileBlock(v)}${edit&&v.id&&v.code?`<div style="margin-top:8px"><label class="btn" style="cursor:pointer;display:inline-block"><input type="file" id="mUp" accept="application/pdf,.pdf" hidden>${esc(MT().upBtn)}</label> <span class="note" id="mUpMsg"></span></div>`:''}</div>
+  ${v.state==='replaced'&&v.replacedBy?`<div class="w2"><button class="btn" type="button" id="mRepl2">➜ ${esc(r.openRepl)}: ${esc(v.replacedBy)}</button></div>`:''}
+  <div class="w2" id="mZ3"></div>
+  <div class="w2"><label for="mLink">${esc(r.fLink)}</label><input class="fld" id="mLink" type="url" placeholder="https://…sharepoint.com/…" value="${esc(v.linkUrl||'')}"${edit?'':' disabled'}><div class="note" style="margin-top:3px">${esc(r.fLinkH)}</div></div>
+  <div class="w2"><label for="mNote">${esc(r.fNote)}</label><textarea class="fld" id="mNote" rows="3"${edit?'':' disabled'}>${esc(v.note)}</textarea></div>
+  <label class="w2" style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text)"><input type="checkbox" id="mLost"${v.lostOriginal?' checked':''}${edit?'':' disabled'}>${esc(r.fLost)}</label></div>
+  <datalist id="dlModel">${[...new Set(REG.map(z=>z.model).filter(Boolean))].map(z=>`<option>${esc(z)}</option>`).join('')}</datalist><datalist id="dlArea">${[...new Set(REG.map(z=>z.area).filter(Boolean))].map(z=>`<option>${esc(z)}</option>`).join('')}</datalist>
+  <datalist id="dlPrep">${[...new Set(REG.map(z=>z.prepBy).filter(Boolean))].map(z=>`<option>${esc(z)}</option>`).join('')}</datalist><datalist id="dlAppr">${[...new Set(REG.map(z=>z.apprBy).filter(Boolean))].map(z=>`<option>${esc(z)}</option>`).join('')}</datalist>
+  <div class="note" style="margin-top:10px">${esc(src)}${v.updatedBy&&v.source!=='excel'?' · '+esc(v.updatedBy):''}</div>
+  <div class="am" id="mMsg" style="margin-top:8px"></div>${edit?`<div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><button class="btn pri" id="mSave" type="button">${esc(r.save)}</button></div>`:''}</div>`;
+  document.body.appendChild(m); const g=id=>m.querySelector('#'+id), close=()=>m.remove();
+  /* Khu vực 3D: WI mới chưa có trong gói 3D → chọn khu vực để bản đồ 3D tự thêm vào (tải lại trang 3D một lần là thấy) */
+  const zs=(v.zone3d||[]).map(q=>{ const i=q.indexOf(':'); return {m:q.slice(0,i),z:q.slice(i+1)}; });
+  const digits=t=>String(t||'').replace(/\D/g,'').slice(0,4), tz=lang==='en'?{h:'3D map zone',d:'For a new WI that is not in the 3D pack yet: pick the zone of the 3D model where it belongs — the 3D map adds it there by itself (reload the 3D page once).',add:'＋ Add zone',pick:'— choose a zone —',inPack:'already in the 3D pack',assigned:'zone assigned — the 3D map adds it when its page is reloaded',none:'3D data not loaded',notYet:'not on the 3D map yet',sug:'💡 Suggested from the WI name — click to confirm',nosug:'No existing zone fits this WI well.',newz:'＋ Create a new zone',nzT:'New 3D zone',nzVn:'Name (Vietnamese)',nzEn:'Name (English)',nzNear:'Place next to zone',nzPage:'View',nzOut:'Exterior',nzIn:'Interior / machinery',nzGo:'Create & assign',nzNo:'Cancel',nzPick:'Pick the position on the 3D model',nzRepick:'Pick again on the 3D model',nzPicked:'position picked',nzPickHint:'Opens the 3D model: click the hull exactly where this zone belongs.',nzSkip:'Not now — place it temporarily next to another zone',nzUse:'Use this position',nzCancelPick:'Cancel',nzPickTitle:'Pick the position for',nzPickBarTxt:'Position selected on the model.',nzMade:'Zone created at the picked position and assigned. Save this row.',custom:'new',needName:'Enter the zone name.'}:{h:'Khu vực 3D',d:'Với WI mới chưa có trong gói 3D: chọn khu vực của mô hình 3D mà WI thuộc về — bản đồ 3D tự thêm WI vào đó (tải lại trang 3D một lần là thấy).',add:'＋ Thêm khu vực',pick:'— chọn khu vực —',inPack:'đã có trong gói 3D',assigned:'đã gán khu vực — bản đồ 3D tự thêm khi tải lại trang 3D',none:'Chưa tải được dữ liệu 3D',notYet:'chưa có trên bản đồ 3D',sug:'💡 Gợi ý theo tên WI — bấm để xác nhận',nosug:'Chưa có khu vực nào hợp với WI này.',newz:'＋ Tạo khu vực mới',nzT:'Khu vực 3D mới',nzVn:'Tên (tiếng Việt)',nzEn:'Tên (tiếng Anh)',nzNear:'Đặt cạnh khu vực',nzPage:'Chế độ xem',nzOut:'Bên ngoài',nzIn:'Bên trong / máy móc',nzGo:'Tạo & gán',nzNo:'Huỷ',nzPick:'Chọn vị trí trên mô hình 3D',nzRepick:'Chọn lại vị trí trên mô hình 3D',nzPicked:'đã chọn vị trí',nzPickHint:'Mở mô hình 3D: bấm lên thân tàu đúng chỗ khu vực này thuộc về.',nzSkip:'Chưa chọn — đặt tạm cạnh một khu vực khác',nzUse:'Dùng vị trí này',nzCancelPick:'Huỷ',nzPickTitle:'Chọn vị trí cho',nzPickBarTxt:'Đã chọn vị trí trên mô hình.',nzMade:'Đã tạo khu vực đúng vị trí đã chọn và gán cho WI. Bấm Lưu dòng này.',custom:'mới',needName:'Nhập tên khu vực.'};
+  const modelKey=()=>{ const keys=Object.keys(Z3D||{}), cands=[digits(g('mModel')&&g('mModel').value),digits((g('mCode')&&g('mCode').value||'').replace(/^[A-Za-z]+-/,''))]; for(const c of cands){ const k=keys.find(q=>c&&digits(q)===c); if(k) return k; } return ''; };
+  let nzOpen=false, nzPos=null, nzVal={vn:'',en:'',page:'page1'};
+  const drawZ3=()=>{ const el=g('mZ3'); if(!el) return; const Z=Z3D||{}, keys=Object.keys(Z);
+    if(!keys.length){ el.innerHTML=`<label>🧊 ${esc(tz.h)}</label><div class="note">${esc(Z3D?tz.none:'…')}</div>`; return; }
+    const code=(g('mCode')?g('mCode').value:v.code||'').trim().toUpperCase(), packs=keys.filter(k=>code&&Z[k].codes.includes(code));
+    const asg=zs.filter(q=>q.z), st=code?(packs.length?`<span style="color:var(--ok)">✔ ${esc(tz.inPack)}: ${esc(packs.join(', '))}</span>`:asg.length?`<span style="color:var(--ok)">✔ ${esc(tz.assigned)}: ${esc(asg.map(q=>q.m+' '+q.z.split('_')[0]).join(', '))}</span>`:`<span style="color:var(--warn,#b45309)">⚠ ${esc(tz.notYet)}</span>`):'';
+    const mk=modelKey(), titleTxt=(g('mTitle')?g('mTitle').value:v.title||''), sugg=(edit&&mk&&!packs.length)?zsuggest(titleTxt,mk):[];
+    const zname=q=>`${q.id.split('_')[0]==='ZX'?'★':q.id.split('_')[0]} · ${lang==='en'?q.en||q.vn:q.vn||q.en}`;
+    let sg='';
+    if(edit&&mk&&!packs.length){
+      sg=`<div style="margin:4px 0 6px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--blue-soft)"><div class="note" style="margin:0 0 4px;font-weight:700">${esc(tz.sug)} <span style="font-weight:400">(${esc(mk)})</span></div>`
+       +(sugg.length?sugg.map(x=>`<button type="button" class="btn" data-zs="${esc(x.z.id)}" style="margin:2px 6px 2px 0;text-align:left" title="${esc((x.hit||[]).join(', '))}">${esc(zname(x.z))} <b style="color:${x.pct>=45?'var(--ok)':'var(--muted)'}">${x.pct}%</b></button>`).join(''):`<span class="note">${esc(tz.nosug)}</span>`)
+       +`<div style="margin-top:4px"><button type="button" class="btn${sugg.length&&sugg[0].pct>=45?'':' pri'}" id="mZnew">${esc(tz.newz)}</button></div>`
+       +(nzOpen?`<div id="mZform" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><div style="font-weight:700;margin-bottom:4px">${esc(tz.nzT)} · ${esc(mk)}</div><label>${esc(tz.nzVn)}</label><input class="fld" id="nzVn" value="${esc(nzVal.vn)}"><label>${esc(tz.nzEn)}</label><input class="fld" id="nzEn" value="${esc(nzVal.en)}"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:4px"><div style="min-width:160px"><label>${esc(tz.nzPage)}</label><select class="fld" id="nzPage"><option value="page1"${nzVal.page==='page1'?' selected':''}>${esc(tz.nzOut)}</option><option value="page2"${nzVal.page==='page2'?' selected':''}>${esc(tz.nzIn)}</option></select></div><div style="flex:1;min-width:220px"><button type="button" class="btn${nzPos?'':' pri'}" id="nzPick" style="width:100%">📍 ${esc(nzPos?tz.nzRepick:tz.nzPick)}</button></div></div><div class="note" id="nzPosTxt" style="margin-top:4px;color:${nzPos?'var(--ok)':'var(--muted)'}">${nzPos?'✔ '+esc(tz.nzPicked)+' ('+nzPos.anchor.map(n=>n.toFixed(2)).join(', ')+')':esc(tz.nzPickHint)}</div><details id="nzAdv" style="margin-top:4px"><summary class="note" style="cursor:pointer">${esc(tz.nzSkip)}</summary><label>${esc(tz.nzNear)}</label><select class="fld" id="nzNear">${(Z[mk].zones||[]).map(q=>`<option value="${esc(q.id)}"${sugg[0]&&sugg[0].z.id===q.id?' selected':''}>${esc(zname(q))}</option>`).join('')}</select></details><div class="am" id="nzMsg"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px"><button type="button" class="btn" id="nzNo">${esc(tz.nzNo)}</button><button type="button" class="btn pri" id="nzGo">${esc(tz.nzGo)}</button></div></div>`:'')+`</div>`;
+    }
+    el.innerHTML=`<label>🧊 ${esc(tz.h)} ${st}</label>`+sg+zs.map((q,i)=>`<div style="display:flex;gap:6px;margin:4px 0"><select class="fld" data-zm="${i}" style="width:130px"${edit?'':' disabled'}>${keys.map(k=>`<option${k===q.m?' selected':''}>${esc(k)}</option>`).join('')}</select><select class="fld" data-zz="${i}" style="flex:1"${edit?'':' disabled'}><option value="">${esc(tz.pick)}</option>${((Z[q.m]||{}).zones||[]).map(z=>`<option value="${esc(z.id)}"${z.id===q.z?' selected':''}>${esc(zname(z))}${z.custom?' ('+esc(tz.custom)+')':''}</option>`).join('')}</select>${edit?`<a data-zx="${i}" style="cursor:pointer;align-self:center">✕</a>`:''}</div>`).join('')+(edit?`<button class="btn" type="button" id="mZ3add" style="margin-top:4px">${esc(tz.add)}</button>`:'')+`<div class="note" style="margin-top:3px">${esc(tz.d)}</div>`;
+    el.querySelectorAll('[data-zm]').forEach(s2=>s2.onchange=()=>{ const q=zs[+s2.dataset.zm]; q.m=s2.value; q.z=''; drawZ3(); });
+    el.querySelectorAll('[data-zz]').forEach(s2=>s2.onchange=()=>{ zs[+s2.dataset.zz].z=s2.value; drawZ3(); });
+    el.querySelectorAll('[data-zx]').forEach(a=>a.onclick=()=>{ zs.splice(+a.dataset.zx,1); drawZ3(); });
+    el.querySelectorAll('[data-zs]').forEach(b=>b.onclick=()=>{ const row=zs.find(q=>q.m===mk&&!q.z); if(row) row.z=b.dataset.zs; else zs.push({m:mk,z:b.dataset.zs}); drawZ3(); });
+    const ad=g('mZ3add'); if(ad) ad.onclick=()=>{ const def=mk||keys[0]; zs.push({m:def,z:''}); drawZ3(); };
+    const nb=g('mZnew'); if(nb) nb.onclick=()=>{ nzOpen=!nzOpen; if(nzOpen){ const t=String(titleTxt||'').replace(/^(SW\d+\w*|WI|RWI|GWI)[-\s]*/i,'').replace(/\s+(installation\s+)?procedure\s*$/i,'').trim(); nzVal={vn:t,en:t,page:'page1'}; nzPos=null; } drawZ3(); if(nzOpen&&g('nzVn')){ g('nzVn').focus(); g('nzVn').select(); } };
+    [['nzVn','vn'],['nzEn','en'],['nzPage','page']].forEach(([id,k])=>{ const e2=g(id); if(e2) e2.oninput=e2.onchange=()=>{ nzVal[k]=e2.value; }; });
+    const pk=g('nzPick'); if(pk) pk.onclick=()=>{ nzVal.vn=g('nzVn').value; nzVal.en=g('nzEn').value; nzVal.page=g('nzPage').value;
+      const ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;z-index:5000;background:#0b1220;display:flex;flex-direction:column'; let pending=null;
+      ov.innerHTML=`<div style="display:flex;gap:10px;align-items:center;padding:8px 14px;background:#0f172a;color:#e2e8f0"><b style="flex:1;min-width:0">📍 ${esc(tz.nzPickTitle)}: ${esc(nzVal.vn||nzVal.en)} — ${esc(mk)}</b><button class="btn" type="button" id="nzPkX">${esc(tz.nzCancelPick)}</button></div><iframe src="../wi3d/${esc(mk)}_Work_Instruction_3D_Map.html?pick=1" style="flex:1;border:0;width:100%"></iframe><div id="nzPkBar" style="display:none;gap:10px;align-items:center;justify-content:center;padding:10px;background:#0f172a;color:#e2e8f0"><span id="nzPkTxt"></span><button class="btn pri" type="button" id="nzPkOk">${esc(tz.nzUse)}</button></div>`;
+      document.body.appendChild(ov); const done=()=>{ window.removeEventListener('message',onMsg); ov.remove(); };
+      const onMsg=e=>{ if(e.origin!==location.origin||!e.data||!e.data.wi3dPick) return; pending=e.data.wi3dPick; ov.querySelector('#nzPkBar').style.display='flex'; ov.querySelector('#nzPkTxt').textContent='✔ '+tz.nzPickBarTxt+' ('+pending.anchor.map(n=>n.toFixed(2)).join(', ')+')'; };
+      window.addEventListener('message',onMsg); ov.querySelector('#nzPkX').onclick=done; ov.querySelector('#nzPkOk').onclick=()=>{ if(pending) nzPos=pending; done(); drawZ3(); }; };
+    const no=g('nzNo'); if(no) no.onclick=()=>{ nzOpen=false; drawZ3(); };
+    const go=g('nzGo'); if(go) go.onclick=async()=>{ const vn=g('nzVn').value.trim(), en=g('nzEn').value.trim()||vn; if(vn.length<3){ g('nzMsg').className='am bad'; g('nzMsg').textContent=tz.needName; return; }
+      if(!nzPos&&!g('nzAdv').open){ g('nzMsg').className='am bad'; g('nzMsg').textContent=tz.nzPickHint; return; } go.disabled=true;
+      try{ const j=await post('/zones3d',{model:mk,title_vn:vn,title_en:en,page:g('nzPage').value,near:nzPos?'':g('nzNear').value}); if(nzPos) await put('/zones3d/'+encodeURIComponent(j.zone.id)+'?model='+encodeURIComponent(mk),{anchor:nzPos.anchor,cam:nzPos.cam}); await loadZones3d(true); const row=zs.find(q=>q.m===mk&&!q.z); if(row) row.z=j.zone.id; else zs.push({m:mk,z:j.zone.id}); nzOpen=false; nzPos=null; drawZ3(); const el2=g('mZ3'); if(el2) el2.insertAdjacentHTML('afterbegin',`<div class="am good" style="margin-bottom:6px">${esc(tz.nzMade)}</div>`); }
+      catch(e){ go.disabled=false; g('nzMsg').className='am bad'; g('nzMsg').textContent=e.detail||T().err; } };
+  };
+  drawZ3(); loadZones3d(true).then(drawZ3); if(g('mCode')) g('mCode').addEventListener('input',()=>{ if(Z3D&&Object.keys(Z3D).length) drawZ3(); }); ['mTitle','mModel'].forEach(id=>{ if(g(id)) g(id).addEventListener('change',()=>{ if(Z3D&&Object.keys(Z3D).length) drawZ3(); }); }); m.querySelectorAll('[data-pub]').forEach(b=>b.onclick=()=>openPub(b.dataset.pub)); m.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>dlPub(b.dataset.dl)); if(g('mUp')) g('mUp').onchange=async()=>{ const f=g('mUp').files[0]; if(!f) return; g('mUpMsg').textContent=MT().loading; const fd=new FormData(); fd.append('file',f); try{ const j=await call('/registry/'+v.id+'/file',{method:'POST',body:fd}); const i=REG.findIndex(z=>z.id===j.item.id); if(i>=0) REG[i]=j.item; close(); renderReg(); regModal(j.item); }catch(e){ g('mUpMsg').textContent=e.detail||MT().err; } }; if(g('mRepl2')) g('mRepl2').onclick=()=>{ close(); openRepl(v.replacedBy.match(REPL_RE)?.[0]||v.replacedBy); };
+  m.addEventListener('mousedown',e=>{ if(e.target===m) close(); }); g('mClose').onclick=close;
+  if(edit) g('mSave').onclick=async()=>{
+    const title=g('mTitle').value.trim(); if(title.length<3){ g('mMsg').className='am bad'; g('mMsg').textContent=r.needTitle; return; }
+    const rv=g('mRev').value.trim(), body={code:g('mCode').value.trim(),oldCode:g('mOld').value.trim(),title,model:g('mModel').value.trim(),area:g('mArea').value.trim(),type:g('mType').value.trim(),rev:rv===''?null:+rv,state:g('mState').value,replacedBy:g('mRepl').value.trim(),prepBy:g('mPrep').value.trim(),apprBy:g('mAppr').value.trim(),finished:g('mFin').value,applying:g('mApp').value,note:g('mNote').value.trim(),lostOriginal:g('mLost').checked,linkUrl:g('mLink').value.trim(),kind:v.kind||'',zone3d:zs.filter(q=>q.m&&q.z).map(q=>q.m+':'+q.z)};
+    g('mSave').disabled=true;
+    try{ const j=isNew?await post('/registry',body):await put('/registry/'+v.id,body); const i=REG.findIndex(z=>z.id===j.item.id); if(i>=0) REG[i]=j.item; else REG.push(j.item); close(); renderReg(); loadReqs(); api('/catalog').then(c=>{ CAT=c.items||[]; }).catch(()=>{}); }
+    catch(e){ g('mSave').disabled=false; g('mMsg').className='am bad'; g('mMsg').textContent=e.detail||T().err; }
+  };
+}
+
+
+/* ───────── WI Map: PDF bản đồ tự gắn link mới nhất + tải file WI lên máy chủ ───────── */
+const MAPT={vi:{tab:'🗺 WI Map',title:'WI Map — bản đồ quy trình theo tàu',desc:'Vẽ bố cục trong Word → Save as PDF → tải lên. Hệ thống tự gắn link mới nhất cho từng nhãn mã WI mỗi lần mở bản đồ.',
+ upTitle:'Tải PDF bản đồ (từ Word)',upHint:'Chọn nhiều file một lúc. Tên file phải chứa tên tàu (AM1370, AM1270, AM1160XL, AM1600, Mast hoặc Repair); “(Vietnamese)” = bản tiếng Việt, còn lại = bản tiếng Anh. Repair List dùng cho cả hai.',pick:'⬆ Chọn file PDF…',
+ open:'Mở PDF',reup:'Tải bản mới',det:'Chi tiết nhãn',labels:'nhãn',none:'Chưa có PDF',lbl:{server:'Trên máy chủ',sharepoint:'SharePoint',old:'Link cũ trong file',none:'Chưa có link',other:'Khác'},
+ noLinkT:'Nhãn chưa có file WI',noLinkD:'Các nhãn này chưa tìm được file: tải file WI lên máy chủ (bên dưới) hoặc dán link ở Sổ WI.',missT:'WI chưa có trên bản đồ nào',missD:'WI đang hiệu lực nhưng chưa thấy nhãn trên bản đồ. WI cũ có thể không cần; WI mới duyệt thì thêm nhãn vào Word rồi tải PDF lên lại.',
+ sug:'Nên đặt trên',kMaps:'Bản đồ',kLabels:'Nhãn WI',kLinked:'Nhãn đã có file',kOnServer:'WI có file trên máy chủ',openWi:'Bấm để mở WI này',clickOpen:'Bấm vào hình để mở PDF đầy đủ (bấm được từng nhãn).',noFileWi:'WI này chưa có file — mở dòng trong Sổ WI.',fileT:'Đưa file WI lên máy chủ',fileD:'Tải các PDF WI (nhiều file một lúc). Mã WI đọc từ ĐẦU tên file, ví dụ “GWI-045 Boat Weight Test-rev2.pdf”. WI có file trên máy chủ sẽ có link ổn định (không đổi khi lên Rev) ở Sổ WI, bản đồ và bot Zalo.',
+ have:'WI hiệu lực đã có file trên máy chủ',res:'Kết quả',loading:'Đang tải…',same:'giống bản đã có',saved:'đã lưu',page:'Trang',wi:'Mã / nhãn',st:'Link',editOnly:'Chỉ người soạn / duyệt WI tải lên được.',upBtn:'⬆ Tải file PDF lên máy chủ',srvInfo:'File trên máy chủ: {rev}',err:'Có lỗi, thử lại.'},
+ en:{tab:'🗺 WI Map',title:'WI Map — process map per boat',desc:'Draw the layout in Word → Save as PDF → upload. The system attaches the latest link to every WI label each time a map is opened.',
+ upTitle:'Upload map PDFs (from Word)',upHint:'Select several files at once. The file name must contain the boat (AM1370, AM1270, AM1160XL, AM1600, Mast or Repair); “(Vietnamese)” = Vietnamese version, otherwise English. Repair List serves both.',pick:'⬆ Choose PDF files…',
+ open:'Open PDF',reup:'Upload new',det:'Label details',labels:'labels',none:'No PDF yet',lbl:{server:'On server',sharepoint:'SharePoint',old:'Old link in file',none:'No link',other:'Other'},
+ noLinkT:'Labels without a WI file',noLinkD:'No file found for these labels: upload the WI file to the server (below) or paste a link in the register.',missT:'WIs not on any map',missD:'Active WIs with no label on any map. Old ones may not need it; for a newly approved WI add its label in Word and upload the PDF again.',
+ sug:'Suggested map',kMaps:'Maps',kLabels:'WI labels',kLinked:'Labels with a file',kOnServer:'WIs with a server file',openWi:'Click to open this WI',clickOpen:'Click the picture to open the full PDF (labels are clickable).',noFileWi:'No file for this WI yet — opening its register row.',fileT:'Put WI files on the server',fileD:'Upload WI PDFs (several at once). The WI code is read from the START of the file name, e.g. “GWI-045 Boat Weight Test-rev2.pdf”. A WI with a server file gets a stable link (unchanged on a new Rev) in the register, the maps and the Zalo bot.',
+ have:'Active WIs with a file on the server',res:'Result',loading:'Loading…',same:'same as existing',saved:'saved',page:'Page',wi:'Code / label',st:'Link',editOnly:'Only WI writers / approvers can upload.',upBtn:'⬆ Upload PDF to the server',srvInfo:'File on server: {rev}',err:'Something went wrong, try again.'}};
+const MT=()=>MAPT[lang]; let MAPD=null, mapOpen='', mapPg={}, mapEdit='', mapLb=0, MGEO={};
+const MLT={vi:{edit:'✎ Sửa nhãn',done:'✔ Xong sửa nhãn',hint:'Bấm vào chỗ trống trên hình để đặt nhãn WI mới · kéo nhãn xanh để dời · ✕ để xoá. Khung xám nét đứt là nhãn có sẵn trong file PDF (sửa bằng Word). Nhãn đặt tay tự lấy link từ Sổ WI và còn nguyên khi tải PDF bản đồ mới.',code:'Mã WI',scope:'Áp dụng cho',both:'Cả bản VI và EN',only:'Chỉ bản',add:'Thêm nhãn',cancel:'Huỷ',del:'Xoá nhãn này?',nolink:'chưa có file / link — nhãn này chưa mở được WI',pick:'Chọn hoặc gõ mã WI…',err:'Có lỗi, thử lại.'},
+ en:{edit:'✎ Edit labels',done:'✔ Done editing',hint:'Click an empty spot on the map to place a new WI label · drag a blue label to move it · ✕ to delete. Grey dashed frames are labels already in the PDF (change them in Word). Hand-placed labels take their link from the WI register and survive uploading a new map PDF.',code:'WI code',scope:'Applies to',both:'Both VI and EN versions',only:'Only the',add:'Add label',cancel:'Cancel',del:'Delete this label?',nolink:'no file / link yet — this label cannot open a WI',pick:'Pick or type a WI code…',err:'Something went wrong, try again.'}};
+const ML=()=>MLT[lang];
+/* sửa nhãn trực tiếp trên bản đồ: bấm chỗ trống = thêm, kéo = dời, ✕ = xoá (lưu ở máy chủ, vẽ + gắn link khi dựng PDF) */
+async function mlInit(){
+  const st=$('mlStage'); if(!st) return; const k=st.dataset.k, l=st.dataset.l, pg=+st.dataset.p, gk=k+'-'+l;
+  try{ MGEO[gk]=await api('/map/'+k+'/'+l+'/geometry'); }catch(e){ $('mlLay').innerHTML=`<div class="note" style="color:var(--bad);line-height:1.4;padding:8px">${esc(e.detail||ML().err)}</div>`; return; }
+  mlDraw();
+  st.onpointerdown=e=>{
+    const tag=e.target.closest('.mlM'), g=MGEO[gk], P=g.pages.find(q=>q.n===pg)||g.pages[0], r=st.getBoundingClientRect();
+    if(e.target.closest('.mlPop')) return;
+    if(e.target.closest('[data-mldel]')){ e.stopPropagation(); const id=+tag.dataset.id; if(confirm(ML().del)) mlSave(async()=>{ await del('/maplabels/'+id); }); return; }
+    if(tag){ e.preventDefault(); const m0=g.manual.find(q=>q.id===+tag.dataset.id), sx=e.clientX, sy=e.clientY; let moved=false, nx=m0.x, ny=m0.y; try{ tag.setPointerCapture(e.pointerId); }catch(x){}
+      tag.onpointermove=ev=>{ if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>3) moved=true; if(!moved) return; nx=Math.min(Math.max(0,m0.x+(ev.clientX-sx)/r.width),1-m0.w); ny=Math.min(Math.max(0,m0.y+(ev.clientY-sy)/r.height),1-m0.h); tag.style.left=nx*100+'%'; tag.style.top=ny*100+'%'; };
+      tag.onpointerup=async()=>{ tag.onpointermove=tag.onpointerup=null; if(moved) mlSave(async()=>{ await put('/maplabels/'+m0.id,{x:nx,y:ny,page:pg}); }); };
+      return; }
+    // bấm chỗ trống → hộp thêm nhãn
+    mlClosePop(); const x=Math.min(Math.max(0,(e.clientX-r.left)/r.width),0.97), y=Math.min(Math.max(0,(e.clientY-r.top)/r.height),0.97), t=ML();
+    const pop=document.createElement('div'); pop.className='mlPop'; pop.style.cssText=`position:absolute;z-index:30;line-height:1.3;left:${Math.min(x*100,60)}%;top:${Math.min(y*100+1,75)}%;width:290px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(15,23,42,.3);padding:10px 12px;cursor:default`;
+    const act=REG.filter(q=>q.state==='active'&&q.code);
+    pop.innerHTML=`<label style="font-size:12px;font-weight:700">${esc(t.code)}</label><input class="fld" id="mlCode" list="mlDl" placeholder="${esc(t.pick)}" autocomplete="off"><datalist id="mlDl">${act.map(q=>`<option value="${esc(q.code)}">${esc(q.title)}</option>`).join('')}</datalist><label style="font-size:12px;font-weight:700;margin-top:6px;display:block">${esc(t.scope)}</label><select class="fld" id="mlScope"><option value="*">${esc(t.both)}</option><option value="${l}">${esc(t.only)} ${l.toUpperCase()}</option></select><div class="am" id="mlMsg"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button class="btn" type="button" id="mlNo">${esc(t.cancel)}</button><button class="btn pri" type="button" id="mlOk">${esc(t.add)}</button></div>`;
+    $('mlWrap').appendChild(pop); pop.onpointerdown=ev=>ev.stopPropagation(); setTimeout(()=>$('mlCode').focus(),30);
+    $('mlNo').onclick=mlClosePop;
+    $('mlOk').onclick=async()=>{ const code=$('mlCode').value.trim(); if(code.length<3) return; $('mlOk').disabled=true; try{ await post('/maplabels',{key:k,lang:$('mlScope').value,page:pg,x,y,code}); mlClosePop(); await mlAfter(); }catch(er){ $('mlOk').disabled=false; $('mlMsg').className='am bad'; $('mlMsg').textContent=er.detail||t.err; } };
+    pop.querySelector('#mlCode').addEventListener('keydown',ev=>{ if(ev.key==='Enter') $('mlOk').click(); if(ev.key==='Escape') mlClosePop(); });
+  };
+}
+const mlClosePop=()=>{ document.querySelectorAll('#mlWrap .mlPop').forEach(x=>x.remove()); };
+async function mlSave(fn){ try{ await fn(); await mlAfter(); }catch(e){ alert(e.detail||ML().err); } }
+async function mlAfter(){ mapLb++; await loadMap(true); }
+function mlDraw(){
+  const st=$('mlStage'), lay=$('mlLay'); if(!st||!lay) return; const g=MGEO[st.dataset.k+'-'+st.dataset.l]; if(!g) return; const pg=+st.dataset.p, P=g.pages.find(q=>q.n===pg)||g.pages[0];
+  const fs=Math.max(7,12*st.clientWidth/P.w);
+  lay.innerHTML=g.auto.filter(a=>a.page===pg).map(a=>`<i style="position:absolute;left:${a.x*100}%;top:${a.y*100}%;width:${a.w*100}%;height:${a.h*100}%;border:1px dashed rgba(100,116,139,.8);box-sizing:border-box;pointer-events:none"></i>`).join('')+
+   g.manual.filter(a=>a.page===pg).map(a=>`<div class="mlM" data-id="${a.id}" title="${esc(a.ok?a.text:ML().nolink)}" style="position:absolute;left:${a.x*100}%;top:${a.y*100}%;width:${a.w*100}%;height:${a.h*100}%;background:rgba(230,240,255,.55);border:1px dashed ${a.ok?'#2563eb':'#dc2626'};border-radius:3px;box-sizing:border-box;cursor:move;display:flex;align-items:center;padding-left:1px;font:400 ${fs}px/1 Calibri,Carlito,Arial,sans-serif;text-decoration:underline;color:#0563c1;white-space:nowrap;overflow:visible;touch-action:none"><span style="pointer-events:none">${esc(a.text)}</span><b data-mldel title="${esc(ML().del)}" style="position:absolute;right:-9px;top:-9px;width:16px;height:16px;border-radius:50%;background:#dc2626;color:#fff;font:700 10px/16px Arial;text-align:center;cursor:pointer">✕</b></div>`).join('');
+}
+async function loadMap(force){
+  const m=MT(); if(MAPD&&!force){ renderMap(); return; }
+  if(!MAPD) $('mapView').innerHTML=`<div class="note" style="padding:30px">${esc(m.loading)}</div>`;
+  try{ MAPD=await api('/map'); if(!REG.length){ try{ const j=await api('/registry'); REG=j.items||[]; regCan=!!j.canEdit; }catch(e){} } renderMap(); }
+  catch(e){ $('mapView').innerHTML=`<div class="note" style="padding:30px;color:var(--bad)">${esc(e.detail||m.err)}</div>`; }
+}
+const mapUrl=(k,l)=>BASES[baseOK]+'/map/'+k+'/'+l+'.pdf';
+function renderMap(){
+  const m=MT(), d=MAPD, can=d.canEdit, L=lang;
+  const SRC=['server','sharepoint','old','none'], COL={server:'#059669',sharepoint:'#93c5fd',old:'#f59e0b',none:'#ef4444',other:'#cbd5e1'};
+  const pick=mp=>mp.langs[L]?L:(mp.langs.vi?'vi':'en');
+  const cnt=lb=>{ const c={}; lb.forEach(x=>{ c[x.src]=(c[x.src]||0)+1; }); return c; };
+  const bad=[]; let nLab=0, nOk=0, nMaps=0;
+  d.maps.forEach(mp=>{ const l=mp.langs[pick(mp)]; if(!l) return; nMaps++; l.labels.forEach(x=>{ nLab++; if(x.src==='server'||x.src==='sharepoint'||x.src==='other') nOk++; else bad.push({map:mp.label,...x}); }); });
+  const stat=(v,lab,c,sub)=>`<div class="card-box stat" style="--sc:${c}"><div class="l">${esc(lab)}</div><div class="v">${v}${sub?`<small>${esc(sub)}</small>`:''}</div></div>`;
+  const act=REG.filter(x=>x.state==='active'&&x.code), onSrv=act.filter(x=>x.urlBy==='server').length;
+  // ── đầu trang: tiêu đề + chọn ngôn ngữ + nút quản lý
+  let h=`<div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:2px 2px 18px"><div style="flex:1;min-width:260px"><h2 style="margin:0;font-size:20px;color:var(--ink)">${esc(m.title)}</h2><div class="note" style="margin-top:2px;max-width:760px">${esc(m.desc)}</div></div>
+   ${can?`<label class="btn pri" title="${esc(m.upHint)}" style="cursor:pointer;display:inline-block;margin:0"><input type="file" id="mapIn" accept="application/pdf,.pdf" multiple hidden>⬆ ${esc(m.upTitle)}</label>`:''}</div>`;
+  if(can) h+=`<div id="mapRes" style="margin:-6px 2px 12px"></div>`;
+  // ── số liệu tóm tắt
+  h+=`<div class="stats">${stat(nMaps,m.kMaps,'#475569')}${stat(nLab,m.kLabels,'#2563eb')}${stat(nLab?Math.round(100*nOk/nLab)+'%':'—',m.kLinked,'#059669',nLab?nOk+'/'+nLab:'')}${can?stat(onSrv,m.kOnServer,'#7c3aed','/ '+act.length):''}</div>`;
+  // ── thẻ từng bản đồ
+  h+=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(430px,100%),1fr));gap:16px;align-items:start;margin-bottom:18px">`+d.maps.map(mp=>{
+    const pl=pick(mp), v=mp.langs[pl];
+    if(!v) return `<div class="card-box" style="padding:16px 18px"><div style="font-weight:700;font-size:16px;color:var(--ink)">${esc(mp.label)}</div><div class="note" style="margin:6px 0 10px">${esc(m.none)}</div>${can?`<label class="btn" style="cursor:pointer;display:inline-block"><input type="file" accept="application/pdf,.pdf" hidden data-mup="${mp.key}-${L}">${esc(m.reup)}</label>`:''}</div>`;
+    const c=cnt(v.labels), tot=v.labels.length||1, pg=Math.min(mapPg[mp.key]||1,v.pages||1), base=BASES[baseOK]+'/map/'+mp.key+'/'+pl, open=mapOpen===mp.key;
+    const bar=`<div style="display:flex;height:8px;border-radius:99px;overflow:hidden;background:#e2e8f0">${SRC.concat(['other']).filter(k=>c[k]).map(k=>`<i title="${esc(m.lbl[k])}: ${c[k]}" style="width:${100*c[k]/tot}%;background:${COL[k]}"></i>`).join('')}</div><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--muted)">${SRC.concat(['other']).filter(k=>c[k]).map(k=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${COL[k]};margin-right:4px"></i>${esc(m.lbl[k])} <b style="color:var(--ink)">${c[k]}</b></span>`).join('')}</div>`;
+    return `<div class="card-box" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px${mapEdit===mp.key&&d.canLabel?';grid-column:1/-1':''}">
+      <div style="display:flex;align-items:baseline;gap:8px"><span style="font-weight:700;font-size:16px;color:var(--ink);flex:1">${esc(mp.label)}</span><span class="note">${v.labels.length} ${esc(m.labels)} · ${esc(fmtD((v.at||'').slice(0,10)))}</span></div>
+      ${mapEdit===mp.key&&d.canLabel?`<div id="mlWrap" style="position:relative"><div id="mlStage" data-k="${mp.key}" data-l="${pl}" data-p="${pg}" style="position:relative;line-height:0;cursor:crosshair;user-select:none;touch-action:none"><img src="${esc(base+'/preview/'+pg+'.jpg?edit=1&v='+encodeURIComponent(v.at)+'&lb='+mapLb)}" alt="${esc(mp.label)}" draggable="false" style="width:100%;border:2px solid var(--blue);border-radius:10px;background:#fff"><div id="mlLay" style="position:absolute;inset:0"></div></div></div><div class="note">${esc(ML().hint)}</div>`:`<a href="${esc(mapUrl(mp.key,pl))}" target="_blank" rel="noopener" title="${esc(m.clickOpen)}" style="display:block;line-height:0"><img loading="lazy" src="${esc(base+'/preview/'+pg+'.jpg?v='+encodeURIComponent(v.at)+'&lb='+mapLb)}" alt="${esc(mp.label)}" style="width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"></a>`}
+      ${(v.pages||1)>1?`<div style="display:flex;gap:6px;align-items:center;margin-top:-2px"><span class="note">${esc(m.page)}</span>${Array.from({length:v.pages},(_,i)=>`<button class="btn" type="button" data-mpg="${mp.key}-${i+1}" style="font-size:12px;padding:2px 10px${pg===i+1?';background:var(--blue-soft);border-color:var(--blue);color:var(--blue-d)':''}">${i+1}</button>`).join('')}</div>`:''}
+      <div>${bar}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="${esc(mapUrl(mp.key,pl))}" target="_blank" rel="noopener" style="text-decoration:none">${esc(m.open)}</a><button class="btn" type="button" data-mdet="${mp.key}">${esc(m.det)} ${open?'▲':'▼'}</button>${d.canLabel?`<button class="btn${mapEdit===mp.key?' pri':''}" type="button" data-mle="${mp.key}">${esc(mapEdit===mp.key?ML().done:ML().edit)}</button>`:''}${can?`<label class="btn" style="cursor:pointer;margin-left:auto"><input type="file" accept="application/pdf,.pdf" hidden data-mup="${mp.key}-${pl}">${esc(m.reup)}</label>`:''}</div>
+      ${open?`<div style="max-height:250px;overflow:auto;border-top:1px solid var(--line);padding-top:6px"><table class="rtab" style="width:100%"><tbody>${v.labels.map(x=>`<tr data-lc="${esc(x.code)}" class="lrow" title="${esc(m.openWi)}"><td style="text-align:left;white-space:normal">${esc(x.text)}</td><td><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${COL[x.src]||COL.other}" title="${esc(m.lbl[x.src]||x.src)}"></i></td></tr>`).join('')}</tbody></table></div>`:''}
+    </div>`; }).join('')+`</div>`;
+  // ── mục cần xử lý (chỉ người soạn / duyệt), gập sẵn cho gọn
+  if(can){
+    const det=(title,desc,body,openIt)=>`<details class="card-box" style="padding:0;margin-bottom:12px"${openIt?' open':''}><summary style="cursor:pointer;padding:14px 18px;font-weight:700;color:var(--ink);list-style:none">${title}</summary><div style="padding:0 18px 16px"><div class="note" style="margin-bottom:8px">${esc(desc)}</div>${body}</div></details>`;
+    if(bad.length) h+=det(`<span style="color:#b45309">${esc(m.noLinkT)}</span> <span class="pill">${bad.length}</span>`,m.noLinkD,`<table class="rtab" style="width:100%"><tbody>${bad.slice(0,60).map(x=>`<tr><td style="text-align:left;white-space:normal">${esc(x.map)} · ${esc(m.page)} ${x.page}: ${esc(x.text)}</td></tr>`).join('')}</tbody></table>`);
+    if(d.missing.length) h+=det(`${esc(m.missT)} <span class="pill">${d.missing.length}</span>`,m.missD,`<div style="max-height:320px;overflow:auto"><table class="rtab" style="width:100%"><tbody>${d.missing.map(x=>`<tr data-miss="${esc(x.code)}" style="cursor:pointer" title="${esc(m.openWi)}"><td style="text-align:left;white-space:nowrap;font-weight:700;color:var(--blue-d)">${esc(x.code)}</td><td style="text-align:left;white-space:normal;color:var(--text)">${esc(x.title)}</td><td class="dim">${esc(x.model)}</td><td class="dim">${x.suggest?esc(m.sug)+': '+esc(x.suggest):''}</td></tr>`).join('')}</tbody></table></div>`);
+    h+=det(esc(m.fileT)+(REG.length?` <span class="pill">${onSrv}/${act.length}</span>`:''),m.fileD,`${REG.length?`<div style="height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin:2px 0 10px"><i style="display:block;height:100%;width:${act.length?Math.round(100*onSrv/act.length):0}%;background:#7c3aed"></i></div>`:''}<label class="btn pri" style="display:inline-block;cursor:pointer"><input type="file" id="wiIn" accept="application/pdf,.pdf" multiple hidden>${esc(m.pick)}</label><div id="wiRes" style="margin-top:8px"></div>`,false);
+  }
+  $('mapView').innerHTML=h;
+  document.querySelectorAll('#mapView [data-mle]').forEach(b=>b.addEventListener('click',()=>{ mapEdit=mapEdit===b.dataset.mle?'':b.dataset.mle; renderMap(); }));
+  if(mapEdit&&$('mlStage')) mlInit();
+  document.querySelectorAll('#mapView [data-lc]').forEach(tr=>tr.addEventListener('click',()=>{ let z=REG.find(q=>(q.code||'').toUpperCase()===tr.dataset.lc.toUpperCase()); for(let i=0;z&&z.state==='replaced'&&z.replacedBy&&i<3;i++){ const n=REG.find(q=>(q.code||'').toUpperCase()===String(z.replacedBy).trim().toUpperCase()); if(!n||n===z) break; z=n; } if(!z){ alert(m.noFileWi); return; } const u=rowLinkUrl(z); if(u) window.open(u,'_blank','noopener'); else regModal(z); }));
+  document.querySelectorAll('#mapView [data-miss]').forEach(tr=>tr.addEventListener('click',()=>{ const z=REG.find(q=>(q.code||'').toUpperCase()===tr.dataset.miss.toUpperCase()); if(!z) return; const u=rowLinkUrl(z); if(u) window.open(u,'_blank','noopener'); else regModal(z); }));
+  document.querySelectorAll('#mapView [data-mpg]').forEach(b=>b.addEventListener('click',()=>{ const [k,n]=b.dataset.mpg.split('-'); mapPg[k]=+n; renderMap(); }));
+  document.querySelectorAll('#mapView [data-mdet]').forEach(b=>b.addEventListener('click',()=>{ mapOpen=mapOpen===b.dataset.mdet?'':b.dataset.mdet; renderMap(); }));
+  const resHTML=(rs)=>rs.map(r=>`<div class="note" style="color:${r.ok?'#047857':'var(--bad)'}">${r.ok?'✓':'✗'} ${esc(r.file||'')} ${r.ok?esc((r.key?r.key+' '+(r.lang||'').toUpperCase():(r.code||'')+' '+(r.rev!=null?'Rev'+r.rev:''))+(r.same?' · '+m.same:'')):esc(r.error||'')}</div>`).join('');
+  const up=async(inp,path,box,after)=>{ const fs=[...inp.files]; if(!fs.length) return; box.innerHTML=`<div class="note">${esc(m.loading)}</div>`; const res=[];
+    for(let i=0;i<fs.length;){ const grp=[]; let sz=0; while(i<fs.length&&grp.length<5&&(!grp.length||sz+fs[i].size<=9e6)){ sz+=fs[i].size; grp.push(fs[i++]); } const fd=new FormData(); grp.forEach(f=>fd.append('files',f)); try{ const j=await call(path,{method:'POST',body:fd}); res.push(...j.results); }catch(e){ grp.forEach(f=>res.push({file:f.name,ok:false,error:e.detail||m.err})); } box.innerHTML=resHTML(res); }
+    inp.value=''; if(after) after(); };
+  if($('mapIn')) $('mapIn').addEventListener('change',e=>up(e.target,'/map/upload',$('mapRes'),async()=>{ const keep=$('mapRes').innerHTML; await loadMap(true); if($('mapRes')) $('mapRes').innerHTML=keep; }));
+  if($('wiIn')) $('wiIn').addEventListener('change',e=>up(e.target,'/registry/files',$('wiRes'),async()=>{ try{ const j=await api('/registry'); REG=j.items||[]; }catch(x){} MAPD=await api('/map'); const keep=$('wiRes').innerHTML; renderMap(); const dt=$('wiRes').closest('details'); if(dt) dt.open=true; $('wiRes').innerHTML=keep; }));
+  document.querySelectorAll('#mapView [data-mup]').forEach(inp=>inp.addEventListener('change',async()=>{ const f=inp.files[0]; if(!f) return; const [k,l]=inp.dataset.mup.split('-'); const fd=new FormData(); fd.append('file',f); try{ await call('/map/'+k+'/'+l,{method:'POST',body:fd}); await loadMap(true); }catch(e){ alert(e.detail||m.err); } }));
+}
+
+/* ───────── tab / khung trang ───────── */
+function setTab(n){
+  tab=n; closeDrawer();
+  document.querySelectorAll('#tabs .tab[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
+  $('boardView').hidden=n!=='board'; $('newView').hidden=n!=='new'; $('cfgView').hidden=n!=='cfg'; $('regView').hidden=n!=='reg'; $('mapView').hidden=n!=='map';
+  if(n==='new'){ renderNew(); if(location.hash!=='#new') history.replaceState(null,'','#new'); } else if(n==='reg'){ loadReg(); if(location.hash!=='#reg') history.replaceState(null,'','#reg'); } else if(n==='map'){ loadMap(true); if(location.hash!=='#map') history.replaceState(null,'','#map'); } else if(n==='cfg'){ renderCfg(); if(location.hash) history.replaceState(null,'',location.pathname+location.search); } else if(location.hash==='#new'||location.hash==='#reg'||location.hash==='#map') history.replaceState(null,'',location.pathname+location.search);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+async function loadReqs(){
+  try{
+    const d=await api('/requests'); const list=d.requests||[], s=list.map(r=>r.id+r.status+r.assigneeKey+r.title+(r.draft?r.draft.status+(r.draft.reviewerKey||''):'')+(r.qcReview?'q':'')+(r.wiCode||'')).join('|');
+    if(s!==sig){ const prev=new Map(reqs.map(r=>[r.id,r.status])); changed=new Set(list.filter(r=>prev.has(r.id)&&prev.get(r.id)!==r.status).map(r=>r.id)); reqs=list; sig=s; renderKanban(); setTimeout(()=>{ changed=new Set(); document.querySelectorAll('.card.flash').forEach(c=>c.classList.remove('flash')); },4000); }
+    loadedAt=Date.now(); $('kUpd').textContent=T().upd+' '+new Date().toTimeString().slice(0,5);
+  }catch(e){ if(e.status!==401) $('kUpd').textContent=e.detail||''; }
+}
+async function enter(){
+  try{ ME=await api('/me'); }catch(e){ if(e.status===401) return; ME=null; lgErr(e.detail); }
+  render(); if(!ME) return;
+  api('/catalog').then(j=>{ CAT=(j.items||[]).map(c=>c); if(tab==='new'&&nf&&!nf.done) renderNew(); }).catch(()=>{});
+  await loadReqs();
+  const h=decodeURIComponent((location.hash||'').slice(1)).toUpperCase();
+  if(/^PDF=/.test(h)) openPub(h.slice(4),true); else if(h==='NEW') setTab('new'); else if(h==='REG') setTab('reg'); else if(h==='MAP') setTab('map'); else if(/^WR-\d+$/.test(h)) openDrawer(h);
+}
+function render(){
+  const t=T(); document.documentElement.lang=lang; document.title=t.title+' — Acme Marine Knowledge';
+  $('title').textContent=t.title; $('eyebrow').textContent=t.eyebrow; $('subtitle').textContent=t.sub; $('backLink').textContent=t.back;
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  const on=!!(token&&ME); $('loginView').hidden=on; $('appView').hidden=!on; $('userBox').hidden=!on;
+  if(on){ $('userAv').dataset.av=ME.key; if(!$('userAv').dataset.avd) $('userAv').textContent=initials(ME.name); hydrateAv($('userBox')); $('userName').textContent=ME.name; $('userRole').textContent=t.roles[roleOf(ME.roles)]; $('logout').textContent=t.logout;
+    $('kSearch').placeholder=t.search; $('kRef').textContent=t.refresh; $('tBoard').textContent=t.tBoard; $('tNew').textContent=t.tNew; $('tCfg').textContent=t.tCfg; $('tabEd').textContent=t.tEd; $('tabCfg').hidden=!ME.roles.admin; $('tabEd').hidden=!(ME.roles.admin||ME.roles.writer||ME.roles.approver||ME.roles.qc);
+    $('tReg').textContent=R().tab; $('tMap').textContent=MT().tab; if(tab==='map'&&MAPD) renderMap(); renderKanban(); if(tab==='new') renderNew(); if(tab==='cfg') renderCfg(); if(tab==='reg'&&REG.length) renderReg(); }
+  else{ $('lgTitle').textContent=t.lgTitle; $('lgDesc').textContent=t.lgDesc; $('m365Txt').textContent=t.ms; $('m365Hint').textContent=t.msHint; const ok=m365OK(); $('m365Box').hidden=!ok; $('m365Off').hidden=ok; $('m365Off').textContent=t.msOff; }
+}
+$('m365Btn').addEventListener('click',startLogin); $('logout').addEventListener('click',e=>{ e.preventDefault(); logout(); });
+$('veil').addEventListener('click',closeDrawer); document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
+document.querySelectorAll('#tabs .tab[data-t]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.t)));
+$('kRef').addEventListener('click',loadReqs); $('kSearch').addEventListener('input',renderKanban); $('kModel').addEventListener('change',renderKanban);
+document.querySelectorAll('#kView button').forEach(b=>b.addEventListener('click',()=>{ kView=b.dataset.v; lsSet('wi_view',kView); renderKanban(); }));
+document.querySelectorAll('#kMode button').forEach(b=>b.addEventListener('click',()=>{ kMode=b.dataset.m; renderKanban(); }));
+document.querySelectorAll('#langSeg button').forEach(b=>b.addEventListener('click',()=>{ lang=b.dataset.l; lsSet('wi_lang',lang); render(); if(cur) openDrawer(cur,true); }));
+window.addEventListener('hashchange',()=>{ const h=decodeURIComponent((location.hash||'').slice(1)).toUpperCase(); if(!(token&&ME)) return; if(/^PDF=/.test(h)) openPub(h.slice(4),true); else if(h==='NEW') setTab('new'); else if(h==='REG') setTab('reg'); else if(h==='MAP') setTab('map'); else if(/^WR-\d+$/.test(h)&&h!==cur) openDrawer(h); });
+/* thời gian thực: hỏi "dấu thay đổi" (rất nhẹ) mỗi 4 giây; đổi dấu thì tải lại bảng + ngăn kéo đang mở — máy khác không cần F5 */
+let stampLast=null, stampBusy=false;
+async function pollStamp(){
+  if(!(token&&ME)||document.hidden||stampBusy) return; stampBusy=true;
+  try{ const j=await api('/requests-stamp'); const chg=stampLast!==null&&j.stamp!==stampLast; stampLast=j.stamp;
+    if(chg){ await loadReqs(); const af=$('aform'); if(cur&&!(af&&af.innerHTML.trim())) openDrawer(cur,true); } else if(Date.now()-loadedAt>60000) loadReqs();
+  }catch(e){ if((e.status===404||e.status===405)&&Date.now()-loadedAt>12000) loadReqs(); /* máy chủ chưa có API dấu thay đổi → hỏi cả danh sách */ }
+  finally{ stampBusy=false; }
+}
+setInterval(pollStamp,4000); ['visibilitychange','focus','pageshow'].forEach(ev=>window.addEventListener(ev,()=>{ if(!document.hidden) pollStamp(); }));
+render(); if(token) enter();
+})();
+</script>
+<script>window.addEventListener("load",function(){var m=/#(register|map|settings)/.exec(location.hash);if(m)setTimeout(function(){var b=document.getElementById({register:"tabReg",map:"tabMap",settings:"tabCfg"}[m[1]]);b&&b.click()},900)})</script>
+</body>
+</html>

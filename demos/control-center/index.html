@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme Marine System Control Center</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="backup.css">
+<link rel="stylesheet" href="monitor.css?v=20261210c">
+<link rel="stylesheet" href="visual.css?v=20261210b">
+</head>
+<body>
+  <div style="background:#1e293b;color:#fbbf24;font:13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center;border-bottom:1px solid #334155">Demo build: every number, name and log line on this page is synthetic. Company name and services are placeholders.</div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" style="font:800 20px system-ui;color:#22d3ee;letter-spacing:.08em">ACME MARINE</span>
+      <div class="brand-text"><span>System Control Center</span></div>
+    </div>
+
+    <nav class="tabs" id="tabs" role="tablist">
+      <button class="tab active" role="tab" data-view="monitor" aria-selected="true"><i class="tab-ic">◉</i> MONITORING</button>
+      <button class="tab" role="tab" data-view="visual" aria-selected="false"><i class="tab-ic">✦</i> VISUAL</button>
+      <button class="tab" role="tab" data-view="backup" aria-selected="false"><i class="tab-ic">☁</i> BACKUP GOOGLE DRIVE <span class="tab-badge unknown" id="tab-backup-badge" title="Đang kiểm tra..." data-en-title="Checking...">●</span></button>
+    </nav>
+
+
+    <div class="topbar-metrics" id="topbar-metrics">
+      <div class="lang-toggle" role="group" aria-label="Language / Ngôn ngữ"><button type="button" data-lang-btn="vi" aria-pressed="true">VI</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></div>
+      <div class="metric health-metric">
+        <span class="metric-label" data-en="SYSTEM HEALTH">SYSTEM HEALTH</span>
+        <span class="metric-value" id="m-health"><span class="status-dot unknown"></span> --</span>
+      </div>
+    </div>
+    <!-- các ô cũ giữ lại (ẩn) vì app.js còn ghi vào đúng các id này -->
+    <div class="legacy-metrics" aria-hidden="true">
+      <span id="m-cpu">--</span><span id="m-ram">--</span><span id="m-disk">--</span><span id="m-uptime">--</span>
+    </div>
+  </header>
+
+  <div id="view-monitor">
+    <section class="hero" id="hero">
+      <div class="hero-status" id="hero-status" data-state="unknown">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 140 140" class="ring" aria-hidden="true">
+            <defs><linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <circle class="ring-trk" cx="70" cy="70" r="58" fill="none" stroke-width="11"/>
+            <circle class="ring-arc" id="hero-arc" cx="70" cy="70" r="58" fill="none" stroke-width="11" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="0 364.4"/>
+          </svg>
+          <div class="ring-center"><b id="hero-pct">--</b><span>%</span></div>
+        </div>
+        <div class="hero-text">
+          <div class="kicker" data-en="SYSTEM STATUS">TRẠNG THÁI HỆ THỐNG</div>
+          <h1 id="hero-title" data-en="Checking…">Đang kiểm tra…</h1>
+          <p id="hero-sub" data-en="Fetching data from the server">Đang lấy dữ liệu từ máy chủ</p>
+          <div class="chips" id="obs-summary">
+            <span class="chip"><i data-en="Services">Dịch vụ</i><b id="obs-services">--</b></span>
+            <span class="chip c-ok"><i data-en="Healthy">Khỏe</i><b id="obs-healthy">--</b></span>
+            <span class="chip c-warn"><i data-en="Slow">Chậm</i><b id="obs-degraded">--</b></span>
+            <span class="chip c-bad"><i data-en="Down">Ngừng</i><b id="obs-down">--</b></span>
+            <span class="chip-sep"></span>
+            <span class="chip"><i data-en="Traced">Có trace</i><b id="obs-traced">--</b></span>
+            <span class="chip"><i data-en="Not traced">Chưa trace</i><b id="obs-not-traced">--</b></span>
+            <span class="chip"><i data-en="Live requests">Request live</i><b id="obs-live-count">--</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-gauges" id="hero-gauges">
+        <div class="gauge" id="g-cpu"><div class="g-cores" id="g-cores" aria-hidden="true"></div><div class="g-txt"><span>CPU</span><b>--</b><small>&nbsp;</small></div></div>
+        <div class="gauge" id="g-ram"><svg viewBox="0 0 60 60" class="g-ring"><circle class="g-trk" cx="30" cy="30" r="24" fill="none" stroke-width="6"/><circle class="g-arc" cx="30" cy="30" r="24" fill="none" stroke-width="6" stroke-linecap="round" transform="rotate(-90 30 30)" stroke-dasharray="0 150.8"/></svg><div class="g-txt"><span>RAM</span><b>--</b><small>&nbsp;</small></div></div>
+        <div class="gauge" id="g-disk"><svg viewBox="0 0 60 60" class="g-ring"><circle class="g-trk" cx="30" cy="30" r="24" fill="none" stroke-width="6"/><circle class="g-arc" cx="30" cy="30" r="24" fill="none" stroke-width="6" stroke-linecap="round" transform="rotate(-90 30 30)" stroke-dasharray="0 150.8"/></svg><div class="g-txt"><span data-en="DISK">Ổ ĐĨA</span><b>--</b><small>&nbsp;</small></div></div>
+        <div class="gauge gauge-up" id="g-up"><div class="g-up-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#a5b4fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/></svg></div><div class="g-txt"><span data-en="UPTIME">CHẠY LIÊN TỤC</span><b>--</b><small>&nbsp;</small></div></div>
+      </div>
+    </section>
+
+    <section class="tiers" id="tiers" aria-label="Các tầng hệ thống" data-en-aria="System tiers"></section>
+
+  <main class="layout">
+    <section class="panel flow-panel">
+      <div class="panel-head">
+        <h2><span data-en="SYSTEM FLOW DIAGRAM">SƠ ĐỒ LUỒNG HỆ THỐNG</span> <span class="tag tag-health">HEALTH</span></h2>
+        <button id="btn-test-flow" class="btn-test">▶ TEST SYSTEM FLOW</button>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot live"></span>LIVE TRACE</span>
+        <span class="legend-item"><span class="legend-dot health"></span>HEALTH CHECK</span>
+        <span class="legend-item"><span class="legend-dot test"></span>TEST FLOW</span>
+        <span class="legend-item"><span class="legend-dash"></span>NOT TRACED</span>
+        <span class="legend-item">↩ LOG FLOW</span>
+      </div>
+      <div class="flow-scroll">
+        <svg id="flow-svg" viewBox="0 0 1180 730" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div id="test-result" class="test-result hidden"></div>
+
+      <details class="arch-section">
+        <summary class="arch-header">
+          <span class="arch-title" data-en="ARCHITECTURE BY SITE">KIẾN TRÚC TỪNG SITE</span>
+          <span class="tag tag-health" data-en="REFERENCE · CLICK TO OPEN">THAM KHẢO · BẤM ĐỂ MỞ</span>
+        </summary>
+        <p class="arch-note" data-en="The real architecture behind each site (confirmed from the actual code/configuration) — a reference diagram, not real-time data.">Kiến trúc thật đằng sau từng site (xác nhận qua code/cấu hình thực tế) — sơ đồ tham khảo, không phải dữ liệu real-time.</p>
+        <div id="arch-diagrams" class="arch-diagrams"></div>
+      </details>
+    </section>
+
+    <section class="panel requests-panel">
+      <div class="panel-head">
+        <h2 data-en="LIVE REQUESTS">YÊU CẦU TRỰC TIẾP</h2>
+        <div class="live-indicator">
+          <span class="tag tag-live" id="live-tag">● LIVE</span>
+          <span class="live-sub" id="live-sub">--</span>
+        </div>
+      </div>
+      <div class="coverage-row">
+        <span id="coverage-text">Trace coverage: --</span>
+        <span id="loki-status" class="loki-status">Loki: --</span>
+      </div>
+      <div class="trace-search-row">
+        <input type="text" id="trace-search-input" placeholder="Tìm theo Trace ID..." data-en-ph="Search by Trace ID..." class="trace-search-input">
+        <button id="trace-search-btn" class="btn-search">SEARCH</button>
+      </div>
+      <div class="trace-filters" id="trace-filters">
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="success">SUCCESS</button>
+        <button class="filter-btn" data-filter="warning">WARNING</button>
+        <button class="filter-btn" data-filter="error">ERROR</button>
+      </div>
+      <span class="correlation-note" id="correlation-note"></span>
+      <ul id="requests-list" class="requests-list">
+        <li class="event-empty" data-en="Loading...">Đang tải...</li>
+      </ul>
+    </section>
+
+    <section class="panel services-panel">
+      <div class="panel-head">
+        <h2 data-en="SERVICES BY TIER">DỊCH VỤ THEO TẦNG</h2>
+        <label class="only-attn"><input type="checkbox" id="only-attn"> <span data-en="Show only services needing attention">Chỉ hiện dịch vụ cần chú ý</span></label>
+      </div>
+      <div id="services-grid" class="services-grid"></div>
+    </section>
+
+    <section class="panel events-panel">
+      <div class="panel-head"><h2 data-en="RECENT EVENTS">SỰ KIỆN GẦN ĐÂY</h2></div>
+      <ul id="events-list" class="events-list">
+        <li class="event-empty" data-en="Loading...">Đang tải...</li>
+      </ul>
+    </section>
+
+    <section class="panel dep-panel">
+      <div class="panel-head"><h2 data-en="DEPENDENCIES BETWEEN SERVICES">PHỤ THUỘC GIỮA CÁC DỊCH VỤ</h2></div>
+      <pre id="dep-tree" class="dep-tree" data-en="Loading...">Đang tải...</pre>
+    </section>
+  </main>
+  </div>
+
+  <div id="view-visual" class="hidden"><div class="vz-root" id="vz-root"><div class="bk-loading" data-en="Building the system map...">Đang dựng sơ đồ hệ thống...</div></div></div>
+
+  <div id="view-backup" class="hidden"><div class="bk-root" id="bk-root"><div class="bk-loading" data-en="Loading backup status...">Đang tải trạng thái backup...</div></div></div>
+
+  <aside id="detail-panel" class="detail-panel hidden">
+    <button id="detail-close" class="detail-close">✕</button>
+    <div id="detail-content"></div>
+  </aside>
+
+  <script>try{if(!localStorage.getItem("cc_lang"))localStorage.setItem("cc_lang","en");}catch(e){}</script>
+  <script src="i18n.js"></script>
+  <script src="i18n-dict.js"></script>
+  
+  <script src="demo-shim.js"></script>
+  <script src="app.js"></script>
+  <script src="monitor-ui.js"></script>
+  <script src="backup.js"></script>
+  <script src="visual.js"></script>
+</body>
+</html>

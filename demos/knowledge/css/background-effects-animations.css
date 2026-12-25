@@ -1,0 +1,141 @@
+/**
+ * css/background-effects-animations.css
+ * Decorative background effects: tech grid, scan lines, custom scrollbars, footer scan, pulse dot, glowing numbers, column header underline.
+ * Part of the Acme Knowledge Portal — split from the original monolithic index.html.
+ */
+        /* 2. Lưới công nghệ (Tech Grid) chìm */
+        .tech-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* 3. Vệt sáng quét ngang (Scanning line) */
+        @keyframes scan {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .scan-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+            animation: scan 4s linear infinite;
+        }
+
+        /* Custom scrollbar for Code Gen */
+        .code-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .code-scrollbar::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+
+        /* Hiệu ứng viền sáng chạy ngang cho Footer */
+        @keyframes scan-footer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .footer-scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+            animation: scan-footer 3s linear infinite;
+        }
+
+        /* Hiệu ứng nhấp nháy cho đèn trạng thái (System Online) */
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        .animate-pulse-dot {
+            animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Hiệu ứng số phát sáng và cách điệu */
+        @keyframes glow-tech-text {
+
+            0%,
+            100% {
+                text-shadow: 0 0 5px rgba(34, 211, 238, 0);
+            }
+
+            50% {
+                text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+            }
+        }
+
+        .tech-number {
+            animation: glow-tech-text 3s infinite alternate;
+        }
+
+        /* Gạch chân chạy ngang cho các Header cột */
+        .column-header-line {
+            position: relative;
+            padding-bottom: 0.75rem;
+            /* pb-3 */
+        }
+
+        .column-header-line::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #e2e8f0;
+            /* slate-200 */
+        }
+
+        .column-header-line::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0ea5e9, transparent);
+            animation: scan-column 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes scan-column {
+            0% {
+                left: -30%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gate camera face recognition (trial) | Acme Marine</title>
+<style>
+:root{--bg:#050b18;--card:#0f1b33;--line:#22345a;--tx:#e8eef8;--dim:#8ea0bd;--cy:#22d3ee;--ok:#34d399;--mb:#fbbf24;--bad:#f87171;--bl:#6aa6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#102347,#050b18 55%);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 70px}a{color:var(--cy)}h1{font-size:1.45rem;margin:0 0 4px}.sub{color:var(--dim);margin:0 0 14px;max-width:860px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.sp{flex:1}
+button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:600 13px inherit;cursor:pointer}button:hover{border-color:var(--cy)}button.on{border-color:var(--cy);background:#0b2a44}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(15,27,51,.75);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}.card h2{font-size:1rem;margin:0 0 6px}.card p{margin:4px 0;color:#c9d5ea;font-size:.88rem}
+.cam{position:relative;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.cam canvas{display:block;width:100%;height:auto}
+.hud{position:absolute;left:10px;top:8px;font:600 12px ui-monospace,Menlo,monospace;color:#cfe;text-shadow:0 1px 2px #000;pointer-events:none}.rec{color:#f55}
+.pipe{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.st{font:600 11px system-ui;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);transition:.15s}.st.on{color:#001;background:var(--cy);border-color:var(--cy)}.st.skip{color:#f99;border-color:#6b3030}
+.ctl{display:grid;grid-template-columns:150px 1fr 40px;gap:6px 10px;align-items:center;font-size:.84rem;margin-top:8px}.ctl input{width:100%}.ctl b{color:var(--cy);text-align:right;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.stats div{background:#0a1630;border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}.stats b{display:block;font-size:1.15rem}.stats small{color:var(--dim);font-size:.7rem}
+.log{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:6px}.ev{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;background:#0a1630;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:.8rem;animation:in .3s}
+.ev canvas{width:48px;height:48px;border-radius:8px;background:#0b1224}.ev b{display:block}.ev small{color:var(--dim)}
+.chip{font:700 10px system-ui;padding:2px 7px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}.c-ok{background:#064e3b;color:var(--ok)}.c-maybe{background:#4a3a06;color:var(--mb)}.c-none{background:#3a1a1a;color:var(--bad)}.c-noface,.c-vehicle{background:#1c2a44;color:var(--bl)}.c-filtered{background:#222;color:#999}
+.rv{display:flex;gap:4px;margin-top:3px}.rv button{padding:1px 7px;font-size:11px}.rv button.sel{border-color:var(--ok);color:var(--ok)}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+canvas.bars,canvas.hist{width:100%;background:#0a1630;border:1px solid var(--line);border-radius:10px}
+.tiles{display:flex;gap:10px;flex-wrap:wrap}.tiles figure{margin:0;text-align:center;font-size:.75rem;color:var(--dim)}.tiles canvas{width:104px;height:104px;border-radius:12px;background:#0b1224;border:1px solid var(--line);display:block;margin-bottom:3px}
+ul.k{margin:6px 0 0 18px;padding:0;color:#c9d5ea;font-size:.86rem}ul.k li{margin:3px 0}.warn{border-color:#6b5a1d}.warn h2{color:var(--mb)}
+.ban{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);background:#12306b;color:#dbe7ff;border-radius:999px;padding:6px 14px;font-size:.78rem;z-index:5;box-shadow:0 4px 18px #0008}
+table{border-collapse:collapse;width:100%;font-size:.8rem}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}th{color:var(--dim);font-weight:600}
+</style></head><body><div class="wrap">
+<p><a href="../../index.html">&larr; <span data-k="back">All demos</span></a></p>
+<h1 data-k="h1">Gate camera face recognition (trial, log-only)</h1>
+<p class="sub" data-k="sub">A simulation of how the trial works. <b>Every face here is a cartoon and every score is computed on toy vectors</b>: no real person, photo or model is involved. Change the conditions below and watch the same trade-offs the real trial had to deal with.</p>
+<div class="top"><button id="lEn" class="on">English</button><button id="lVi">Tiếng Việt</button><span class="sp"></span><button id="pp" data-k="pause">Pause</button><button id="clr" data-k="clear">Reset counters</button></div>
+<div class="grid">
+ <div>
+  <div class="cam"><canvas id="cv" width="960" height="540"></canvas><div class="hud"><span class="rec">● REC</span> GATE-A &nbsp; <span id="clk">08:00:00</span> &nbsp; <span data-k="logonly">LOG ONLY · no attendance written</span></div></div>
+  <div class="pipe" id="pipe"></div>
+  <div class="card"><h2 data-k="condh">Conditions (try to break it)</h2>
+   <div class="ctl">
+    <span data-k="angle">Camera angle (high mount, faces tilt down)</span><input type="range" id="sAngle" min="0" max="100" value="35"><b id="vAngle">35</b>
+    <span data-k="blur">Motion blur / distance</span><input type="range" id="sBlur" min="0" max="100" value="20"><b id="vBlur">20</b>
+    <span data-k="dark">Low light / glare</span><input type="range" id="sDark" min="0" max="100" value="15"><b id="vDark">15</b>
+    <span data-k="thok">Threshold "OK" (cosine)</span><input type="range" id="sOk" min="30" max="85" value="55"><b id="vOk">.55</b>
+    <span data-k="thmb">Threshold "maybe"</span><input type="range" id="sMb" min="20" max="80" value="45"><b id="vMb">.45</b>
+    <span data-k="rate">Arrival rate</span><input type="range" id="sRate" min="1" max="10" value="4"><b id="vRate">4</b>
+   </div>
+   <p data-k="condp">Same idea as the real tuning: a looser threshold recognises more staff but also lets look-alikes and strangers through; a stricter one is safe but misses people. The real trial keeps a "maybe" band for a human to review.</p>
+  </div>
+ </div>
+ <div>
+  <div class="stats"><div><b id="nEv">0</b><small data-k="sEv">events</small></div><div><b id="nOk" style="color:var(--ok)">0</b><small data-k="sOk">matched (OK)</small></div><div><b id="nPrec">–</b><small data-k="sPrec">OK correct</small></div><div><b id="nRec">–</b><small data-k="sRec">staff found</small></div></div>
+  <div class="card"><h2 data-k="logh">Event log (what the HR review tab shows)</h2><div class="log" id="log"></div></div>
+  <div class="card"><h2 data-k="lasth">Last decision: similarity to the gallery</h2><canvas class="bars" id="bars" width="520" height="190"></canvas><p id="lastTxt" style="font-size:.8rem;color:var(--dim)"></p></div>
+  <div class="card"><h2 data-k="histh">Score distribution so far</h2><canvas class="hist" id="hist" width="520" height="150"></canvas><p style="font-size:.78rem;color:var(--dim)" data-k="histp">Green: best score when it was the right enrolled person. Red: strangers and wrong matches. The overlap is why thresholds are never perfect.</p></div>
+ </div>
+</div>
+
+<div class="card" style="margin-top:6px"><h2 data-k="pph">Pipeline of the real trial</h2>
+ <table><tr><th data-k="t1">Step</th><th data-k="t2">What it does</th><th data-k="t3">Why</th></tr>
+ <tr><td>1. Stream</td><td>RTSP main stream at ~20 fps, reader thread keeps only the freshest frame</td><td data-k="p1">Snapshots at 2 fps missed fast walkers; a backlog adds delay</td></tr>
+ <tr><td>2. Motion gate</td><td>Cheap frame difference first</td><td data-k="p2">Most of the day nothing moves; skip the heavy steps</td></tr>
+ <tr><td>3. Object detector</td><td>Small person/vehicle detector (Apache-2.0)</td><td data-k="p3">About 70% of "no face" events were shadows and foliage before this gate</td></tr>
+ <tr><td>4. Face detector</td><td>Lightweight detector returns box + 5 landmarks</td><td data-k="p4">Landmarks let the matcher align the face without re-detecting</td></tr>
+ <tr><td>5. Embedding + match</td><td>Local service turns the aligned face into a vector, cosine against HR portraits</td><td data-k="p5">No cloud call; biometric data stays on the host</td></tr>
+ <tr><td>6. Tracker</td><td>Joins detections into one track; direction from the path (IN / OUT calibrated per camera)</td><td data-k="p6">One person = one event, not 40 frames</td></tr>
+ <tr><td>7. Log</td><td>Event + crop stored only for the enrolled roster; strangers are counted and their crops expire after 3 days</td><td data-k="p7">Data minimisation</td></tr>
+ </table>
+ <p data-k="pq">Operational limits: CPU quotas on the camera worker and the face service, a quiet-hours window (22:00–06:00) where the stream is closed, and a mode switch so nothing is ever written to attendance until accuracy has been reviewed.</p>
+</div>
+
+<div class="grid">
+<div class="card"><h2 data-k="mh">How a face becomes a match</h2>
+ <p data-k="mp">The model turns each aligned face into a list of numbers (128 here, 512 in real models). Two photos of the same person give lists pointing the same way (cosine near 1); different people are nearly unrelated (cosine near 0). Gallery of 8 enrolled people, cosine between them:</p>
+ <canvas class="hist" id="mat" width="520" height="260"></canvas>
+ <p style="font-size:.78rem;color:var(--dim)" data-k="mq">Off-diagonal values are what two different people score. Real galleries of ~300 people had a worst look-alike pair, which is why "maybe" exists.</p>
+</div>
+<div class="card warn"><h2 data-k="priv">Privacy and compliance (what is built, what is open)</h2>
+ <p data-k="pr1">Portraits that leave the face service for chat groups or alerts are masked, and the pipeline is fail-closed: if the masked copy is missing, a text or initials tile is sent, never the raw photo.</p>
+ <div class="tiles"><figure><canvas id="tRaw" width="104" height="104"></canvas><span data-k="tr">Raw (never sent out)</span></figure><figure><canvas id="tMask" width="104" height="104"></canvas><span data-k="tm">Masked (what is sent)</span></figure><figure><canvas id="tIni" width="104" height="104"></canvas><span data-k="ti">Fallback tile</span></figure></div>
+ <ul class="k"><li data-k="pr2"><b>Honest caveat:</b> a measured test showed the matcher still recognises eye-masked portraits, so masking is deterrence, not protection. Only "no photo" is truly safe.</li><li data-k="pr3">Log-only trial: no attendance written, no messages sent, until the manager review of accuracy is done.</li><li data-k="pr4">Open items, written down: model licence review for commercial use, a data-protection impact assessment, informed written consent for biometric data under the local decree, and a retention policy.</li></ul>
+</div>
+</div>
+</div><div class="ban" data-k="ban">Static demo · synthetic cartoon faces · nothing is stored</div>
+<script>
+var D={en:{},vi:{
+back:'Tất cả demo',h1:'Nhận diện khuôn mặt tại cổng (thử nghiệm, chỉ ghi nhật ký)',
+sub:'Mô phỏng cách bản thử hoạt động. <b>Mọi khuôn mặt ở đây là hình hoạt hình và điểm số tính trên vector đồ chơi</b>: không có người thật, ảnh thật hay mô hình thật. Thay đổi điều kiện bên dưới để thấy cùng những đánh đổi mà bản thử thật gặp.',
+pause:'Tạm dừng',clear:'Đặt lại bộ đếm',logonly:'CHỈ GHI LOG · không chấm công',condh:'Điều kiện (thử làm nó sai)',angle:'Góc camera (gắn cao, mặt cúi xuống)',blur:'Nhoè do chuyển động / xa',dark:'Thiếu sáng / chói',thok:'Ngưỡng "OK" (cosine)',thmb:'Ngưỡng "có thể"',rate:'Tốc độ người đến',
+condp:'Giống việc chỉnh ngưỡng thật: ngưỡng lỏng nhận được nhiều người hơn nhưng cũng cho người giống hoặc người lạ lọt qua; ngưỡng chặt an toàn nhưng bỏ sót. Bản thử thật giữ dải "có thể" để người xem lại.',
+sEv:'sự kiện',sOk:'khớp (OK)',sPrec:'OK đúng',sRec:'nhân viên tìm thấy',logh:'Nhật ký sự kiện (như tab HR xem lại)',lasth:'Quyết định gần nhất: độ giống với thư viện',histh:'Phân bố điểm đến giờ',
+histp:'Xanh: điểm tốt nhất khi đúng người đã đăng ký. Đỏ: người lạ và khớp nhầm. Phần chồng lên nhau là lý do ngưỡng không bao giờ hoàn hảo.',
+pph:'Quy trình của bản thử thật',t1:'Bước',t2:'Làm gì',t3:'Vì sao',p1:'Ảnh chụp 2 khung/giây bỏ sót người đi nhanh; tồn đọng gây trễ',p2:'Phần lớn thời gian không có gì chuyển động; bỏ qua các bước nặng',p3:'Khoảng 70% sự kiện "không mặt" là bóng đổ và cây cối trước khi có bước này',p4:'Điểm mốc giúp căn chỉnh mặt mà không cần dò lại',p5:'Không gọi đám mây; dữ liệu sinh trắc học ở lại máy chủ',p6:'Một người = một sự kiện, không phải 40 khung hình',p7:'Tối thiểu hoá dữ liệu',
+pq:'Giới hạn vận hành: hạn mức CPU cho worker camera và dịch vụ nhận diện, khung giờ yên tĩnh (22:00–06:00) đóng luồng, và công tắc chế độ để không ghi chấm công cho đến khi đã xem xét độ chính xác.',
+mh:'Khuôn mặt trở thành kết quả khớp thế nào',mp:'Mô hình biến mỗi khuôn mặt đã căn chỉnh thành một dãy số (ở đây 128, mô hình thật 512). Hai ảnh cùng một người cho hai dãy cùng hướng (cosine gần 1); hai người khác nhau gần như không liên quan (cosine gần 0). Thư viện 8 người, cosine giữa họ:',
+mq:'Giá trị ngoài đường chéo là điểm của hai người khác nhau. Thư viện thật ~300 người có cặp giống nhau nhất, nên mới cần dải "có thể".',
+priv:'Riêng tư và tuân thủ (đã làm gì, còn mở gì)',pr1:'Ảnh chân dung rời dịch vụ nhận diện để vào nhóm chat hoặc cảnh báo đều được che, và quy trình "đóng khi lỗi": nếu thiếu bản che thì gửi ô chữ/chữ cái đầu, không bao giờ gửi ảnh gốc.',
+tr:'Ảnh gốc (không gửi ra)',tm:'Đã che (được gửi)',ti:'Ô dự phòng',
+pr2:'<b>Lưu ý trung thực:</b> một thử nghiệm đo được cho thấy bộ so khớp vẫn nhận ra ảnh đã che mắt, nên che ảnh chỉ để răn đe, không phải bảo vệ. Chỉ "không gửi ảnh" mới thật sự an toàn.',pr3:'Bản thử chỉ ghi log: không chấm công, không gửi tin, cho đến khi quản lý xem xét xong độ chính xác.',pr4:'Việc còn mở (đã ghi rõ): xem xét giấy phép mô hình khi dùng thương mại, đánh giá tác động xử lý dữ liệu cá nhân, văn bản đồng ý của người lao động đối với dữ liệu sinh trắc học theo nghị định, và chính sách lưu trữ.',
+ban:'Demo tĩnh · khuôn mặt hoạt hình giả lập · không lưu gì'}};
+var lang='en';function setLang(l){lang=l;document.getElementById('lEn').classList.toggle('on',l=='en');document.getElementById('lVi').classList.toggle('on',l=='vi');document.documentElement.lang=l;
+ document.querySelectorAll('[data-k]').forEach(function(e){if(!e.dataset.en)e.dataset.en=e.innerHTML;var k=e.dataset.k;e.innerHTML=(l=='vi'&&D.vi[k])?D.vi[k]:e.dataset.en});stageLabels()}
+document.getElementById('lEn').onclick=function(){setLang('en')};document.getElementById('lVi').onclick=function(){setLang('vi')};
+
+/* ---------- toy world ---------- */
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var DIM=128,R=rng(7);
+function gauss(r){var u=1-r(),v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function unit(v){var n=0,i;for(i=0;i<v.length;i++)n+=v[i]*v[i];n=Math.sqrt(n)||1;return v.map(function(x){return x/n})}
+function randVec(r){var v=[];for(var i=0;i<DIM;i++)v.push(gauss(r));return unit(v)}
+function dot(a,b){var s=0;for(var i=0;i<a.length;i++)s+=a[i]*b[i];return s}
+var SK=['#f1c9a5','#e0a97d','#c68b5f','#8d5a3b','#f6d7bd','#a8714a'],HC=['#2b1b12','#111','#5a3825','#8a6b3b','#6b6b6b','#3a2a20'];
+var NM=[['Alex Morgan','Plant manager'],['Sam Rivera','Engineering'],['Jordan Bell','Quality'],['Chris Park','Production'],['Robin Cho','Finance'],['Pat Singh','Design'],['Jamie Lee','Logistics'],['Casey Tran','Procurement']];
+var G=NM.map(function(n,i){return{id:i,name:n[0],role:n[1],E:randVec(R),skin:SK[i%6],hair:HC[(i*5+1)%6],style:i%4,glass:i%3==1,beard:i==3||i==6,shirt:['#2f6fb5','#3c8d5a','#b5533f','#7a5cb5','#c08a2e','#3a8a8f','#9a4a7a','#556'][i]}});
+function mkStranger(r){var i=Math.floor(r()*6);return{id:-1,name:'Visitor',E:randVec(r),skin:SK[Math.floor(r()*6)],hair:HC[Math.floor(r()*6)],style:Math.floor(r()*4),glass:r()<.3,beard:r()<.3,shirt:['#777','#a55','#5a5','#58a','#aa5'][i%5]}}
+
+/* ---------- drawing ---------- */
+function face(c,x,y,r,p,o){o=o||{};c.save();c.translate(x,y);
+ if(p.style==1&&!o.back){c.fillStyle=p.hair;c.beginPath();c.ellipse(0,r*.25,r*1.12,r*1.25,0,0,7);c.fill()}
+ c.fillStyle=p.skin;c.beginPath();c.arc(0,0,r,0,7);c.fill();
+ if(o.back){c.fillStyle=p.hair;c.beginPath();c.arc(0,-r*.02,r*1.03,0,7);c.fill();c.restore();return}
+ if(p.style!=2){c.fillStyle=p.hair;c.beginPath();c.arc(0,-r*.08,r*1.04,Math.PI*1.02,Math.PI*1.98);c.lineTo(r*.9,-r*.35);c.quadraticCurveTo(0,-r*.55,-r*.9,-r*.35);c.fill();if(p.style==3){c.beginPath();c.arc(0,-r*1.12,r*.3,0,7);c.fill()}}
+ var dy=(o.tilt||0)*r*.18;
+ c.fillStyle='#fff';[-1,1].forEach(function(s){c.beginPath();c.ellipse(s*r*.36,dy-r*.04,r*.17,r*.12,0,0,7);c.fill()});
+ c.fillStyle='#1b1b1b';[-1,1].forEach(function(s){c.beginPath();c.arc(s*r*.36,dy-r*.02,r*.075,0,7);c.fill()});
+ c.strokeStyle=p.hair;c.lineWidth=Math.max(1,r*.07);[-1,1].forEach(function(s){c.beginPath();c.moveTo(s*r*.2,dy-r*.3);c.lineTo(s*r*.55,dy-r*.28);c.stroke()});
+ c.strokeStyle='#7a3b30';c.lineWidth=Math.max(1,r*.08);c.beginPath();c.arc(0,dy+r*.32,r*.2,.15*Math.PI,.85*Math.PI);c.stroke();
+ if(p.beard){c.fillStyle=p.hair;c.globalAlpha=.8;c.beginPath();c.arc(0,r*.1,r*.98,.1*Math.PI,.9*Math.PI);c.lineTo(-r*.5,r*.45);c.quadraticCurveTo(0,r*.3,r*.5,r*.45);c.fill();c.globalAlpha=1}
+ if(p.glass){c.strokeStyle='#222';c.lineWidth=Math.max(1,r*.06);[-1,1].forEach(function(s){c.beginPath();c.arc(s*r*.36,dy-r*.03,r*.24,0,7);c.stroke()});c.beginPath();c.moveTo(-r*.12,dy-r*.03);c.lineTo(r*.12,dy-r*.03);c.stroke()}
+ if(o.mask){c.fillStyle='#000';c.fillRect(-r*.95,dy-r*.3,r*1.9,r*.5);c.fillStyle='#fff';c.font='700 '+Math.max(6,r*.2)+'px system-ui';c.textAlign='center';c.fillText('★ ★ ★',0,dy)}
+ c.restore()}
+function tile(cv,p,mode){var c=cv.getContext('2d'),w=cv.width;c.fillStyle='#10213c';c.fillRect(0,0,w,w);
+ if(mode=='ini'){c.fillStyle='#22345a';c.beginPath();c.arc(w/2,w/2,w*.36,0,7);c.fill();c.fillStyle='#cfe';c.font='700 '+w*.3+'px system-ui';c.textAlign='center';c.fillText(p.name.split(' ').map(function(s){return s[0]}).join(''),w/2,w*.6);return}
+ c.fillStyle=p.shirt;c.beginPath();c.ellipse(w/2,w*1.0,w*.46,w*.3,0,0,7);c.fill();face(c,w/2,w*.48,w*.3,p,{mask:mode=='mask'});
+ if(mode=='mask'){c.fillStyle='#fff8';c.font='700 9px system-ui';c.textAlign='center';c.fillText('MASKED',w/2,w-6)}}
+function thumb(cv,p){var c=cv.getContext('2d');c.fillStyle='#10213c';c.fillRect(0,0,48,48);if(!p){return}c.fillStyle=p.shirt;c.beginPath();c.ellipse(24,50,22,14,0,0,7);c.fill();face(c,24,22,13,p,{tilt:1})}
+
+/* ---------- scene ---------- */
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W=960,H=540;
+var S={angle:.35,blur:.2,dark:.15,ok:.55,mb:.45,rate:4},tracks=[],evs=[],stat={n:0,ok:0,okRight:0,enrolledSeen:0,enrolledFound:0,filtered:0},hist=[],paused=false,simT=8*3600,nextSpawn=1,idc=100,flash={};
+var RS=rng(2026);
+function bind(id,key,fmt,scale){var s=document.getElementById(id),v=document.getElementById('v'+id.slice(1));function f(){S[key]=+s.value/scale;v.textContent=fmt?fmt(S[key]):s.value}s.oninput=f;f()}
+bind('sAngle','angle',null,100);bind('sBlur','blur',null,100);bind('sDark','dark',null,100);bind('sOk','ok',function(x){return x.toFixed(2).replace('0.','.')},100);bind('sMb','mb',function(x){return x.toFixed(2).replace('0.','.')},100);bind('sRate','rate',null,1);
+var PS=['motion','person','face','embed','match','track','log'];
+function stageLabels(){var pp=document.getElementById('pipe');var L={en:['Motion gate','Person detector','Face + landmarks','Embedding','Gallery match','Tracker','Event log'],vi:['Phát hiện chuyển động','Phát hiện người','Mặt + điểm mốc','Vector đặc trưng','So khớp thư viện','Theo dõi','Ghi sự kiện']}[lang];pp.innerHTML=L.map(function(t,i){return'<span class="st" id="st'+i+'">'+(i+1)+'. '+t+'</span>'}).join('')}
+function light(n,skipFrom){for(var i=0;i<PS.length;i++){var e=document.getElementById('st'+i);if(!e)continue;e.className='st'+(i<n?' on':'')+(skipFrom!=null&&i>=skipFrom?' skip':'')}}
+function spawn(){var r=RS(),k=r<.62?'staff':r<.78?'visitor':r<.88?'vehicle':'shadow',dirIn=RS()<.62;
+ var t={id:idc++,kind:k,dirIn:dirIn,x:300+RS()*360,y:dirIn?H*.06:H*.97,vy:(dirIn?1:-1)*(55+RS()*30),phase:RS()*6,decided:false,age:0,label:null};
+ if(k=='staff')t.p=G[Math.floor(RS()*G.length)];else if(k=='visitor')t.p=mkStranger(RS);
+ if(k=='vehicle'){t.dirIn=RS()<.5;t.x=t.dirIn?-60:W+60;t.y=H*.82;t.vx=(t.dirIn?1:-1)*(120+RS()*40);t.vy=0}
+ if(k=='shadow'){t.x=300+RS()*360;t.y=H*.2+RS()*H*.4;t.vy=25;t.life=3}
+ tracks.push(t)}
+function sig(){var s0=.62,a=S.angle,b=S.blur,d=S.dark;return Math.sqrt(s0*s0+Math.pow(1.35*a,2)+Math.pow(1.1*b,2)+Math.pow(1.0*d,2))}
+function probeScore(p){ // best of 3 frames
+ var s=sig(),best=null;for(var f=0;f<3;f++){var n=unit(Array.from({length:DIM},function(){return gauss(RS)})),pr=unit(p.E.map(function(x,i){return x+s*n[i]})),cos=G.map(function(g){return dot(pr,g.E)}),bi=0;cos.forEach(function(c,i){if(c>cos[bi])bi=i});if(!best||cos[bi]>best.cos[best.i])best={cos:cos,i:bi}}return best}
+function decide(t){t.decided=true;
+ if(t.kind=='shadow'){stat.filtered++;t.label={band:'filtered',txt:'person detector: no'};addEv(t,{band:'filtered',name:'Shadow / foliage',sub:'rejected at step 2 (no person)',score:null});light(2,1);return}
+ if(t.kind=='vehicle'){t.label={band:'vehicle',txt:'vehicle'};addEv(t,{band:'vehicle',name:'Vehicle pass',sub:'kind: vehicle · no face step',score:null});light(2,2);return}
+ var enrolled=t.p.id>=0,faceSeen=t.dirIn&&RS()>(.04+.6*S.angle*S.angle+.25*S.blur*S.blur);
+ if(enrolled)stat.enrolledSeen++;
+ if(!faceSeen){t.label={band:'noface',txt:t.dirIn?'face not usable':'back of head'};addEv(t,{band:'noface',name:'Person pass, no usable face',sub:t.dirIn?'face tilted/cut off · '+(enrolled?'(someone enrolled)':'(unknown)'):'walking away from camera',score:null,truth:t.p});light(3,3);return}
+ var b=probeScore(t.p),sc=b.cos[b.i],band=sc>=S.ok?'ok':sc>=S.mb?'maybe':'none',g=G[b.i];
+ var right=enrolled&&b.i==t.p.id;if(band=='ok'){stat.ok++;if(right)stat.okRight++}if(enrolled&&right&&band!='none')stat.enrolledFound++;
+ hist.push({s:sc,good:right});if(hist.length>400)hist.shift();
+ t.label={band:band,txt:band=='none'?'unknown':g.name.split(' ')[0]+' '+sc.toFixed(2)};
+ flash={cos:b.cos,truth:enrolled?t.p.id:-1,pick:b.i,band:band,sc:sc};
+ addEv(t,{band:band,name:band=='none'?'No match (below "maybe")':g.name+(band=='maybe'?' ?':''),sub:'best '+sc.toFixed(2)+' · '+g.role,score:sc,face:band=='none'?t.p:t.p,pick:g,right:right,enrolled:enrolled});
+ light(7);drawBars();drawHist()}
+function addEv(t,e){stat.n++;e.t=simT;e.dir=t.dirIn?'IN':'OUT';e.p=t.p;evs.unshift(e);if(evs.length>60)evs.pop();renderLog();renderStats()}
+function hms(s){s=Math.floor(s);return[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(function(x){return('0'+x).slice(-2)}).join(':')}
+function renderLog(){var L=document.getElementById('log');L.innerHTML='';evs.slice(0,14).forEach(function(e,i){var d=document.createElement('div');d.className='ev';var c=document.createElement('canvas');c.width=48;c.height=48;thumb(c,e.band=='ok'||e.band=='maybe'||e.band=='none'||e.band=='noface'?(e.p&&e.p.skin?e.p:null):null);
+ var m=document.createElement('div');m.innerHTML='<b>'+e.name+'</b><small>'+hms(e.t)+' · '+e.dir+' · '+e.sub+'</small>';
+ if(e.band=='ok'||e.band=='maybe'){var rv=document.createElement('div');rv.className='rv';rv.innerHTML='<button>✓</button><button>✗</button>';rv.onclick=function(ev){ev.target.classList.add('sel')};m.appendChild(rv)}
+ var ch=document.createElement('span');ch.className='chip c-'+e.band;ch.textContent=e.band=='none'?'no match':e.band=='noface'?'no face':e.band;d.appendChild(c);d.appendChild(m);d.appendChild(ch);L.appendChild(d)})}
+function renderStats(){document.getElementById('nEv').textContent=stat.n;document.getElementById('nOk').textContent=stat.ok;document.getElementById('nPrec').textContent=stat.ok?Math.round(100*stat.okRight/stat.ok)+'%':'–';document.getElementById('nRec').textContent=stat.enrolledSeen?Math.round(100*stat.enrolledFound/stat.enrolledSeen)+'%':'–'}
+function drawBars(){var c=document.getElementById('bars'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);if(!flash.cos){x.fillStyle='#8ea0bd';x.font='13px system-ui';x.fillText('waiting for a face…',14,30);return}
+ var n=G.length,bw=(w-40)/n,top=16,bot=h-34,sc=function(v){return bot-(Math.max(-.1,v)+.1)/1.1*(bot-top)};
+ [[S.ok,'#34d399'],[S.mb,'#fbbf24']].forEach(function(l){x.strokeStyle=l[1];x.setLineDash([4,3]);x.beginPath();x.moveTo(24,sc(l[0]));x.lineTo(w-6,sc(l[0]));x.stroke();x.setLineDash([])});
+ flash.cos.forEach(function(v,i){x.fillStyle=i==flash.pick?(flash.truth==i?'#34d399':'#f87171'):(i==flash.truth?'#2dd4bf88':'#4b638f');var bx=28+i*bw;x.fillRect(bx+4,sc(Math.max(v,0)),bw-8,sc(0)-sc(Math.max(v,0)));x.fillStyle='#cfe';x.font='10px system-ui';x.textAlign='center';x.fillText(G[i].name.split(' ')[0],bx+bw/2,h-18);x.fillText(v.toFixed(2),bx+bw/2,sc(Math.max(v,0))-3)});
+ x.fillStyle='#8ea0bd';x.textAlign='left';x.font='10px system-ui';x.fillText('0',10,sc(0)+3);
+ var tr=flash.truth>=0?G[flash.truth].name:'a stranger (not enrolled)';document.getElementById('lastTxt').textContent='Truth: '+tr+' · picked: '+G[flash.pick].name+' ('+flash.sc.toFixed(2)+') → '+flash.band.toUpperCase()+(flash.band=='ok'&&flash.truth!=flash.pick?' — FALSE ACCEPT':'')}
+function drawHist(){var c=document.getElementById('hist'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);var B=25,g=new Array(B).fill(0),b=new Array(B).fill(0);hist.forEach(function(e){var i=Math.max(0,Math.min(B-1,Math.floor((e.s+.1)/1.1*B)));(e.good?g:b)[i]++});var mx=Math.max(3,Math.max.apply(null,g.concat(b))),bw=(w-20)/B;
+ for(var i=0;i<B;i++){x.fillStyle='#34d39988';x.fillRect(10+i*bw,h-18-g[i]/mx*(h-30),bw-1,g[i]/mx*(h-30));x.fillStyle='#f8717188';x.fillRect(10+i*bw,h-18-b[i]/mx*(h-30)-g[i]/mx*(h-30),bw-1,b[i]/mx*(h-30))}
+ [[S.ok,'#34d399'],[S.mb,'#fbbf24']].forEach(function(l){var px=10+(l[0]+.1)/1.1*(w-20);x.strokeStyle=l[1];x.beginPath();x.moveTo(px,4);x.lineTo(px,h-18);x.stroke()});x.fillStyle='#8ea0bd';x.font='10px system-ui';x.fillText('0',10+(.1/1.1)*(w-20)-3,h-5);x.fillText('1.0',w-24,h-5)}
+
+function drawScene(){var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b2230');g.addColorStop(1,'#2a3140');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ cx.fillStyle='#161b26';cx.fillRect(250,0,460,H);cx.strokeStyle='#d9c96a66';cx.setLineDash([22,18]);cx.lineWidth=3;cx.beginPath();cx.moveTo(480,0);cx.lineTo(480,H);cx.stroke();cx.setLineDash([]);
+ cx.fillStyle='#233044';cx.fillRect(0,H*.74,W,H*.18);cx.strokeStyle='#ffffff33';cx.setLineDash([30,24]);cx.beginPath();cx.moveTo(0,H*.83);cx.lineTo(W,H*.83);cx.stroke();cx.setLineDash([]);
+ cx.fillStyle='#e3a02e';cx.fillRect(228,H*.5-6,60,12);cx.fillStyle='#fff';cx.fillRect(228,H*.5-6,15,12);cx.fillRect(258,H*.5-6,15,12);
+ cx.fillStyle='#2a3a52';cx.fillRect(830,20,110,150);cx.fillStyle='#8ea0bd';cx.font='12px system-ui';cx.textAlign='center';cx.fillText('Guard booth',885,100);
+ cx.strokeStyle='#22d3ee55';cx.lineWidth=2;cx.setLineDash([8,6]);cx.strokeRect(250,H*.35,460,H*.4);cx.setLineDash([]);cx.fillStyle='#22d3ee99';cx.font='11px ui-monospace,monospace';cx.textAlign='left';cx.fillText('MATCH ZONE',256,H*.35-6);
+ cx.fillStyle='#fff3';cx.font='11px system-ui';cx.fillText('IN ▼ (toward camera)',712,H*.5);cx.fillText('OUT ▲',712,H*.5+16);
+ var sh=S.dark*.55;if(sh>0){cx.fillStyle='rgba(0,0,10,'+sh+')';cx.fillRect(0,0,W,H)}
+ tracks.forEach(function(t){var sc=.55+t.y/H*.85;
+  if(t.kind=='shadow'){cx.fillStyle='rgba(0,0,0,'+(.25*Math.min(1,t.life/2))+')';cx.beginPath();cx.ellipse(t.x,t.y,40*sc,70*sc,0,0,7);cx.fill()}
+  else if(t.kind=='vehicle'){cx.fillStyle='#8a2f2f';cx.fillRect(t.x-54,t.y-24,108,48);cx.fillStyle='#d8dde8';cx.fillRect(t.x-30,t.y-18,60,36);cx.fillStyle='#111';cx.fillRect(t.x-50,t.y-28,16,8);cx.fillRect(t.x+34,t.y-28,16,8);cx.fillRect(t.x-50,t.y+20,16,8);cx.fillRect(t.x+34,t.y+20,16,8)}
+  else{var p=t.p,bob=Math.sin(t.age*7+t.phase)*2;cx.save();if(S.blur>.05){cx.filter='blur('+(S.blur*2.2).toFixed(1)+'px)'}
+   cx.fillStyle=p.shirt;cx.beginPath();cx.ellipse(t.x,t.y+34*sc+bob,28*sc,19*sc,0,0,7);cx.fill();
+   face(cx,t.x,t.y+bob,20*sc,p,{back:!t.dirIn,tilt:t.dirIn?1+S.angle*3:0});cx.restore()}
+  if(t.kind=='staff'||t.kind=='visitor'||t.kind=='vehicle'||t.kind=='shadow'){var bw=t.kind=='vehicle'?130:t.kind=='shadow'?100:62*sc,bh=t.kind=='vehicle'?66:t.kind=='shadow'?150*sc:98*sc,bx=t.x-bw/2,by=t.kind=='vehicle'?t.y-33:t.kind=='shadow'?t.y-bh/2:t.y-26*sc;
+   var col=t.label?({ok:'#34d399',maybe:'#fbbf24',none:'#f87171',noface:'#6aa6ff',vehicle:'#6aa6ff',filtered:'#888'}[t.label.band]):'#22d3ee';cx.strokeStyle=col;cx.lineWidth=2;cx.strokeRect(bx,by,bw,bh);
+   cx.fillStyle=col;cx.font='700 11px ui-monospace,monospace';cx.textAlign='left';var tx='#'+t.id+(t.label?' '+t.label.txt:'');cx.fillRect(bx,by-15,cx.measureText(tx).width+8,15);cx.fillStyle='#001';cx.fillText(tx,bx+4,by-4);
+   if(t.kind=='staff'||t.kind=='visitor'){if(t.dirIn&&!t.decided){cx.fillStyle='#22d3ee';[[-.22,-.08],[.22,-.08],[0,.1],[-.16,.3],[.16,.3]].forEach(function(l){cx.fillRect(t.x+l[0]*62*sc-1.5,t.y+l[1]*62*sc-1.5,3,3)})}}}});
+ cx.fillStyle='rgba(255,255,255,.04)';for(var i=0;i<40;i++)cx.fillRect(Math.random()*W,Math.random()*H,2,1)}
+var last=performance.now();
+function loop(now){var dt=Math.min(.1,(now-last)/1000);last=now;if(!paused){simT+=dt*4;nextSpawn-=dt;if(nextSpawn<=0){spawn();nextSpawn=(1.5+RS()*2)*(5/(S.rate+1))*1.1}
+ tracks.forEach(function(t){t.age+=dt;if(t.kind=='vehicle'){t.x+=t.vx*dt}else{t.y+=t.vy*dt}if(t.kind=='shadow'){t.life-=dt}
+  var inZone=t.y>H*.35&&t.y<H*.75;
+  if(!t.decided){ if(t.kind=='vehicle'&&Math.abs(t.x-W/2)<80){decide(t)} else if(t.kind=='shadow'&&t.age>1.2){decide(t)} else if((t.kind=='staff'||t.kind=='visitor')&&((t.dirIn&&t.y>H*.5)||(!t.dirIn&&t.y<H*.55))){var seq=[1,2,3,4];light(1);decide(t)}}});
+ tracks=tracks.filter(function(t){return t.y>-80&&t.y<H+90&&t.x>-120&&t.x<W+120&&!(t.kind=='shadow'&&t.life<=0)});document.getElementById('clk').textContent=hms(simT)}
+ drawScene();requestAnimationFrame(loop)}
+document.getElementById('pp').onclick=function(){paused=!paused;this.textContent=paused?(lang=='vi'?'Tiếp tục':'Resume'):(lang=='vi'?D.vi.pause:'Pause')};
+document.getElementById('clr').onclick=function(){evs=[];hist=[];flash={};stat={n:0,ok:0,okRight:0,enrolledSeen:0,enrolledFound:0,filtered:0};renderLog();renderStats();drawBars();drawHist()};
+/* gallery matrix */
+(function(){var c=document.getElementById('mat'),x=c.getContext('2d'),n=G.length,cs=Math.min(40,(c.height-34)/n),ox=96,oy=26;x.font='10px system-ui';x.textAlign='right';x.fillStyle='#8ea0bd';
+ G.forEach(function(g,i){x.fillText(g.name.split(' ')[0],ox-6,oy+i*cs+cs/2+3);x.save();x.translate(ox+i*cs+cs/2,oy-6);x.rotate(-.5);x.textAlign='left';x.fillText(g.name.split(' ')[0],0,0);x.restore()});
+ G.forEach(function(a,i){G.forEach(function(b,j){var v=dot(a.E,b.E),k=Math.max(0,v);x.fillStyle=i==j?'#34d399':'rgb('+(20+k*600|0)+','+(40+k*300|0)+','+(90+k*200|0)+')';x.fillRect(ox+j*cs,oy+i*cs,cs-2,cs-2);x.fillStyle=i==j?'#012':'#cfe';x.textAlign='center';x.fillText(i==j?'1.00':v.toFixed(2),ox+j*cs+cs/2-1,oy+i*cs+cs/2+3)})})})();
+tile(document.getElementById('tRaw'),G[1],'raw');tile(document.getElementById('tMask'),G[1],'mask');tile(document.getElementById('tIni'),G[1],'ini');
+stageLabels();setLang('en');drawBars();drawHist();for(var q=0;q<2;q++){spawn();tracks[tracks.length-1].y=q?H*.3:H*.15}requestAnimationFrame(loop);
+</script></body></html>

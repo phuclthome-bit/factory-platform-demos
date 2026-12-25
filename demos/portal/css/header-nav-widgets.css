@@ -1,0 +1,312 @@
+        /* ==========================================================================
+           LA BÀN HÀNG HẢI 3D
+           ========================================================================== */
+        .compass-wrapper {
+            perspective: 800px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float-compass 4s ease-in-out infinite;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .compass-wrapper:hover .compass-3d {
+            filter: drop-shadow(0 0 15px rgba(34, 211, 238, 0.8));
+        }
+
+        .compass-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(60deg) rotateZ(0deg);
+            animation: spin-compass 12s linear infinite;
+        }
+
+        .compass-ring-outer {
+            position: absolute;
+            inset: -4px;
+            border: 2px dashed rgba(34, 211, 238, 0.4);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.3), inset 0 0 10px rgba(34, 211, 238, 0.2);
+            transform: translateZ(2px);
+        }
+
+        .compass-ring-inner {
+            position: absolute;
+            inset: 4px;
+            border: 1px solid rgba(59, 130, 246, 0.6);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(10, 25, 50, 0.8) 0%, rgba(2, 8, 19, 0.9) 100%);
+            transform: translateZ(4px);
+        }
+
+        .compass-star {
+            position: absolute;
+            inset: 0;
+            transform: translateZ(8px);
+            transform-style: preserve-3d;
+        }
+
+        .needle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            transform-origin: center top;
+        }
+
+        .needle.north {
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 22px solid var(--cyan-400);
+            transform: translate(-50%, -100%);
+            filter: drop-shadow(0 -3px 6px rgba(34, 211, 238, 0.8));
+        }
+
+        .needle.south {
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 22px solid rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, 0);
+        }
+
+        .needle.east {
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+            border-left: 18px solid rgba(59, 130, 246, 0.7);
+            transform: translate(0, -50%);
+        }
+
+        .needle.west {
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+            border-right: 18px solid rgba(59, 130, 246, 0.7);
+            transform: translate(-100%, -50%);
+        }
+
+        .compass-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: var(--text-white);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) translateZ(12px);
+            box-shadow: 0 0 10px white, 0 0 20px var(--cyan-400);
+        }
+
+        .compass-markers {
+            position: absolute;
+            inset: -14px;
+            transform: translateZ(6px);
+            color: var(--cyan-300);
+            font-size: 9px;
+            font-weight: 700;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .marker { position: absolute; text-shadow: 0 0 4px var(--cyan-500); }
+        .marker.n { top: 0; left: 50%; transform: translateX(-50%); color: var(--cyan-400); }
+        .marker.s { bottom: 0; left: 50%; transform: translateX(-50%) rotate(180deg); opacity: 0.6; }
+        .marker.e { top: 50%; right: 0; transform: translateY(-50%) rotate(90deg); opacity: 0.6; }
+        .marker.w { top: 50%; left: 0; transform: translateY(-50%) rotate(-90deg); opacity: 0.6; }
+
+        @keyframes spin-compass {
+            0% { transform: rotateX(60deg) rotateZ(0deg); }
+            100% { transform: rotateX(60deg) rotateZ(360deg); }
+        }
+
+        @keyframes float-compass {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* --- WIDGET HEADER: icon + nhãn chức năng ngay bên dưới, gọn trong khung logo --- */
+        .header-widget {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .widget-label {
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--cyan-300);
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            padding: 3px 10px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        .header-widget:hover .widget-label {
+            background: var(--cyan-500);
+            color: var(--text-white);
+            border-color: var(--cyan-300);
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+        }
+
+        /* ==========================================================================
+           QUẢ ĐỊA CẦU 3D (BÊN PHẢI LOGO) & MŨI TÊN CHÚ THÍCH
+           ========================================================================== */
+        .globe-container {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float-globe 4.2s ease-in-out infinite;
+        }
+
+        .globe-orbit {
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 1px dashed rgba(59, 130, 246, 0.4);
+            transform: rotateX(70deg) rotateY(-15deg);
+            animation: spin-orbit 10s linear infinite;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+        }
+
+        .globe-sphere {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 35% 35%, rgba(10, 25, 50, 0.8) 0%, rgba(2, 8, 19, 1) 100%);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4), inset 0 0 8px rgba(6, 182, 212, 0.6);
+        }
+
+        .globe-map {
+            position: absolute;
+            top: 0; left: 0;
+            width: 200%;
+            height: 100%;
+            background-color: var(--cyan-400);
+            -webkit-mask-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+            mask-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+            -webkit-mask-size: 50% 100%;
+            mask-size: 50% 100%;
+            -webkit-mask-repeat: repeat-x;
+            mask-repeat: repeat-x;
+            opacity: 0.85;
+            animation: spin-globe 15s linear infinite;
+        }
+
+        .globe-sphere::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            box-shadow: inset -8px -8px 12px rgba(2, 8, 19, 0.9),
+                        inset 3px 3px 8px rgba(103, 232, 249, 0.4);
+            pointer-events: none;
+        }
+
+        @keyframes spin-globe {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes spin-orbit {
+            0% { transform: rotateX(70deg) rotateY(-15deg) rotateZ(0deg); }
+            100% { transform: rotateX(70deg) rotateY(-15deg) rotateZ(360deg); }
+        }
+
+        @keyframes float-globe {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* (nhãn hint nổi bên ngoài đã thay bằng .widget-label nằm dưới icon) */
+
+        /* ==========================================================================
+           MÔ HÌNH THUYỀN 2D (DI CHUYỂN TRÊN PORTAL CARD)
+           ========================================================================== */
+        .global-ship-wrapper {
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 0;
+            z-index: 50; pointer-events: none;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .boat-2d-container {
+            position: absolute;
+            left: -65px; top: -185px;
+            width: 130px; height: 198px;
+            opacity: 1;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 8px 18px rgba(6, 182, 212, 0.55));
+        }
+
+        .boat-bobbing {
+            width: 100%; height: 100%;
+            animation: boat-bob 2.5s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes boat-bob {
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(5px) rotate(1.5deg); }
+        }
+
+        .real-boat-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            user-select: none;
+            position: relative;
+            z-index: 5;
+        }
+
+        .b-wake {
+            position: absolute; bottom: 8px; left: -10px; width: 50px; height: 2px;
+            background: rgba(6, 182, 212, 0.85); border-radius: 2px; animation: wake-move 1.5s linear infinite;
+            z-index: 1;
+        }
+        .b-wake::before {
+            content: ''; position: absolute; bottom: -3px; left: 8px; width: 30px; height: 2px;
+            background: rgba(6, 182, 212, 0.55); border-radius: 2px; animation: wake-move 1.5s linear infinite 0.3s;
+        }
+        .b-wake-2 {
+            position: absolute; bottom: 12px; left: 20px; width: 45px; height: 2px;
+            background: rgba(6, 182, 212, 0.75); border-radius: 2px; animation: wake-move 1.5s linear infinite 0.6s;
+            z-index: 1;
+        }
+        .b-wake-2::before {
+            content: ''; position: absolute; bottom: -3px; left: 6px; width: 25px; height: 2px;
+            background: rgba(6, 182, 212, 0.45); border-radius: 2px; animation: wake-move 1.5s linear infinite 0.9s;
+        }
+        @keyframes wake-move {
+            0% { transform: translateX(0) scaleX(1); opacity: 1; }
+            100% { transform: translateX(-35px) scaleX(1.6); opacity: 0; }
+        }
+
+
+        /* ==========================================================================
+           ĐIỆN THOẠI (≤640px) — 2026-12-23: header không bị cắt chữ, tàu không đè lên chữ giới thiệu
+           ========================================================================== */
+        @media (max-width: 640px) {
+            header { flex-wrap: wrap; gap: 0.75rem; }
+            .logo-container { width: 100%; box-sizing: border-box; gap: 0.35rem; padding: 0.5rem 0.5rem; justify-content: space-between; }
+            .logo { width: 6rem; max-height: 2.6rem; min-width: 0; flex: 0 1 auto; }
+            .compass-wrapper, .globe-container { width: 40px; height: 40px; }
+            .header-widget { gap: 5px; flex: 0 0 auto; }
+            .widget-label { font-size: 0.5rem; padding: 3px 6px; letter-spacing: 0.02em; }
+            /* tàu nhỏ lại và chừa chỗ phía trên thẻ đầu tiên để không đè lên tiêu đề / đoạn giới thiệu */
+            .boat-2d-container { left: -42px; top: -118px; width: 84px; height: 128px; }
+            .cards-container { margin-top: 128px; }
+        }

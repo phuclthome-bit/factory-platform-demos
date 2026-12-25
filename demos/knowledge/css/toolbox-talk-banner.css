@@ -1,0 +1,24 @@
+/**
+ * css/toolbox-talk-banner.css
+ * Toolbox Talk shift-notice banner bar styling.
+ * Part of the Acme Knowledge Portal — split from the original monolithic index.html.
+ */
+        /* TOOLBOX TALK BULLETIN BAR STYLING */
+        #toolboxTalkBanner {
+            background: linear-gradient(90deg, rgba(254, 243, 199, 0.95) 0%, rgba(255, 237, 213, 0.95) 50%, rgba(239, 246, 255, 0.95) 100%);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        body.factory-mode #toolboxTalkBanner {
+            background: linear-gradient(90deg, rgba(254, 243, 199, 1) 0%, rgba(254, 215, 170, 0.95) 50%, rgba(219, 234, 254, 0.95) 100%) !important;
+            padding-top: 0.85rem !important;
+            padding-bottom: 0.85rem !important;
+            border-bottom: 2px solid rgba(245, 158, 11, 0.6) !important;
+        }
+
+        body.factory-mode #toolboxTalkTextContent {
+            font-size: 0.95rem !important;
+            font-weight: 800 !important;
+            color: #78350f !important;
+        }
+

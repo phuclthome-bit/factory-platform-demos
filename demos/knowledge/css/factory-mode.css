@@ -1,0 +1,96 @@
+/**
+ * css/factory-mode.css
+ * Factory Mode (Kiosk): reduced animation, larger scrollbars, hidden columns, responsive column re-layout.
+ * Part of the Acme Knowledge Portal — split from the original monolithic index.html.
+ */
+        /* CHỨC NĂNG 1: CHẾ ĐỘ XƯỞNG (FACTORY MODE) GIẢM GIẬT LAG & TĂNG KÍCH THƯỚC SCROLL */
+        body.factory-mode * {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        body.factory-mode {
+            background: #cbd5e1 !important;
+        }
+
+        body.factory-mode header,
+        body.factory-mode footer {
+            background: #0f172a !important;
+            /* Màu nền trơn tĩnh, tắt gradient */
+        }
+
+        body.factory-mode .tech-grid,
+        body.factory-mode .scan-line,
+        body.factory-mode .footer-scan-line {
+            display: none !important;
+            /* Tắt các hiệu ứng lưới, quét vệt sáng */
+        }
+
+        /* --- CHẾ ĐỘ XƯỞNG: PHÓNG TO TOÀN BỘ THANH CUỘN --- */
+        /* 1. Hỗ trợ cho trình duyệt Firefox */
+        body.factory-mode * {
+            scrollbar-width: auto !important;
+        }
+
+        /* 2. Áp dụng cho Chrome, Safari, Edge và mọi thẻ có thể cuộn */
+        body.factory-mode *::-webkit-scrollbar {
+            width: 16px !important;
+            /* Phóng to bề ngang lên 16px */
+            height: 16px !important;
+            /* Phóng to cả thanh cuộn ngang nếu có */
+        }
+
+        /* 3. Màu sắc và độ bo tròn của cục lăn (Thumb) */
+        body.factory-mode *::-webkit-scrollbar-thumb {
+            background: #64748b !important;
+            border-radius: 10px !important;
+            border: 3px solid #cbd5e1 !important;
+            /* Tạo viền mỏng để cục lăn tách biệt với rãnh */
+        }
+
+        /* 4. Làm nổi bật rãnh trượt (Track) để thợ dễ xác định vùng có thể vuốt */
+        body.factory-mode *::-webkit-scrollbar-track {
+            background: #cbd5e1 !important;
+            border-radius: 10px !important;
+        }
+
+        /* ẨN CỘT 3 VÀ CỘT 5 TRONG CHẾ ĐỘ XƯỞNG */
+        body.factory-mode .hide-in-factory {
+            display: none !important;
+        }
+
+        .show-in-factory {
+            display: none;
+        }
+
+        body.factory-mode .show-in-factory {
+            display: flex !important;
+        }
+
+        /* CHIA LẠI BỐ CỤC TỪ 5 CỘT THÀNH 3 CỘT VÀ TỐI ƯU KÍCH THƯỚC THẺ TRONG CHẾ ĐỘ XƯỞNG */
+        @media (min-width: 1024px) {
+            body.factory-mode #main-grid-container {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            }
+
+            /* Chuyển cột 2 (Trợ lý AI) sang 3 cột nhỏ để thẻ không bị phóng to quá khổ và che mất dữ liệu bên dưới */
+            body.factory-mode .ai-suggestion-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            }
+
+            body.factory-mode #infographicList {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            }
+
+            body.factory-mode #videoList {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.75rem !important;
+            }
+
+            body.factory-mode #videoList>div {
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+            }
+        }
+

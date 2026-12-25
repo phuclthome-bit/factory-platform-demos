@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desk screen feed | Acme Marine</title>
+<style>
+:root{--bg:#050b18;--card:#0f1b33;--line:#22345a;--tx:#e8eef8;--dim:#8ea0bd;--cy:#03aef0;--or:#ff9f43}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#102347,#050b18 55%);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}a{color:var(--cy)}
+h1{font-size:1.45rem;margin:0 0 4px}.sub{color:var(--dim);margin:0 0 20px;max-width:760px}
+.grid{display:grid;grid-template-columns:minmax(300px,560px) 1fr;gap:26px;align-items:start}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.dev{background:#10131a;border-radius:26px;padding:26px 26px 34px;box-shadow:0 20px 60px #000a,inset 0 0 0 2px #2a3042;position:relative}
+.dev:after{content:"3.5\" IPS · 480 × 320";position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;color:#556}
+.scr{position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #000,0 0 24px #03aef033}
+.scr img{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:auto;transition:opacity .35s}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 13px inherit;cursor:pointer}button:hover{border-color:var(--cy)}button.on{border-color:var(--cy);background:#0c2a4a}
+.card{background:rgba(15,27,51,.7);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}.card h2{font-size:1rem;margin:0 0 8px}
+.card ul{margin:6px 0 0;padding-left:18px;color:#c9d5ea}.card li{margin:3px 0}code{background:#0b1426;padding:1px 6px;border-radius:6px;color:#9fd8ff;font-size:.85em}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}.flow span{background:#0b1426;border:1px solid var(--line);border-radius:8px;padding:5px 9px}.flow i{color:var(--dim);font-style:normal}
+#cap{color:var(--dim);font-size:.85rem;margin-top:10px;min-height:1.4em}
+.note{color:var(--dim);font-size:.8rem}
+</style></head><body><div class="wrap">
+<p><a href="../../index.html">&larr; All demos</a></p>
+<h1>Desk screen feed (3.5&quot; USB display)</h1>
+<p class="sub">A small desk display that shows the owner's presence and a few live numbers (open change requests, pending work-instruction requests, chat-bot questions today, server load) and pops up a full-screen card when a new request arrives. The frames below are produced by the <b>real rendering code</b> (Pillow, 480&times;320) fed with synthetic data.</p>
+<div class="grid"><div>
+ <div class="dev"><div class="scr"><img id="a" alt="screen"><img id="b" alt="" style="opacity:0"></div></div>
+ <div class="btns" id="btns"></div><div id="cap"></div>
+</div><div>
+ <div class="card"><h2>How it works</h2><div class="flow"><span>DB exporter (read-only SELECT, every 20 s)</span><i>&rarr;</i><span><code>feed.json</code> + avatar</span><i>&rarr;</i><span>read-only HTTPS endpoint (own token)</span><i>&rarr;</i><span>PC bridge draws 480&times;320</span><i>&rarr;</i><span>display app Push API</span></div>
+ <ul><li>The display never gets credentials: no SSH, no Docker group, no database login. Only a token that can read one JSON summary.</li><li>The bridge polls every few seconds; a new change request or work-instruction request switches the screen to a full-screen card for a few seconds, then back.</li><li>If the data link stops, the footer turns red (&ldquo;data link lost&rdquo;) instead of showing stale numbers as if they were live.</li></ul></div>
+ <div class="card"><h2>What the screen shows</h2><ul><li><b>Presence:</b> check-in time and site, from the attendance clock (amber when not checked in).</li><li><b>Three tiles:</b> open CIDs (+ new in 24 h), WI requests waiting, bot questions today (count only, never content).</li><li><b>Server bars:</b> CPU, RAM, disk; green &lt; 70 %, amber &lt; 85 %, red above.</li><li><b>Latest line</b> rotating every 6 s: newest <em>issued</em> work instruction vs newest change request.</li></ul></div>
+ <div class="card"><h2>Notes</h2><p class="note">Name, avatar and all numbers are synthetic. The screen cycles by itself; use the buttons to jump to a state.</p></div>
+</div></div></div>
+<script>
+var S=[{k:'main_wi',t:'Normal: newest issued work instruction',ms:4000},{k:'main_cid',t:'Rotates to the newest change request',ms:4000},{k:'popup_cid',t:'A new CID arrives: full-screen card',ms:4500},{k:'main_busy',t:'Server busy: CPU in red, counters moved',ms:4500},{k:'popup_wi',t:'A new work-instruction request arrives',ms:4500},{k:'main_away',t:'Not checked in yet (amber)',ms:3500},{k:'main_stale',t:'Data link lost: footer turns red',ms:3500}];
+var a=document.getElementById('a'),b=document.getElementById('b'),cap=document.getElementById('cap'),bx=document.getElementById('btns'),i=0,t,front=a,back=b;
+function show(n){i=n;var s=S[n];back.src='frames/'+s.k+'.png';back.onload=function(){back.style.opacity=1;front.style.opacity=0;var x=front;front=back;back=x};cap.textContent=s.t;[].forEach.call(bx.children,function(c,j){c.classList.toggle('on',j===n)});clearTimeout(t);t=setTimeout(function(){show((n+1)%S.length)},s.ms)}
+S.forEach(function(s,n){var e=document.createElement('button');e.textContent=s.k.replace('_',' ');e.onclick=function(){show(n)};bx.appendChild(e)});
+a.src='frames/main_wi.png';a.style.opacity=1;show(0);
+</script></body></html>

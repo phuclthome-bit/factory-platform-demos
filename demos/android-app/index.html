@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android hub app (simulation) | Acme Marine</title>
+<style>
+:root{--bg:#050b18;--card:#0f1b33;--line:#22345a;--tx:#e8eef8;--dim:#8ea0bd;--cy:#22d3ee;--navy:#0b1b34;--tile:#16294a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#102347,#050b18 55%);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+a{color:var(--cy)}.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}h1{font-size:1.45rem;margin:0 0 4px}.sub{color:var(--dim);margin:0 0 14px;max-width:820px}
+.top{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}button.b{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:600 13px inherit;cursor:pointer}button.b:hover{border-color:var(--cy)}button.b.on{border-color:var(--cy);background:#0b2a44}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:34px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr;justify-items:center}}
+.card{background:rgba(15,27,51,.75);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}.card h2{font-size:1rem;margin:0 0 6px}.card p,.card li{color:#c9d5ea;font-size:.88rem}.card ul{margin:6px 0 0 18px;padding:0}.card li{margin:3px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* phone */
+.phone{width:380px;height:780px;background:#0a0d14;border-radius:44px;padding:10px;box-shadow:0 24px 70px #000b,inset 0 0 0 2px #2a3042;position:sticky;top:12px;flex:none}
+.scr{position:relative;width:100%;height:100%;background:#fff;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;color:#111}
+.sb{height:26px;background:var(--navy);color:#dfe8f7;font:600 11px system-ui;display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex:none}
+.ab{height:48px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:6px;padding:0 6px;flex:none;border-bottom:1px solid #1f3358}.ab b{flex:1;font-size:17px;padding-left:6px}.ab button{background:none;border:0;color:#fff;font-size:20px;width:40px;height:40px;border-radius:50%;cursor:pointer}.ab button:active{background:#ffffff22}.ab button[hidden]{display:none}
+.pb{height:3px;background:#1d3358;flex:none;overflow:hidden}.pb i{display:block;height:100%;width:0;background:#1fb6ff}.pb.go i{animation:ld .7s forwards}@keyframes ld{from{width:0}to{width:100%}}
+.ct{flex:1;position:relative;overflow:hidden;background:#fff}.ct iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.nav{height:40px;background:#000;display:flex;justify-content:center;gap:56px;align-items:center;flex:none}.nav button{background:none;border:0;color:#cfd6e4;font-size:17px;cursor:pointer;padding:4px 14px}
+.lau{position:absolute;inset:0;background:var(--navy);overflow:auto;padding:14px 12px 18px}.lau h3{color:#fff;font-size:20px;margin:2px 4px 12px}
+.asb{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:92px;border:0;border-radius:20px;background:linear-gradient(90deg,#1fb6ff,#0a6fd6);color:#fff;cursor:pointer;box-shadow:0 4px 10px #0006;margin-bottom:12px;font-family:inherit}.asb b{font-size:20px}.asb small{color:#d9f3ff;font-size:12.5px;margin-top:3px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.tl{height:104px;border:0;border-radius:16px;background:var(--tile);color:#fff;font:700 13px system-ui;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.tl span{font-size:30px}.tl:active{background:#1f3a66}
+.spl{position:absolute;inset:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .4s;z-index:20}.spl .lg{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,#1fb6ff,#0a6fd6);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:12px}
+.sh{position:absolute;inset:0;background:#0007;z-index:15;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:.2s}.sh.show{opacity:1;pointer-events:auto}.sh>div{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:18px 18px 22px;transform:translateY(30px);transition:.2s}.sh.show>div{transform:none}.sh.mid{align-items:center;padding:0 22px}.sh.mid>div{border-radius:22px}
+.sh h4{margin:0 0 4px;font-size:17px}.sh p{margin:3px 0 12px;color:#445;font-size:13.5px}.opt{display:block;width:100%;text-align:left;border:1px solid #cfd8e6;background:#f6f9ff;border-radius:12px;padding:12px 13px;margin:8px 0;font:600 14px system-ui;color:#0a2a5e;cursor:pointer}.opt small{display:block;color:#5a6a85;font-weight:400;margin-top:2px}
+.sh input{width:100%;border:1px solid #b8c4d8;border-radius:10px;padding:11px;font:600 16px system-ui;margin:4px 0 10px;letter-spacing:.08em}.pri{background:#0a6fd6;color:#fff;border:0;border-radius:10px;padding:11px 16px;font:700 14px system-ui;cursor:pointer;width:100%}.sec{background:none;border:0;color:#0a6fd6;font:700 14px system-ui;padding:10px;cursor:pointer}
+.ms{display:flex;gap:10px;align-items:center;border:1px solid #d6dbe6;border-radius:10px;padding:10px;margin:6px 0;cursor:pointer;font-size:14px}.ms i{width:34px;height:34px;border-radius:50%;background:#2f6fb5;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
+.zn{position:absolute;left:8px;right:8px;top:-90px;background:#fff;color:#111;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px #0006;z-index:30;transition:top .35s;font-size:13px}.zn.show{top:30px}.zn b{color:#0068ff}
+.toast{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);background:#222c;color:#fff;border-radius:18px;padding:7px 14px;font-size:12.5px;z-index:40;opacity:0;transition:.25s;pointer-events:none;text-align:center;max-width:88%}.toast.show{opacity:1}
+.err{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;color:#333;z-index:5}.err div{font-size:46px}.err small{color:#667}
+@media(max-width:520px){.wrap{padding:0}.phone{width:100vw;height:100vh;border-radius:0;padding:0;box-shadow:none;position:static}.scr{border-radius:0}.side,.head{display:none}}
+</style></head><body><div class="wrap">
+<div class="head"><p><a href="../../index.html">&larr; <span data-k="back">All demos</span></a></p>
+<h1 data-k="h1">Android hub app (simulation)</h1>
+<p class="sub" data-k="sub">A playable model of the phone app that wraps all company platforms: hub chooser with a big assistant button, one sign-in for every tab, one-time verification for the assistant, the Android permission prompts, and what happens off the company network. The pages inside the phone are the other demos in this repository, so you also see their mobile layouts.</p>
+<div class="top"><button class="b on" id="lEn">English</button><button class="b" id="lVi">Tiếng Việt</button></div></div>
+<div class="grid">
+<div class="phone"><div class="scr" id="scr">
+ <div class="sb"><span>09:41</span><span id="net">▂▄▆ Company Wi-Fi · 87%</span></div>
+ <div class="ab"><button id="bHub" hidden title="Hub">⌂</button><b id="ttl">Acme Hub</b><button id="bRel" title="Reload">⟳</button></div>
+ <div class="pb" id="pb"><i></i></div>
+ <div class="ct" id="ct">
+  <div class="lau" id="lau"><h3 data-k="pick">Choose a system</h3>
+   <button class="asb" id="asb"><b>💬  <span data-k="ask">Ask the Acme assistant</span></b><small data-k="askS">Chat · Voice · Photo — within your permissions</small></button>
+   <div class="tg" id="tg"></div></div>
+ </div>
+ <div class="nav"><button id="nBack">◁</button><button id="nHome">○</button><button id="nRec">□</button></div>
+ <div class="spl" id="spl"><div class="lg">⚓</div><b style="font-size:22px">Acme Hub</b><small style="color:#8fb0d8;margin-top:4px" data-k="spl">All platforms in one app</small></div>
+ <div class="sh" id="sh"><div id="shb"></div></div>
+ <div class="zn" id="zn"><b>Zalo</b> · Acme Bot<br><span id="znt"></span></div>
+ <div class="toast" id="tst"></div>
+</div></div>
+<div class="side">
+ <div class="card"><h2 data-k="tryh">Things to try</h2><ul>
+  <li data-k="t1">Tap a system tile: the first one asks for Microsoft 365 sign-in, then every tab is already signed in.</li>
+  <li data-k="t2">Tap the big assistant button: Android asks for the microphone, then you verify this phone once with Employee ID + a one-time code sent to the chat app.</li>
+  <li data-k="t3">Use the ◁ button like the real Android back button: page → hub.</li>
+  <li data-k="t4">Switch the phone off the company Wi-Fi to see the error page the real app shows (the platforms are internal-only).</li></ul>
+  <div class="acts"><button class="b" id="aWifi" data-k="wifi">Leave company Wi-Fi</button><button class="b" id="aPdf" data-k="pdf">Open a PDF link</button><button class="b" id="aCam" data-k="cam">Attach a photo</button><button class="b" id="aRst" data-k="rst">Reset phone</button></div></div>
+ <div class="card"><h2 data-k="whath">What the real app is</h2><ul>
+  <li data-k="w1">A plain-Java Android app (no third-party libraries, minimum Android 7) with one WebView per platform, so every change to a web page reaches phones without a new release.</li>
+  <li data-k="w2">Nine platform tabs plus the assistant. The last tab opened is remembered. The assistant has its own big button on the chooser.</li>
+  <li data-k="w3">Microsoft 365 sign-in happens inside each site (pop-ups and redirect flows are handled). The company's internal certificate authority is bundled and pinned, so no browser warnings and no blanket "trust everything".</li>
+  <li data-k="w4">Native bridges the web pages cannot do alone: file picker with camera, microphone permission asked up front, PDF and file links downloaded and opened by the system viewer, saved to Downloads.</li>
+  <li data-k="w5">Not built yet: push notifications, an iPhone version (needs a developer account and a Mac or CI), and a store listing.</li></ul></div>
+ <div class="card"><h2 data-k="limh">Honest limits found on a real phone</h2><ul>
+  <li data-k="l1">First version: the layouts were desktop-only and PDF links did not open. Both fixed (mobile layouts on every hub, native download handler).</li>
+  <li data-k="l2">The microphone permission can be granted in Android settings and still fail in a WebView unless the site's own policy header allows it: a server header had to change.</li>
+  <li data-k="l3">Speech-to-text of part codes was wrong ("loctite 567" heard as another phrase): fixed by adding a vocabulary hint and a spoken-letters rule.</li>
+  <li data-k="l4">The phone must be on company Wi-Fi or VPN, because the names are internal. Distribution options (sideload, device-management private app, store) were compared; workers without a managed account cannot use the managed route.</li></ul></div>
+</div></div></div>
+<script>
+var D={vi:{back:'Tất cả demo',h1:'App Android hub (mô phỏng)',sub:'Mô hình chạy được của app điện thoại gói tất cả nền tảng của công ty: màn hình chọn hệ thống có nút trợ lý to, đăng nhập một lần cho mọi tab, xác minh một lần cho trợ lý, các hộp xin quyền của Android, và điều gì xảy ra khi ngoài mạng công ty. Các trang trong điện thoại chính là các demo khác trong kho này, nên bạn cũng thấy giao diện điện thoại của chúng.',
+pick:'Chọn hệ thống',ask:'Hỏi trợ lý Acme',askS:'Chat · Giọng nói · Ảnh — theo quyền của bạn',spl:'Tất cả nền tảng trong một app',tryh:'Thử xem',
+t1:'Bấm một ô hệ thống: ô đầu tiên hỏi đăng nhập Microsoft 365, sau đó mọi tab đã đăng nhập sẵn.',t2:'Bấm nút trợ lý to: Android xin quyền micro, rồi xác minh điện thoại một lần bằng mã nhân viên + mã dùng một lần gửi qua ứng dụng chat.',t3:'Dùng nút ◁ như nút Back thật của Android: trang → hub.',t4:'Chuyển điện thoại ra khỏi Wi-Fi công ty để xem trang lỗi mà app thật hiện (các nền tảng chỉ chạy nội bộ).',
+wifi:'Rời Wi-Fi công ty',pdf:'Mở liên kết PDF',cam:'Đính kèm ảnh',rst:'Đặt lại điện thoại',whath:'App thật là gì',
+w1:'App Android viết bằng Java thuần (không thư viện ngoài, tối thiểu Android 7) với một WebView cho mỗi nền tảng, nên sửa trang web là điện thoại có ngay, không cần phát hành app mới.',w2:'Chín tab nền tảng và trợ lý. Tab mở gần nhất được nhớ. Trợ lý có nút to riêng trên màn hình chọn.',w3:'Đăng nhập Microsoft 365 diễn ra bên trong từng trang (xử lý cả cửa sổ bật lên và chuyển hướng). Chứng chỉ nội bộ của công ty được nhúng và ghim, không có cảnh báo trình duyệt và cũng không "tin mọi thứ".',w4:'Cầu nối gốc mà trang web tự làm không được: chọn tệp kèm máy ảnh, xin quyền micro từ đầu, liên kết PDF/tệp được tải và mở bằng trình xem hệ thống, lưu vào Downloads.',w5:'Chưa làm: thông báo đẩy, bản iPhone (cần tài khoản nhà phát triển và Mac hoặc CI) và đưa lên cửa hàng.',
+limh:'Giới hạn trung thực khi chạy trên điện thoại thật',l1:'Bản đầu: giao diện chỉ dành cho máy tính và liên kết PDF không mở được. Cả hai đã sửa (giao diện điện thoại cho mọi hub, trình tải tệp gốc).',l2:'Quyền micro có thể đã cấp trong cài đặt Android mà WebView vẫn lỗi nếu header chính sách của trang không cho phép: phải đổi một header ở máy chủ.',l3:'Nhận giọng nói sai mã part ("loctite 567" bị nghe thành cụm từ khác): đã sửa bằng gợi ý từ vựng và quy tắc đọc từng chữ.',l4:'Điện thoại phải ở Wi-Fi công ty hoặc VPN vì tên miền nội bộ. Đã so sánh các cách phân phối (cài tay, app riêng qua quản lý thiết bị, cửa hàng); công nhân không có tài khoản được quản lý không dùng được đường quản lý thiết bị.'}};
+var lang='en';function setLang(l){lang=l;lEn.classList.toggle('on',l=='en');lVi.classList.toggle('on',l=='vi');document.querySelectorAll('[data-k]').forEach(function(e){if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=(l=='vi'&&D.vi[e.dataset.k])?D.vi[e.dataset.k]:e.dataset.en})}
+lEn.onclick=function(){setLang('en')};lVi.onclick=function(){setLang('vi')};
+function T(en,vi){return lang=='vi'?vi:en}
+var TABS=[['Portal','🏠','../live-lobby/'],['Knowledge','📚','../knowledge/'],['Production','🏭','../mes-hub/login/'],['CID','🔀','../cid-hub/'],['HR','👥','../hr-hub/'],['Design','📐','../design-hub/'],['QC','✅','../qc-hub/'],['HSE','🦺','../hse-hub/'],['Monitoring','📊','../control-center/']];
+var AS='../assistant-chat-demo/',S={cur:-1,signed:false,verified:false,mic:false,off:false,frame:null,hist:[]};
+var $=function(i){return document.getElementById(i)};
+TABS.forEach(function(t,i){var b=document.createElement('button');b.className='tl';b.innerHTML='<span>'+t[1]+'</span>'+t[0];b.onclick=function(){openTab(i)};tg.appendChild(b)});
+function toast(m){var t=$('tst');t.textContent=m;t.className='toast show';clearTimeout(toast.t);toast.t=setTimeout(function(){t.className='toast'},2300)}
+function sheet(html,mid){shb.innerHTML=html;sh.className='sh show'+(mid?' mid':'')}function closeSheet(){sh.className='sh'}
+function showHub(){S.cur=-1;lau.style.display='block';if(S.frame){S.frame.remove();S.frame=null}removeErr();ttl.textContent='Acme Hub';bHub.hidden=true}
+function removeErr(){var e=document.querySelector('.err');if(e)e.remove()}
+function load(url,title){lau.style.display='none';removeErr();if(S.frame)S.frame.remove();ttl.textContent=title;bHub.hidden=false;pb.className='pb';void pb.offsetWidth;pb.className='pb go';
+ if(S.off){var d=document.createElement('div');d.className='err';d.innerHTML='<div>🌐</div><h3>'+T('Cannot reach the server','Không kết nối được máy chủ')+'</h3><p>'+T('This page only works on the company Wi-Fi or VPN.','Trang này chỉ chạy trong Wi-Fi công ty hoặc VPN.')+'</p><small>net::ERR_NAME_NOT_RESOLVED<br>hub.example.com</small>';ct.appendChild(d);S.frame=null;return}
+ var f=document.createElement('iframe');f.src=url;f.onload=function(){try{var d=f.contentDocument;var a=d.querySelector('p > a[href*="index.html"]');if(a&&a.parentNode.tagName=='P')a.parentNode.style.display='none'}catch(e){}};ct.appendChild(f);S.frame=f}
+function msLogin(then){sheet('<h4>'+T('Sign in','Đăng nhập')+'</h4><p>'+T('Microsoft 365 · Acme Marine','Microsoft 365 · Acme Marine')+'</p><div class="ms" id="acc"><i>DU</i><div><b>Demo User</b><br><small>demo.user@example.com</small></div></div><div class="ms"><i style="background:#999">+</i><div>'+T('Use another account','Dùng tài khoản khác')+'</div></div><p style="font-size:12px;color:#667">'+T('Demo: no real sign-in happens.','Demo: không có đăng nhập thật.')+'</p>');
+ $('acc').onclick=function(){closeSheet();S.signed=true;toast(T('Signed in: all tabs share this session','Đã đăng nhập: mọi tab dùng chung phiên này'));setTimeout(then,250)}}
+function openTab(i){if(!S.signed&&!S.off){return msLogin(function(){openTab(i)})}S.cur=i;S.hist=[];load(TABS[i][2],TABS[i][0])}
+function openAssist(){if(!S.mic){return sheet('<h4>'+T('Allow Acme Hub to record audio?','Cho phép Acme Hub ghi âm?')+'</h4><p>'+T('The assistant uses the microphone for voice questions.','Trợ lý dùng micro để hỏi bằng giọng nói.')+'</p><button class="opt" id="m1">'+T('While using the app','Khi dùng ứng dụng')+'</button><button class="opt" id="m2">'+T('Only this time','Chỉ lần này')+'</button><button class="opt" id="m3">'+T("Don't allow",'Không cho phép')+'</button>',true),
+  $('m1').onclick=$('m2').onclick=function(){S.mic=true;closeSheet();openAssist()},$('m3').onclick=function(){closeSheet();toast(T('Voice will not work until allowed','Giọng nói sẽ không dùng được cho đến khi cho phép'));S.mic=true;openAssist()}}
+ if(!S.verified&&!S.signed&&!S.off){return verify()}S.cur=99;load(AS,T('Assistant','Trợ lý'))}
+function verify(){sheet('<h4>'+T('Verify this phone (once)','Xác minh điện thoại (một lần)')+'</h4><p>'+T('So the assistant knows who is asking and what you may see.','Để trợ lý biết ai đang hỏi và bạn được xem gì.')+'</p><button class="opt" id="v1">Microsoft 365<small>'+T('Office staff with a company account','Nhân viên văn phòng có tài khoản công ty')+'</small></button><button class="opt" id="v2">'+T('Employee ID + one-time code','Mã nhân viên + mã dùng một lần')+'<small>'+T('The code arrives in the chat app on your phone','Mã gửi tới ứng dụng chat trên điện thoại của bạn')+'</small></button>');
+ $('v1').onclick=function(){closeSheet();msLogin(function(){S.verified=true;openAssist()})};$('v2').onclick=function(){idStep()}}
+function idStep(){sheet('<h4>'+T('Employee ID','Mã nhân viên')+'</h4><p>'+T('Demo ID: 1001. We send a code to the chat app linked to it.','ID demo: 1001. Chúng tôi gửi mã tới ứng dụng chat gắn với ID.')+'</p><input id="eid" inputmode="numeric" placeholder="1001" value="1001"><button class="pri" id="snd">'+T('Send code','Gửi mã')+'</button><button class="sec" id="cn">'+T('Cancel','Huỷ')+'</button>');
+ $('cn').onclick=closeSheet;$('snd').onclick=function(){var id=$('eid').value||'1001',code='482913';sheet('<h4>'+T('Enter the code','Nhập mã')+'</h4><p>'+T('Sent to the chat app for ID ','Đã gửi tới ứng dụng chat của ID ')+id+'. '+T('Valid 5 minutes.','Hiệu lực 5 phút.')+'</p><input id="cod" inputmode="numeric" maxlength="6" placeholder="••••••"><button class="pri" id="ok">'+T('Verify','Xác minh')+'</button><button class="sec" id="cn2">'+T('Cancel','Huỷ')+'</button>');
+  $('cn2').onclick=closeSheet;znt.textContent=T('Your Acme Hub code is ','Mã Acme Hub của bạn là ')+code+T('. Do not share it.','. Không chia sẻ mã này.');zn.className='zn show';setTimeout(function(){zn.className='zn'},6000);
+  $('ok').onclick=function(){if($('cod').value==code){closeSheet();S.verified=true;toast(T('This phone is verified','Điện thoại đã được xác minh'));setTimeout(openAssist,300)}else{toast(T('Wrong code','Mã sai'))}}}}
+bHub.onclick=nHome.onclick=function(){closeSheet();showHub()};
+nBack.onclick=function(){if(sh.classList.contains('show')){closeSheet();return}if(S.cur!==-1){showHub()}else toast(T('Press back again to exit (demo stays open)','Bấm Back lần nữa để thoát (demo vẫn mở)'))};
+nRec.onclick=function(){toast(T('Recent apps (not simulated)','Ứng dụng gần đây (không mô phỏng)'))};
+bRel.onclick=function(){if(S.cur===-1)return;if(S.cur===99)load(AS,T('Assistant','Trợ lý'));else load(TABS[S.cur][2],TABS[S.cur][0])};
+asb.onclick=openAssist;
+aWifi.onclick=function(){S.off=!S.off;net.textContent=S.off?'▂ Mobile data · 4G':'▂▄▆ Company Wi-Fi · 87%';aWifi.textContent=S.off?T('Return to company Wi-Fi','Quay lại Wi-Fi công ty'):T('Leave company Wi-Fi','Rời Wi-Fi công ty');if(S.cur!==-1)bRel.onclick()};
+aPdf.onclick=function(){sheet('<h4>'+T('Opening WI-1160-001.pdf','Đang mở WI-1160-001.pdf')+'</h4><p>'+T('The app downloads the file with your session, then hands it to the system.','App tải tệp bằng phiên của bạn rồi chuyển cho hệ thống.')+'</p><button class="opt" id="p1">📄 '+T('PDF viewer','Trình xem PDF')+'<small>'+T('Just once','Chỉ một lần')+'</small></button><button class="opt" id="p2">⬇ '+T('Save to Downloads','Lưu vào Downloads')+'</button>');$('p1').onclick=$('p2').onclick=function(){closeSheet();toast(T('Saved to Downloads: WI-1160-001.pdf','Đã lưu vào Download: WI-1160-001.pdf'))}};
+aCam.onclick=function(){sheet('<h4>'+T('Allow Acme Hub to take pictures?','Cho phép Acme Hub chụp ảnh?')+'</h4><p>'+T('Used by the assistant and the report forms to attach a photo.','Dùng cho trợ lý và các biểu mẫu để đính kèm ảnh.')+'</p><button class="opt" id="c1">'+T('While using the app','Khi dùng ứng dụng')+'</button><button class="opt" id="c2">'+T("Don't allow",'Không cho phép')+'</button>',true);$('c1').onclick=function(){closeSheet();toast(T('Photo attached (demo)','Đã đính kèm ảnh (demo)'))};$('c2').onclick=closeSheet};
+aRst.onclick=function(){S={cur:-1,signed:false,verified:false,mic:false,off:false,frame:null,hist:[]};net.textContent='▂▄▆ Company Wi-Fi · 87%';aWifi.textContent=T('Leave company Wi-Fi','Rời Wi-Fi công ty');closeSheet();showHub();spl.style.opacity=1;spl.style.pointerEvents='auto';setTimeout(function(){spl.style.opacity=0;spl.style.pointerEvents='none'},1100)};
+setLang('en');setTimeout(function(){spl.style.opacity=0;spl.style.pointerEvents='none'},1100);
+</script></body></html>

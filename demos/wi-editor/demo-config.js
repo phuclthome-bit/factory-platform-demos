@@ -1,0 +1,2 @@
+window.DEMO = {api: '/acme-api/api/wi', asset: function (p) { var m = /\/draft-images\/(\d+)$/.exec(p); return m ? 'assets/wi/' + m[1] + '.jpg' : null; },
+  route: function (d, path, qs) { if (/^\/erp-search/.test(path)) return {ok: true, id: 'demo', status: 'done', items: []}; if (/^\/qr/.test(path)) return d['/qr?ref=GWI-053&rev=0']; if (/\/(rounds|snapshots)/.test(path)) return {rounds: []}; return undefined; } };

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="./favicon.jpg" />
+    <script>
+      // Apply the saved theme before first paint so dark mode never flashes white.
+      try {
+        if (localStorage.getItem('cid_theme') === 'dark') {
+          document.documentElement.classList.remove('light');
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+    <title>MarineEng CR Manager - Quản lý Yêu cầu Thay đổi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="demo-config.js"></script>
+    <script src="demo-shim.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNY6uaeR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-VeEsC8u8.css">
+  </head>
+  <body class="bg-[#F8FAFC] text-[#0b1c30] antialiased">
+    <div id="root"></div>
+    <script>try{localStorage.setItem("cid_auth_token","demo");localStorage.setItem("cid_auth_user",JSON.stringify({id:1,username:"system.admin",fullName:"Demo Admin",department:"Technical & Design",email:"demo.admin@example.com",position:"IT Applications & AI Lead",avatarUrl:null}));if(!localStorage.getItem("cid_lang"))localStorage.setItem("cid_lang","en")}catch(e){}</script>
+  </body>
+</html>
+

@@ -1,0 +1,59 @@
+/**
+ * css/training-schedule-cards.css
+ * Premium info cards (Date/Location/Participants) on the Weekly Training Schedule modal.
+ * Part of the Acme Knowledge Portal — split from the original monolithic index.html.
+ */
+        /* ---------------- THẺ THÔNG TIN PREMIUM: Thời gian / Địa điểm / Đối tượng (Lịch Huấn Luyện) ----------------
+           Icon lớn, có glow nhấp nháy + nổi nhẹ + hiệu ứng quét sáng khi hover, để chỉ cần liếc icon là
+           hiểu ngay nội dung ô, không cần đọc tiêu đề. */
+        @keyframes tsCardFadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes tsIconFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(-3deg); }
+        }
+
+        @keyframes tsIconGlowBlue {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,.35), 0 6px 16px -4px rgba(37,99,235,.35); }
+            50% { box-shadow: 0 0 0 6px rgba(37,99,235,.1), 0 10px 24px -4px rgba(37,99,235,.5); }
+        }
+
+        @keyframes tsIconGlowGreen {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(5,150,105,.35), 0 6px 16px -4px rgba(5,150,105,.35); }
+            50% { box-shadow: 0 0 0 6px rgba(5,150,105,.1), 0 10px 24px -4px rgba(5,150,105,.5); }
+        }
+
+        @keyframes tsIconGlowAmber {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(217,119,6,.35), 0 6px 16px -4px rgba(217,119,6,.35); }
+            50% { box-shadow: 0 0 0 6px rgba(217,119,6,.1), 0 10px 24px -4px rgba(217,119,6,.5); }
+        }
+
+        @keyframes tsShine {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+
+        .ts-info-card { animation: tsCardFadeUp .45s ease both; position: relative; overflow: hidden; }
+        .ts-info-card:nth-child(1) { animation-delay: .02s; }
+        .ts-info-card:nth-child(2) { animation-delay: .10s; }
+        .ts-info-card:nth-child(3) { animation-delay: .18s; }
+        .ts-info-card::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 40%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
+            transform: translateX(-120%) skewX(-20deg); opacity: 0; transition: opacity .2s; pointer-events: none;
+        }
+        .ts-info-card:hover::after { opacity: 1; animation: tsShine 1.1s ease; }
+
+        .ts-icon-badge {
+            width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; transition: transform .3s ease;
+        }
+        .ts-info-card:hover .ts-icon-badge { transform: scale(1.08) rotate(-4deg); }
+        .ts-icon-badge.blue { background: linear-gradient(135deg,#3b82f6,#1d4ed8); animation: tsIconGlowBlue 2.6s ease-in-out infinite; }
+        .ts-icon-badge.green { background: linear-gradient(135deg,#10b981,#047857); animation: tsIconGlowGreen 2.6s ease-in-out infinite; }
+        .ts-icon-badge.amber { background: linear-gradient(135deg,#f59e0b,#b45309); animation: tsIconGlowAmber 2.6s ease-in-out infinite; }
+        .ts-icon-badge i { animation: tsIconFloat 3s ease-in-out infinite; }
+    

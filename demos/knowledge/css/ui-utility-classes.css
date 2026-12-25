@@ -1,0 +1,75 @@
+/**
+ * css/ui-utility-classes.css
+ * Language toggle pill, scrollable list container utility classes.
+ * Part of the Acme Knowledge Portal — split from the original monolithic index.html.
+ */
+        /* Language Toggle Button */
+        #langToggleBtn {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #langToggleBtn:active {
+            transform: scale(0.95);
+        }
+
+        #langTogglePill {
+            will-change: left;
+        }
+
+        .premium-datepicker {
+            cursor: pointer;
+            background-color: #ffffff !important;
+        }
+
+        /* CSS này sẽ ép danh sách cuộn trong khung 450px */
+        .scroll-list {
+            height: 450px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 #f1f1f1;
+        }
+
+        .scroll-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .scroll-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .scroll-infographic {
+            height: 200px;
+            /* Độ cao cố định cho phần Infographic */
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 #f1f1f1;
+        }
+
+        .scroll-infographic::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .scroll-infographic::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        @keyframes gradient-x {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .animate-gradient-x {
+            background-size: 200% 200%;
+            animation: gradient-x 10s ease infinite;
+        }
+

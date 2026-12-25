@@ -1,0 +1,1 @@
+(function () { var t = 'light'; try { t = localStorage.getItem('qc_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {} document.documentElement.setAttribute('data-theme', t); })();

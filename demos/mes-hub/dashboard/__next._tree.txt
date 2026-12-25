@@ -1,0 +1,3 @@
+:HL["/__BASE__/demos/mes-hub/_next/static/css/abcbbb72af507f38.css","style"]
+:HL["/__BASE__/demos/mes-hub/_next/static/css/bd85612d12f4cb2f.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"dashboard","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"Ghi4t0lJv9_MiSiY3g9Ha"}

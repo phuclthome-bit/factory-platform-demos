@@ -1,0 +1,120 @@
+        /* ==========================================================================
+           THUYỀN TRƯỞNG AI (chatbot) + ĐĂNG NHẬP MICROSOFT 365 + CHỈNH THANH THÔNG BÁO
+           ========================================================================== */
+
+        /* --- Con thuyền bấm được --- */
+        .boat-2d-container { pointer-events: auto; cursor: pointer; }
+        .boat-2d-container:hover { filter: drop-shadow(0 8px 22px rgba(34, 211, 238, 0.95)); }
+        .boat-2d-container:focus-visible { outline: 2px solid var(--cyan-300); outline-offset: 4px; border-radius: 12px; }
+        .ship-bubble {
+            position: absolute; left: 0; top: -232px; transform: translateX(-50%);
+            white-space: nowrap; padding: 6px 12px; border-radius: 14px;
+            background: rgba(2, 8, 19, 0.88); border: 1px solid var(--cyan-500); color: var(--cyan-300);
+            font-size: 0.75rem; font-weight: 600; pointer-events: auto; cursor: pointer;
+            box-shadow: 0 6px 18px rgba(6, 182, 212, 0.35);
+            opacity: 0; transition: opacity 0.4s ease; z-index: 60;
+        }
+        .ship-bubble.show { opacity: 1; animation: bubble-float 2.4s ease-in-out infinite; }
+        .ship-bubble::after {
+            content: ''; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px;
+            transform: translateX(-50%) rotate(45deg); background: rgba(2, 8, 19, 0.88);
+            border-right: 1px solid var(--cyan-500); border-bottom: 1px solid var(--cyan-500);
+        }
+        @keyframes bubble-float { 0%, 100% { margin-top: 0; } 50% { margin-top: -5px; } }
+
+        /* --- Khung chat --- */
+        .chat-panel {
+            position: fixed; right: 20px; bottom: 20px; width: 370px; max-width: calc(100vw - 24px);
+            height: 540px; max-height: calc(100vh - 40px); z-index: 1500;
+            display: flex; flex-direction: column; overflow: hidden;
+            background: rgba(4, 14, 30, 0.96); border: 1px solid rgba(34, 211, 238, 0.45); border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(6, 182, 212, 0.18);
+            backdrop-filter: blur(14px);
+            opacity: 0; transform: translateY(16px) scale(0.97); pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .chat-panel.show { opacity: 1; transform: none; pointer-events: auto; }
+        .chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border-light);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(59, 130, 246, 0.14)); }
+        .chat-avatar { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+            background: rgba(2, 8, 19, 0.9); border: 1px solid var(--cyan-500); display: grid; place-items: center; }
+        .chat-avatar img { width: 30px; height: 30px; object-fit: contain; }
+        .chat-head-text { flex: 1; min-width: 0; }
+        .chat-head-title { font-size: 0.9rem; font-weight: 700; color: #fff; }
+        .chat-head-sub { font-size: 0.68rem; color: var(--cyan-300); opacity: 0.85; }
+        .chat-icon-btn { background: none; border: 0; color: var(--text-gray-300); cursor: pointer; padding: 6px; border-radius: 8px; line-height: 0; }
+        .chat-icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+        .chat-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+        .chat-msg { max-width: 88%; padding: 9px 12px; border-radius: 14px; font-size: 0.82rem; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+        .chat-msg.bot { align-self: flex-start; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border-light); border-bottom-left-radius: 4px; color: #e8f6fb; }
+        .chat-msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--cyan-500), var(--blue-500)); color: #fff; border-bottom-right-radius: 4px; }
+        .chat-typing::after { content: ''; display: inline-block; width: 1.2em; text-align: left; animation: chat-dots 1.2s steps(4, end) infinite; }
+        @keyframes chat-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75%, 100% { content: '...'; } }
+        .chat-cards { align-self: flex-start; display: flex; flex-direction: column; gap: 6px; width: 92%; }
+        .chat-card-row { display: flex; align-items: stretch; gap: 6px; }
+        .chat-card-btn { flex: 1; text-align: left; padding: 8px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+            background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(34, 211, 238, 0.4); color: var(--cyan-300); }
+        .chat-card-btn:hover { background: rgba(6, 182, 212, 0.25); }
+        .chat-go-btn { padding: 8px 10px; border-radius: 10px; font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+            background: linear-gradient(135deg, var(--cyan-500), var(--blue-500)); border: 0; color: #fff; }
+        .chat-suggest { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chat-chip { padding: 6px 10px; border-radius: 999px; font-size: 0.72rem; cursor: pointer;
+            background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-light); color: var(--text-gray-300); }
+        .chat-chip:hover { border-color: var(--cyan-400); color: #fff; }
+        .chat-form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border-light); background: rgba(2, 8, 19, 0.6); }
+        .chat-input { flex: 1; min-width: 0; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border-light); border-radius: 10px;
+            padding: 9px 12px; color: #fff; font-size: 0.82rem; outline: none; font-family: inherit; }
+        .chat-input:focus { border-color: var(--cyan-400); }
+        .chat-send { border: 0; border-radius: 10px; padding: 0 14px; cursor: pointer; font-weight: 700; font-size: 0.78rem; color: #fff;
+            background: linear-gradient(135deg, var(--cyan-500), var(--blue-500)); }
+        .chat-send:disabled { opacity: 0.5; cursor: default; }
+        @media (max-width: 640px) {
+            .chat-panel { right: 0; left: 0; bottom: 0; width: 100%; max-width: 100%; height: 78vh; border-radius: 18px 18px 0 0; }
+            .ship-bubble { font-size: 0.68rem; top: -200px; }
+        }
+
+        /* --- Nút đăng nhập Microsoft 365 + dải quản trị --- */
+        .ms-login-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-light); cursor: pointer; opacity: 0.55; transition: all 0.2s; }
+        .ms-login-btn:hover { opacity: 1; border-color: var(--cyan-400); }
+        .admin-strip { display: none; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+            margin: 0.6rem auto 0; max-width: 60rem; width: 100%; position: relative; z-index: 16; }
+        .admin-strip.show { display: flex; }
+        .admin-chip { font-size: 0.7rem; color: var(--text-gray-300); padding: 4px 10px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-light); }
+        .admin-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700; color: #fff; cursor: pointer;
+            padding: 5px 12px; border-radius: 999px; border: 1px solid var(--cyan-300);
+            background: linear-gradient(135deg, var(--cyan-500), var(--blue-500)); }
+        .admin-btn.ghost { background: transparent; border-color: var(--border-light); color: var(--text-gray-300); font-weight: 600; }
+        .admin-btn.ghost:hover { color: #fff; border-color: var(--cyan-400); }
+
+        /* --- Hộp thoại chỉnh thông báo --- */
+        .ann-modal { position: fixed; inset: 0; z-index: 2100; display: none; align-items: center; justify-content: center; padding: 16px;
+            background: rgba(2, 8, 19, 0.82); backdrop-filter: blur(10px); }
+        .ann-modal.show { display: flex; }
+        .ann-box { width: min(720px, 100%); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+            background: rgba(4, 14, 30, 0.97); border: 1px solid rgba(34, 211, 238, 0.4); border-radius: 18px; }
+        .ann-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border-light); }
+        .ann-head h3 { flex: 1; font-size: 1rem; }
+        .ann-hint { padding: 8px 16px 0; font-size: 0.74rem; color: var(--text-gray-400); }
+        .ann-list { padding: 12px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; }
+        .ann-item { border: 1px solid var(--border-light); border-radius: 12px; padding: 10px 12px; background: rgba(255, 255, 255, 0.04); }
+        .ann-item.off { opacity: 0.6; }
+        .ann-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; font-size: 0.74rem; color: var(--text-gray-300); }
+        .ann-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+        .ann-row select, .ann-field textarea { background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border-light); color: #fff;
+            border-radius: 8px; padding: 5px 8px; font-size: 0.78rem; font-family: inherit; }
+        .ann-row select option { color: #000; }
+        .ann-spacer { flex: 1; }
+        .ann-field { display: block; margin-bottom: 6px; }
+        .ann-field span { display: block; font-size: 0.66rem; color: var(--text-gray-400); margin-bottom: 2px; letter-spacing: 0.04em; }
+        .ann-field textarea { width: 100%; resize: vertical; min-height: 36px; }
+        .ann-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+        .ann-foot { padding: 12px 16px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .ann-msg { font-size: 0.74rem; color: var(--cyan-300); min-height: 1em; }
+        .ann-msg.err { color: #f87171; }
+        .admin-btn.danger { background: transparent; border-color: rgba(248, 113, 113, 0.6); color: #f87171; }
+
+        /* --- Trạng thái dịch tự động trong hộp chỉnh thông báo --- */
+        .ann-trans-status { font-size: 0.72rem; color: var(--cyan-300); align-self: center; }
+        .ann-trans-status.err { color: #f87171; }

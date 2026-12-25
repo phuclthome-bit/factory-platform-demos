@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zalo Bot Demo | Acme Marine Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="vendor/lucide.min.js"></script>
+<script src="scenarios.js"></script>
+<style>
+:root{--bg:#020813;--panel:rgba(10,25,50,.55);--panel2:rgba(255,255,255,.04);--line:rgba(255,255,255,.1);--text:#fff;--muted:#9ca3af;--soft:#d1d5db;--cyan:#22d3ee;--cyan5:#06b6d4;--blue:#3b82f6;--green:#34d399;--amber:#fbbf24;--red:#f87171;--violet:#a78bfa}
+*{margin:0;padding:0;box-sizing:border-box}html{overflow-x:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(circle at 12% 0%,rgba(6,182,212,.15),transparent 45%),radial-gradient(circle at 92% 18%,rgba(167,139,250,.12),transparent 40%)}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 56px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff}
+.brand .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--cyan5),var(--blue));display:grid;place-items:center}
+.brand h1{font-size:1.15rem;font-weight:700}.brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:400}
+.sp{flex:1}
+.pill{border:1px solid var(--line);background:var(--panel2);color:var(--soft);padding:6px 12px;border-radius:999px;font:500 .78rem 'Inter',sans-serif;cursor:pointer}
+.pill.on{background:linear-gradient(135deg,var(--cyan5),var(--blue));color:#fff;border-color:transparent}
+.banner{display:flex;gap:8px;align-items:center;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:var(--amber);border-radius:12px;padding:8px 12px;font-size:.78rem;margin:6px 0 14px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+nav.tabs button{white-space:nowrap;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel2);color:var(--soft);padding:9px 14px;border-radius:12px;font:500 .85rem 'Inter',sans-serif;cursor:pointer;transition:.2s}
+nav.tabs button:hover{border-color:rgba(34,211,238,.5)}nav.tabs button.on{background:rgba(34,211,238,.14);border-color:var(--cyan);color:#fff}
+nav.tabs svg{width:16px;height:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(8px)}
+.card h2{font-size:.95rem;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}.card h2 svg{width:17px;height:17px;color:var(--cyan)}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}}@media(max-width:620px){.g3,.g4{grid-template-columns:1fr}}
+.pane{display:none;animation:fade .35s ease}.pane.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{padding:26px 22px;border-radius:22px;background:linear-gradient(135deg,rgba(6,182,212,.18),rgba(59,130,246,.14) 55%,rgba(167,139,250,.14));border:1px solid var(--line);margin-bottom:14px}
+.hero h2{font-size:1.6rem;line-height:1.25;margin-bottom:8px}.hero p{color:var(--soft);max-width:760px;font-size:.95rem;line-height:1.55}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.stat{background:rgba(2,8,19,.5);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.stat b{display:block;font-size:1.5rem}.stat span{font-size:.72rem;color:var(--muted)}
+.cat-card{cursor:pointer;transition:.2s}.cat-card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.5)}
+.cat-card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}.cat-card .ic svg{width:20px;height:20px}
+.cat-card ul{list-style:none;margin-top:8px}.cat-card li{font-size:.78rem;color:var(--soft);padding:3px 0;display:flex;gap:6px}.cat-card li:before{content:"›";color:var(--cyan)}
+.cat-card h3{font-size:1rem}.cat-card .n{font-size:.72rem;color:var(--muted);margin-top:2px}
+/* try layout */
+.try{display:grid;grid-template-columns:300px minmax(320px,380px) 1fr;gap:14px;align-items:start}
+@media(max-width:1100px){.try{grid-template-columns:1fr 1fr}.try .info{grid-column:1/-1}}@media(max-width:700px){.try{grid-template-columns:1fr}}
+.list{max-height:640px;overflow-y:auto;padding-right:4px}
+.search{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;color:#fff;padding:9px 11px;font:400 .85rem 'Inter',sans-serif;outline:none;margin-bottom:10px}
+.search:focus{border-color:var(--cyan)}
+.catlabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:12px 4px 6px;display:flex;align-items:center;gap:6px}
+.item{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--soft);padding:8px 9px;border-radius:10px;font:500 .8rem 'Inter',sans-serif;cursor:pointer}
+.item:hover{background:var(--panel2)}.item.on{background:rgba(34,211,238,.13);border-color:var(--cyan);color:#fff}
+.item code{display:block;font-size:.68rem;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:400;margin-top:1px}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:0 0 8px}
+.phone{width:min(380px,100%);margin:0 auto;border-radius:30px;background:#0b1424;border:6px solid #1c2740;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden}
+.phone .bar0{background:#0068ff;padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:.85rem}
+.phone .av{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0068ff;font-size:.8rem;font-weight:800}
+.chat{height:520px;overflow-y:auto;padding:12px;background:#0e1a30;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:8px 11px;border-radius:14px;font-size:.78rem;line-height:1.5;animation:fade .3s ease;word-break:break-word}
+.msg.bot{background:#1a2a48;align-self:flex-start;border-top-left-radius:4px}.msg.me{background:#0068ff;align-self:flex-end;border-top-right-radius:4px}
+.msg small.t{display:block;opacity:.55;font-size:.62rem;margin-top:4px}
+.msg .h{display:block;color:var(--green);font-weight:700;margin:2px 0 2px}.msg .b{font-weight:700}.msg .sm{display:block;color:#9fb0cc;font-size:.7rem}
+.msg .ln{display:block;min-height:.6em}
+.msg .img{display:block;margin-top:6px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#243656,#16233d);border:1px solid rgba(255,255,255,.08)}
+.msg .img .ph{height:120px;display:grid;place-items:center;color:#7f93b5}.msg .img .ph svg{width:36px;height:36px}
+.msg .img .cap{padding:6px 9px;font-size:.7rem;color:#c9d4e8}
+.msg .file{display:flex;align-items:center;gap:9px;margin-top:6px;background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px}
+.msg .file svg{width:22px;height:22px;color:#f87171;flex:0 0 22px}.msg .file span{font-size:.75rem;word-break:break-all}
+.msg .qr{display:block;margin:6px 0;width:96px;height:96px;background:#fff;border-radius:8px;padding:6px}
+.msg.me .photo{display:block;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2f6bff,#1a4fd6);padding:34px 18px;text-align:center}
+.msg.me .photo svg{width:34px;height:34px;opacity:.85}
+.who{font-size:.68rem;color:var(--muted);align-self:center;background:rgba(255,255,255,.05);padding:2px 10px;border-radius:99px;text-align:center}
+.typing{display:flex;gap:4px;padding:10px 12px;background:#1a2a48;border-radius:14px;align-self:flex-start;border-top-left-radius:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#7f93b5;animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.composer{display:flex;gap:6px;padding:8px;background:#0b1424;border-top:1px solid rgba(255,255,255,.06)}
+.composer input{flex:1;background:#14213a;border:1px solid rgba(255,255,255,.08);border-radius:18px;color:#fff;padding:8px 12px;font:400 .8rem 'Inter',sans-serif;outline:none}
+.composer button{border:none;background:#0068ff;color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;display:grid;place-items:center}
+.controls{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+button.btn{font:600 .78rem 'Inter',sans-serif;border:none;border-radius:9px;padding:8px 13px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--cyan5),var(--blue))}
+button.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--soft)}
+.info h3{font-size:1.1rem;margin-bottom:6px}.info p{font-size:.85rem;color:var(--soft);line-height:1.55}
+.info .cmd{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(34,211,238,.12);color:var(--cyan);padding:4px 10px;border-radius:8px;font-size:.8rem;margin:8px 0}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.7rem;font-weight:600;background:rgba(167,139,250,.16);color:var(--violet);margin-right:6px}
+.tip{margin-top:14px;padding:10px 12px;border-left:3px solid var(--cyan);background:rgba(34,211,238,.06);border-radius:0 10px 10px 0;font-size:.78rem;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:.8rem}th{color:var(--muted);font-weight:500;text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}.scroll{overflow-x:auto}
+td.c,th.c{text-align:center}.yes{color:var(--green);font-weight:700}.no{color:#4b5563}
+.auto{display:flex;flex-direction:column;gap:10px}
+.autoitem{display:grid;grid-template-columns:220px 1fr;gap:14px}@media(max-width:760px){.autoitem{grid-template-columns:1fr}}
+.autoitem .head .ic{width:38px;height:38px;border-radius:11px;background:rgba(34,211,238,.13);display:grid;place-items:center;color:var(--cyan);margin-bottom:8px}.autoitem .head .ic svg{width:19px;height:19px}
+.autoitem .when{font-size:.72rem;color:var(--amber);margin-top:4px}
+.bubble{background:#1a2a48;border-radius:14px;border-top-left-radius:4px;padding:9px 12px;font-size:.78rem;line-height:1.5;max-width:520px}
+.steps{display:grid;gap:12px}.step{display:flex;gap:12px;align-items:flex-start}.step .no{flex:0 0 30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--cyan5),var(--blue));display:grid;place-items:center;font-weight:700;font-size:.82rem}
+.step p{font-size:.88rem;color:var(--soft);line-height:1.5}.step b{color:#fff}
+.foot{color:var(--muted);font-size:.72rem;text-align:center;margin-top:26px}
+.guide{margin-top:10px;max-width:520px}.guidebox{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.guidebox>img{display:block;width:100%}
+.guidebox .qrback{position:absolute;left:55.9%;top:22.2%;width:32.1%;aspect-ratio:1;background:#fff;display:grid;place-items:center;border-radius:4px}.guidebox .qrback img{width:92%;height:92%;object-fit:contain}
+.guides{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}.guides .guide{flex:1 1 300px;max-width:520px}.guides .guide.small{flex:0 1 230px}
+.guide figcaption{font-size:.72rem;color:var(--muted);margin-top:6px}
+.qrbox{background:#fff;border-radius:16px;padding:10px;display:inline-block}.qrbox img{width:200px;height:200px;display:block}
+</style>
+<link rel="stylesheet" href="lux.css">
+
+<script src="lux.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#" title="Acme Marine"><div class="logo" style="display:flex;align-items:center;justify-content:center;font-weight:800;color:#d4af37">AM</div>
+    <div><h1 data-i="title">Zalo Bot – Trợ lý Acme Marine</h1><small data-i="subtitle">Demo đầy đủ chức năng tra cứu</small></div></a>
+  <div class="sp"></div>
+  <button class="pill" id="lang-vi" onclick="setLang('vi')">VI</button><button class="pill" id="lang-en" onclick="setLang('en')">EN</button>
+  <a class="pill" href="#" data-i="back">← Acme Marine Portal</a>
+</header>
+<div class="banner"><i data-lucide="flask-conical" style="width:16px;height:16px"></i><span data-i="demo">DEMO – hội thoại mô phỏng bằng dữ liệu mẫu (tên, số liệu, giá là hư cấu) để minh hoạ cách bot trả lời; không kết nối hệ thống thật.</span></div>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="overview" class="on"><i data-lucide="layout-grid"></i><span data-i="t_overview">Tổng quan</span></button>
+  <button data-tab="try"><i data-lucide="message-circle"></i><span data-i="t_try">Dùng thử</span></button>
+  <button data-tab="perm"><i data-lucide="key-round"></i><span data-i="t_perm">Phân quyền</span></button>
+  <button data-tab="auto"><i data-lucide="bell-ring"></i><span data-i="t_auto">Tự động thông báo</span></button>
+  <button data-tab="start"><i data-lucide="rocket"></i><span data-i="t_start">Bắt đầu dùng</span></button>
+</nav>
+
+<!-- OVERVIEW -->
+<section class="pane on" id="pane-overview">
+  <div class="hero"><h2 data-i="h_title">Hỏi bằng câu thường, bot tra cứu giúp bạn trong Zalo</h2>
+    <p data-i="h_p">Một trợ lý duy nhất cho huấn luyện, ERP, yêu cầu thay đổi (CR), chính sách công ty và hệ thống. Gõ lệnh ngắn hoặc cứ hỏi như nói chuyện; chụp ảnh vật tư để tìm mã part; nhận thông báo tự động đúng người, đúng lúc. Tiếng Việt và tiếng Anh.</p>
+    <div class="stats" id="stats"></div></div>
+  <div class="grid g3" id="catcards"></div>
+</section>
+
+<!-- TRY -->
+<section class="pane" id="pane-try">
+  <div class="try">
+    <div class="card"><h2><i data-lucide="list"></i><span data-i="tr_pick">Chọn một tình huống</span></h2>
+      <input class="search" id="q" data-ph="tr_search" oninput="renderList()">
+      <div class="list" id="list"></div></div>
+    <div>
+      <div class="phone"><div class="bar0"><div class="av">S</div><div>Acme Marine Catamaran Notification<small style="display:block;font-weight:400;opacity:.8;font-size:.65rem">Zalo</small></div></div>
+        <div class="chat" id="chat"></div>
+        <form class="composer" onsubmit="askFree(event)"><input id="free" data-ph="tr_type" autocomplete="off"><button type="submit"><i data-lucide="send" style="width:16px;height:16px"></i></button></form></div>
+      <div class="controls"><button class="btn" onclick="replay()"><span data-i="tr_replay">↻ Phát lại</span></button><button class="btn ghost" onclick="tour()"><span data-i="tr_tour">▶ Tham quan tự động</span></button></div>
+    </div>
+    <div class="card info" id="info"></div>
+  </div>
+</section>
+
+<!-- PERMISSIONS -->
+<section class="pane" id="pane-perm">
+  <div class="card"><h2><i data-lucide="key-round"></i><span data-i="p_title">Ai dùng được gì</span></h2>
+    <p style="font-size:.85rem;color:var(--soft);margin-bottom:12px" data-i="p_p">Mỗi người chỉ thấy và dùng được các bộ lệnh admin đã cấp. Bạn bè mới của bot mặc định chỉ hỏi được chính sách công ty. Quyền "ERP cơ bản" (dành cho công nhân, nhóm trưởng, quản đốc) không bao giờ thấy giá/cost, kể cả khi hỏi AI.</p>
+    <div class="scroll"><table id="matrix"></table></div></div>
+  <div class="grid g3" style="margin-top:14px" id="safe"></div>
+</section>
+
+<!-- AUTO -->
+<section class="pane" id="pane-auto"><div class="auto" id="autolist"></div></section>
+
+<!-- START -->
+<section class="pane" id="pane-start">
+  <div class="grid" style="grid-template-columns:minmax(260px,320px) 1fr;gap:14px" id="startgrid">
+    <div class="card" style="text-align:center"><h2 style="justify-content:center"><i data-lucide="qr-code"></i><span data-i="s_qr">Quét để kết bạn với bot</span></h2>
+      <div class="qrbox" style="display:flex;align-items:center;justify-content:center;min-height:180px;color:#94a3b8;font-size:.8rem">[ QR code placeholder ]</div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:10px" data-i="s_qrp">Zalo → Quét QR → gửi lời mời kết bạn.</p></div>
+    <div class="card"><h2><i data-lucide="list-ordered"></i><span data-i="s_steps">3 bước bắt đầu</span></h2>
+      <div class="steps">
+        <div class="step"><div class="no">1</div><div style="flex:1;min-width:0"><p data-i="s1"></p>
+          <div class="guides"><p style="color:#94a3b8;font-size:.8rem">[ screenshots of the Zalo QR-scan and add-friend screens are omitted in this public demo ]</p></div></div></div>
+        <div class="step"><div class="no">2</div><p data-i="s2"><b>Hỏi chính sách ngay</b> (an toàn lao động, nghỉ phép, tăng ca…). Các mảng khác cần được cấp quyền: bot sẽ gửi danh sách quyền sau khi bạn xác minh, rồi bạn nhắn <b>“xin quyền acme erp”</b> (ghi tên quyền cần) để bot chuyển yêu cầu cho admin.</p></div>
+        <div class="step"><div class="no">3</div><p data-i="s3"><b>Gõ /help</b> để xem lệnh của bạn, hoặc cứ hỏi tự nhiên; chụp ảnh vật tư để tìm mã part. Dùng <b>/lang en</b> để đổi sang tiếng Anh.</p></div>
+      </div>
+      <div class="tip" data-i="s_tip">Ứng dụng đang trong giai đoạn phát triển: nếu bot trả lời sai hoặc cần cải thiện, vui lòng phản hồi để chúng tôi hoàn thiện sản phẩm.</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2><i data-lucide="terminal"></i><span data-i="s_cheat">Bảng lệnh nhanh</span></h2><div class="scroll"><table id="cheat"></table></div></div>
+</section>
+<p class="foot" data-i="foot">© Acme Marine Catamarans – Zalo Bot demo. Dữ liệu minh hoạ.</p>
+</div>
+
+<script>
+const I = {
+ vi:{title:"Zalo Bot – Trợ lý Acme Marine",subtitle:"Demo đầy đủ chức năng tra cứu",back:"← Acme Marine Portal",
+  demo:"DEMO – hội thoại mô phỏng bằng dữ liệu mẫu (tên, số liệu, giá là hư cấu) để minh hoạ cách bot trả lời; không kết nối hệ thống thật.",
+  t_overview:"Tổng quan",t_try:"Dùng thử",t_perm:"Phân quyền",t_auto:"Tự động thông báo",t_start:"Bắt đầu dùng",
+  h_title:"Hỏi bằng câu thường, bot tra cứu giúp bạn trong Zalo",h_p:"Một trợ lý duy nhất cho huấn luyện, ERP, yêu cầu thay đổi (CR), chính sách công ty và hệ thống. Gõ lệnh ngắn hoặc cứ hỏi như nói chuyện; chụp ảnh vật tư để tìm mã part; nhận thông báo tự động đúng người, đúng lúc. Tiếng Việt và tiếng Anh.",
+  st_sc:"tình huống demo",st_auto:"thông báo tự động",st_lang:"ngôn ngữ",st_mod:"bộ quyền",open:"Xem demo →",cases:"tình huống",
+  tr_pick:"Chọn một tình huống",tr_search:"Tìm: part, CR, nghỉ phép, server…",tr_type:"Gõ thử một câu hỏi…",tr_replay:"↻ Phát lại",tr_tour:"▶ Tham quan tự động",tr_stop:"■ Dừng",
+  tr_cmd:"Cách dùng",tr_who:"Ai dùng được",tr_tip:"Gợi ý: bạn có thể gõ câu hỏi của mình vào khung chat bên trái; demo sẽ chọn tình huống gần nhất.",tr_nomatch:"Demo chỉ có các tình huống soạn sẵn. Với bot thật, AI sẽ tự tra dữ liệu để trả lời câu này. Thử: ",tr_found:"Tình huống gần nhất:",
+  p_title:"Ai dùng được gì",p_p:"Mỗi người chỉ thấy và dùng được các bộ lệnh admin đã cấp. Bạn bè mới của bot mặc định chỉ hỏi được chính sách công ty. Quyền \"ERP cơ bản\" (dành cho công nhân, nhóm trưởng, quản đốc) không bao giờ thấy giá/cost, kể cả khi hỏi AI.",
+  c_feat:"Tính năng",m_friend:"Bạn bè (chưa cấp quyền)",m_acme:"Acme Marine",m_erp:"ERP",m_erplite:"ERP cơ bản",m_cid:"CID",m_server:"Server",
+  sf1:"Bảo mật giá/cost",sf1p:"Quyền ERP cơ bản bị lược bỏ giá/cost ngay trong công cụ tra cứu, không chỉ \"dặn AI đừng nói\".",sf2:"Admin & chat riêng",sf2p:"Cấp/thu hồi quyền, thống kê, thu hồi tin chỉ admin dùng được, và chỉ trong chat riêng. Thu hồi/hủy kết bạn luôn hỏi xác nhận.",sf3:"Không ghi nội dung",sf3p:"Nhật ký chỉ ghi ai dùng lệnh nào, KHÔNG ghi nội dung câu hỏi; bot có giới hạn tốc độ chống lạm dụng.",
+  a_when:"Khi nào",s_qr:"Quét để kết bạn với bot",s_qrp:"Mở Zalo → biểu tượng QR → Quét mã QR → gửi lời mời kết bạn.",s_steps:"3 bước bắt đầu",
+  s1:"Mở ứng dụng <b>Zalo</b> trên điện thoại → bấm biểu tượng <b>mã QR</b> ở góc trên bên phải (mũi tên đỏ) → chọn <b>Quét mã QR</b> → quét mã QR của bot (bên trái, hoặc trong hình minh hoạ) → trang bot hiện ra, bấm biểu tượng <b>thêm bạn</b> (góc dưới bên phải) để <b>gửi lời mời kết bạn</b>. Bot tự đồng ý, rồi nhờ bạn trả lời <b>MSNV + họ tên</b> để xác nhận là nhân viên Acme trước khi dùng (trong 24 giờ).",s1cap:"① Dùng Zalo quét mã QR của bot.",s1cap2:"② Trang cá nhân của bot hiện ra: bấm biểu tượng <b>thêm bạn</b> (hình người có dấu +, khung đỏ) để gửi lời mời kết bạn.",s2:"<b>Hỏi chính sách ngay</b> (an toàn lao động, nghỉ phép, tăng ca…). Các mảng khác cần được cấp quyền: bot sẽ gửi danh sách quyền sau khi bạn xác minh, rồi bạn nhắn <b>“xin quyền acme erp”</b> (ghi tên quyền cần) để bot chuyển yêu cầu cho admin.",s3:"<b>Gõ /help</b> để xem lệnh của bạn, hoặc cứ hỏi tự nhiên; chụp ảnh vật tư để tìm mã part. Dùng <b>/lang en</b> để đổi sang tiếng Anh.",
+  s_tip:"Ứng dụng đang trong giai đoạn phát triển: nếu bot trả lời sai hoặc cần cải thiện, vui lòng phản hồi để chúng tôi hoàn thiện sản phẩm.",s_cheat:"Bảng lệnh nhanh",ch_cmd:"Lệnh / cách hỏi",ch_what:"Dùng để",ch_who:"Quyền",
+  foot:"© Acme Marine Catamarans – Zalo Bot demo. Dữ liệu minh hoạ.",photo:"ảnh"},
+ en:{title:"Zalo Bot – Acme Marine Assistant",subtitle:"Full-feature lookup demo",back:"← Acme Marine Portal",
+  demo:"DEMO – conversations simulated with sample data (names, figures, prices are fictional) to show how the bot answers; not connected to live systems.",
+  t_overview:"Overview",t_try:"Try it",t_perm:"Access",t_auto:"Auto alerts",t_start:"Get started",
+  h_title:"Ask in plain words — the bot looks it up for you in Zalo",h_p:"One assistant for training, ERP, change requests (CR), company policy and systems. Type a short command or just talk; send a photo of a material to find its part number; get automatic alerts to the right people at the right time. Vietnamese and English.",
+  st_sc:"demo scenarios",st_auto:"automatic alerts",st_lang:"languages",st_mod:"access modules",open:"See demo →",cases:"scenarios",
+  tr_pick:"Pick a scenario",tr_search:"Search: part, CR, leave, server…",tr_type:"Type a question to try…",tr_replay:"↻ Replay",tr_tour:"▶ Auto tour",tr_stop:"■ Stop",
+  tr_cmd:"How to use",tr_who:"Who can use it",tr_tip:"Tip: type your own question in the chat box on the left; the demo picks the closest scenario.",tr_nomatch:"The demo only has scripted scenarios. The real bot's AI would look up live data for this. Try: ",tr_found:"Closest scenario:",
+  p_title:"Who can use what",p_p:"Everyone only sees and uses the modules the admin granted. New friends of the bot can only ask about company policy. The \"Basic ERP\" access (for workers, team leaders, foremen) never sees price/cost, even through the AI.",
+  c_feat:"Feature",m_friend:"Friend (no access)",m_acme:"Acme Marine",m_erp:"ERP",m_erplite:"Basic ERP",m_cid:"CID",m_server:"Server",
+  sf1:"Price/cost protection",sf1p:"Basic ERP access has price/cost stripped inside the lookup tool itself, not just \"asking the AI not to say it\".",sf2:"Admin & private chat",sf2p:"Granting/revoking access, statistics and recalling messages are admin-only and private-chat-only. Revoke/unfriend always ask for confirmation.",sf3:"No content logging",sf3p:"The log records who used which command, NOT the message content; the bot also rate-limits to prevent abuse.",
+  a_when:"When",s_qr:"Scan to add the bot",s_qrp:"Open Zalo → QR icon → Scan QR → send a friend request.",s_steps:"3 steps to start",
+  s1:"Open the <b>Zalo</b> app on your phone → tap the <b>QR icon</b> at the top right (red arrow) → choose <b>Scan QR</b> → scan the bot's QR code (on the left, or in the illustration) → the bot's profile opens, tap the <b>add friend</b> icon (bottom right) to <b>send a friend request</b>. The bot accepts automatically, then asks you to reply with your <b>employee ID + full name</b> to confirm you are Acme staff before you can use it (within 24 hours).",s1cap:"① Use Zalo to scan the bot's QR code.",s1cap2:"② The bot's profile opens: tap the <b>add friend</b> icon (person with a +, red box) to send the friend request.",s2:"<b>Ask about policy right away</b> (safety, leave, overtime…). Other areas need access: after verification the bot sends the list of modules, then you reply <b>“request access acme erp”</b> (name the modules you need) and the bot forwards it to the admin.",s3:"<b>Send /help</b> to see your commands, or just ask naturally; send a photo of a material to find its part number. Use <b>/lang en</b> to switch to English.",
+  s_tip:"This application is still under development: if the bot answers wrongly or needs improvement, please send feedback so we can make the product better.",s_cheat:"Quick command table",ch_cmd:"Command / how to ask",ch_what:"Used for",ch_who:"Access",
+  foot:"© Acme Marine Catamarans – Zalo Bot demo. Sample data.",photo:"photo"}
+};
+let lang = localStorage.getItem('botDemoLang') === 'vi' ? 'vi' : 'en';
+let cur = (SC[0] || {}).id || 'nv', runId = 0, touring = false;
+const T = (k) => I[lang][k] ?? k;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
+/* Tên lệnh theo ngôn ngữ — đúng như bot thật: tiếng Việt /ma /dungo /baocao…, tiếng Anh /part /whereused /report… */
+const CMD_VI = { '/part': '/ma', '/whereused': '/dungo', '/report': '/baocao', '/summary': '/tongket', '/schedule': '/lich', '/classes': '/lophoc', '/certexpiry': '/hethan', '/pohistory': '/lichsupo', '/quote': '/baogia', '/invhistory': '/lichsukho', '/missing': '/thieu', '/watch': '/theodoi', '/unwatch': '/boqua', '/ask': '/hoi', '/traffic': '/truycap' };
+const CMD_EN = Object.fromEntries(Object.entries(CMD_VI).map(([en, vi]) => [vi, en]));
+const EN_TXT = { '(chat tự nhiên)': '(natural chat)', '(gửi ảnh)': '(send a photo)', '(mô tả vấn đề)': '(describe the problem)', '(tự động)': '(automatic)', '(thiếu quyền)': '(no access)', '<PO khách>': '<customer PO>', ' tuần': ' week' };
+/** Đổi mọi tên lệnh /xxx trong một đoạn chữ sang tên của ngôn ngữ đang chọn (không đụng tới link vì chỉ đổi khi đứng sau khoảng trắng/đầu dòng/dấu mở ngoặc) */
+function fixCmds(t) { const map = lang === 'en' ? CMD_EN : CMD_VI; return String(t).replace(/(^|[\s(])(\/[a-z]+)/g, (m, sp, c) => sp + (map[c] ?? c)); }
+function cmdOf(s) { let c = s.cmd; if (lang === 'en') for (const [k, v] of Object.entries(EN_TXT)) c = c.replace(k, v); return fixCmds(c); }
+const sc = (id) => SC.find((x) => x.id === id);
+const MOD_NAME = { acme: 'Acme Marine', erp: 'ERP', erplite: lang === 'vi' ? 'ERP cơ bản' : 'Basic ERP' };
+const modLabel = (m) => ({ acme: 'Acme Marine Knowledge', erp: lang === 'vi' ? 'ERP' : 'ERP', erplite: lang === 'vi' ? 'ERP cơ bản' : 'Basic ERP', cid: 'CID', server: 'Server', admin: 'Admin', hse: lang === 'vi' ? 'Chính sách (bạn bè)' : 'Policy (friends)', any: lang === 'vi' ? 'Mọi người' : 'Everyone' }[m] ?? m);
+
+/* ------------- tracking (cùng cơ chế với Acme Marine Portal: /tracking → Loki/Grafana, lọc theo appName) ------------- */
+const TRACK_APP = 'Acme MarineBotDemo';
+/* Demo build: usage tracking removed (no network calls). */
+function track() {}
+
+/* ------------- markup → HTML ------------- */
+function inline(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<span class="b">$1</span>'); }
+function qrSvg() {
+  const n = 21; let r = '', seed = 11;
+  const finder = (x, y) => { // 3 ô định vị ở 3 góc
+    const f = (ox, oy) => { const dx = x - ox, dy = y - oy; if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return null; const ring = Math.max(Math.abs(dx - 3), Math.abs(dy - 3)); return ring === 3 || ring <= 1; };
+    for (const [ox, oy] of [[0, 0], [n - 7, 0], [0, n - 7]]) { const v = f(ox, oy); if (v !== null) return v; }
+    return null;
+  };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    seed = (seed * 9301 + 49297) % 233280; const fv = finder(x, y);
+    const on = fv !== null ? fv : (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9) ? false : seed / 233280 > 0.5;
+    if (on) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  return `<svg class="qr" viewBox="0 0 ${n} ${n}" fill="#0b1424" xmlns="http://www.w3.org/2000/svg">${r}</svg>`;
+}
+const ICON = (n, w = 36) => `<i data-lucide="${n}" style="width:${w}px;height:${w}px"></i>`;
+function botHtml(text) {
+  return fixCmds(text).split('\n').map((l) => {
+    let m;
+    if ((m = /^\[img:(.*)\]$/.exec(l))) return `<span class="img"><span class="ph">${ICON('image')}</span><span class="cap">${esc(m[1])}</span></span>`;
+    if ((m = /^\[file:(.*)\]$/.exec(l))) return `<span class="file">${ICON('file-text', 22)}<span>${esc(m[1])}</span></span>`;
+    if (l === '[qr]') return qrSvg();
+    if ((m = /^# (.*)$/.exec(l))) return `<span class="h">${inline(m[1])}</span>`;
+    if ((m = /^> (.*)$/.exec(l))) return `<span class="sm">${inline(m[1])}</span>`;
+    if (!l.trim()) return '<span class="ln"></span>';
+    return `<span class="ln">${inline(l)}</span>`;
+  }).join('');
+}
+const now = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+function meHtml(t) { t = fixCmds(t); const m = /^\[img:(.*)\]$/.exec(t); return m ? `<span class="photo">${ICON('camera')}<span style="display:block;font-size:.7rem;margin-top:6px;opacity:.9">${esc(m[1])}</span></span>` : esc(t); }
+
+/* ------------- chat player ------------- */
+const chat = () => document.getElementById('chat');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function push(kind, html) { const d = document.createElement('div'); if (kind === 'sys') { d.className = 'who'; d.innerHTML = esc(html); } else { d.className = 'msg ' + kind; d.innerHTML = html + `<small class="t">${now()}</small>`; } chat().appendChild(d); lucide.createIcons(); chat().scrollTop = chat().scrollHeight; return d; }
+async function play(id, opts = {}) {
+  const my = ++runId; cur = id; const s = sc(id);
+  if (!opts.fast && !opts.keep) track('demo_scenario', id, s.t.vi);
+  if (!opts.keep) chat().innerHTML = '';
+  renderList(); renderInfo();
+  for (const [who, text] of s.chat[lang]) {
+    if (my !== runId) return;
+    if (who === 'bot') { const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>'; chat().appendChild(t); chat().scrollTop = chat().scrollHeight; await sleep(opts.fast ? 250 : 750); t.remove(); if (my !== runId) return; push('bot', botHtml(text)); await sleep(opts.fast ? 150 : 500); }
+    else if (who === 'me') { await sleep(opts.fast ? 150 : 450); if (my !== runId) return; push('me', meHtml(text)); }
+    else { if (my !== runId) return; push('sys', text); await sleep(300); }
+  }
+}
+function replay() { touring = false; play(cur); }
+async function tour() {
+  if (touring) { touring = false; runId++; return; }
+  touring = true; const ids = SC.map((x) => x.id);
+  for (const id of ids) { if (!touring) return; await play(id); const my = runId; await sleep(1800); if (!touring || my !== runId) return; }
+  touring = false;
+}
+function askFree(e) {
+  e.preventDefault(); const inp = document.getElementById('free'); const raw = inp.value.trim(); const q = fold(raw); if (!q) return; inp.value = '';
+  touring = false;
+  const words = q.split(/[^a-z0-9/-]+/).filter((w) => w.length > 1);
+  let best = null, bs = 0;
+  for (const s of SC) { const hay = fold(`${s.cmd} ${s.tags} ${s.t.vi} ${s.t.en} ${s.d.vi}`); const sco = words.filter((w) => hay.includes(w)).length; if (sco > bs) { bs = sco; best = s; } }
+  chat().innerHTML = ''; runId++;
+  push('me', esc(raw));
+  if (!best) { push('bot', botHtml(`${T('tr_nomatch')}\n• ${SC.slice(0, 4).map((x) => x.cmd).join('\n• ')}`)); return; }
+  push('sys', `${T('tr_found')} ${best.t[lang]}`);
+  play(best.id, { keep: true, fast: true });
+}
+
+/* ------------- renders ------------- */
+function renderList() {
+  const q = fold(document.getElementById('q').value || '');
+  let html = '';
+  for (const c of CATS) {
+    const items = SC.filter((s) => s.cat === c.id && (!q || fold(`${s.t.vi} ${s.t.en} ${s.cmd} ${s.tags}`).includes(q)));
+    if (!items.length) continue;
+    html += `<div class="catlabel"><span class="dot" style="background:${c.c};margin:0"></span>${c.t[lang]}</div>` + items.map((s) => `<button class="item ${s.id === cur ? 'on' : ''}" onclick="touring=false;play('${s.id}')"><span class="dot" style="background:${c.c}"></span><span>${s.t[lang]}<code>${esc(cmdOf(s))}</code></span></button>`).join('');
+  }
+  document.getElementById('list').innerHTML = html;
+}
+function renderInfo() {
+  const s = sc(cur), c = CATS.find((x) => x.id === s.cat);
+  document.getElementById('info').innerHTML = `<span class="badge" style="background:${c.c}22;color:${c.c}">${c.t[lang]}</span><h3 style="margin-top:10px">${s.t[lang]}</h3><p>${s.d[lang]}</p>
+    <div style="margin-top:12px;font-size:.72rem;color:var(--muted)">${T('tr_cmd')}</div><span class="cmd">${esc(cmdOf(s))}</span>
+    <div style="font-size:.72rem;color:var(--muted)">${T('tr_who')}</div><p style="margin-top:2px"><span class="badge">${modLabel(s.mod)}</span> ${s.who[lang]}</p>
+    <div class="tip">${T('tr_tip')}</div>`;
+  lucide.createIcons();
+}
+function renderOverview() {
+  const nAuto = AUTO.length;
+  document.getElementById('stats').innerHTML = [[SC.length, T('st_sc')], [nAuto, T('st_auto')], [2, T('st_lang')], [5, T('st_mod')]].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  document.getElementById('catcards').innerHTML = CATS.map((c) => { const items = SC.filter((s) => s.cat === c.id); return `<div class="card cat-card" onclick="openCat('${c.id}')"><div class="ic" style="background:${c.c}22;color:${c.c}"><i data-lucide="${c.icon}"></i></div><h3>${c.t[lang]}</h3><div class="n">${items.length} ${T('cases')}</div><ul>${items.slice(0, 6).map((s) => `<li>${s.t[lang]}</li>`).join('')}${items.length > 6 ? '<li>…</li>' : ''}</ul><div style="margin-top:10px;font-size:.78rem;color:var(--cyan)">${T('open')}</div></div>`; }).join('');
+}
+function openCat(id) { const first = SC.find((s) => s.cat === id); openTab('try'); play(first.id); }
+function renderPerm() {
+  const cols = ['m_friend', 'm_acme', 'm_erp', 'm_erplite', 'm_cid', 'm_server'];
+  document.getElementById('matrix').innerHTML = `<tr><th>${T('c_feat')}</th>${cols.map((c) => `<th class="c">${T(c)}</th>`).join('')}</tr>` + MATRIX.map((r) => `<tr><td>${r[0][lang === 'vi' ? 0 : 1]}</td>${r.slice(1).map((v) => `<td class="c ${v ? 'yes' : 'no'}">${v ? '✔' : '—'}</td>`).join('')}</tr>`).join('');
+  document.getElementById('safe').innerHTML = [['shield-check', 'sf1'], ['eye-off', 'sf3']].map(([ic, k]) => `<div class="card"><h2><i data-lucide="${ic}"></i>${T(k)}</h2><p style="font-size:.82rem;color:var(--soft);line-height:1.5">${T(k + 'p')}</p></div>`).join('');
+}
+function renderAuto() {
+  document.getElementById('autolist').innerHTML = AUTO.map((a) => `<div class="card autoitem"><div class="head"><div class="ic"><i data-lucide="${a.icon}"></i></div><b style="font-size:.92rem">${a.t[lang]}</b><div class="when">⏱ ${a.when[lang]}</div></div><div><div class="bubble">${botHtml(a.msg[lang])}</div></div></div>`).join('');
+}
+function renderCheat() {
+  document.getElementById('cheat').innerHTML = `<tr><th>${T('ch_cmd')}</th><th>${T('ch_what')}</th><th>${T('ch_who')}</th></tr>` + SC.map((s) => `<tr><td><span style="font-family:ui-monospace,Menlo,monospace;color:var(--cyan);white-space:nowrap">${esc(cmdOf(s))}</span></td><td>${s.t[lang]}</td><td><span class="badge">${modLabel(s.mod)}</span></td></tr>`).join('');
+}
+
+/* ------------- tabs & language ------------- */
+function openTab(name) {
+  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
+  document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('on', p.id === 'pane-' + name));
+  try { history.replaceState(null, '', '#' + name); } catch (_) {}
+  track('demo_tab', name, name);
+  if (name === 'try' && !chat().children.length) play(cur);
+}
+document.getElementById('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) openTab(b.dataset.tab); });
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach((el) => { const v = I[lang][el.dataset.i]; if (v !== undefined) el.innerHTML = v; });
+  document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = I[lang][el.dataset.ph]; });
+  document.getElementById('lang-vi').classList.toggle('on', lang === 'vi'); document.getElementById('lang-en').classList.toggle('on', lang === 'en');
+  renderOverview(); renderPerm(); renderAuto(); renderCheat(); renderList(); renderInfo();
+  if (document.getElementById('pane-try').classList.contains('on')) play(cur, { fast: true });
+  lucide.createIcons();
+}
+function setLang(l) { track('demo_lang', l, l); lang = l; try { localStorage.setItem('botDemoLang', l); } catch (_) {} applyLang(); }
+track('demo_page_view', 'page', document.referrer || 'direct');
+lucide.createIcons(); applyLang();
+if (location.hash.length > 1) { const h = location.hash.slice(1); if (document.getElementById('pane-' + h)) openTab(h); }
+</script>
+</body>
+</html>

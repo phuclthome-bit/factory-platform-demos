@@ -1,0 +1,78 @@
+/**
+ * css/print-styles.css
+ * @media print rules for exporting modals (Heatmap, Dashboard, AI report) to A4.
+ * Part of the Acme Knowledge Portal — split from the original monolithic index.html.
+ */
+        /* CSS DÀNH RIÊNG CHO CHỨC NĂNG IN ẤN (PRINT) */
+        @media print {
+
+            /* 1. Ẩn toàn bộ thân trang web, CHỈ giữ lại phần tử có class 'print-active' */
+            body>*:not(.print-active) {
+                display: none !important;
+            }
+
+            /* 2. Format lại phần tử được chọn để in cho chuẩn giấy A4 */
+            .print-active {
+                position: relative !important;
+                display: block !important;
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            /* 3. Gỡ bỏ shadow, bo góc của khung modal khi in */
+            .print-active>div {
+                box-shadow: none !important;
+                border: none !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                border-radius: 0 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-break-page {
+                page-break-after: always;
+            }
+
+            /* Cố định biểu đồ để không bị tràn vỡ trang */
+            .chart-container,
+            canvas {
+                max-width: 100% !important;
+                page-break-inside: avoid;
+            }
+
+            /* 4. Bắt buộc máy in hiển thị màu nền */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* 5. Gỡ bỏ thanh cuộn và giới hạn chiều cao để in được toàn bộ dữ liệu bị khuất */
+            .print-active,
+            .print-active>div,
+            .print-active .overflow-y-auto,
+            .print-active .overflow-auto,
+            .print-active .overflow-hidden {
+                max-height: none !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+
+            /* 6. Hỗ trợ in bảng dài: Lặp lại Header ở trang mới và không cắt ngang dòng */
+            table {
+                page-break-inside: auto;
+            }
+
+            thead {
+                display: table-header-group;
+            }
+
+            tr {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+        }
+

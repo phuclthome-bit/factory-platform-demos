@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme Marine - AI Maritime Experience</title>
+    <meta name="description" content="Acme Portal — One intelligent platform connecting people, knowledge and operations across every Acme Marine experience. AI Knowledge Assistant, Customer Service, Production Hub, HR, HSE, QC.">
+    <link rel="icon" type="image/jpeg" href="img/acme_catamarans_logo.jpg">
+<script src="demo-config.js"></script>
+<script src="demo-shim.js"></script>
+    <link rel="apple-touch-icon" href="img/acme_catamarans_logo.jpg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="js/vendor/lucide-1.50.0.min.js"></script>
+
+    <!-- QR Code generator (serve nội bộ, sinh QR động từ link của từng card) -->
+    <script src="js/qrcode.min.js"></script>
+
+    <link rel="stylesheet" href="css/variables-reset.css">
+    <link rel="stylesheet" href="css/background-animations.css">
+    <link rel="stylesheet" href="css/header-nav-widgets.css">
+    <link rel="stylesheet" href="css/layout-core.css">
+    <link rel="stylesheet" href="css/portal-cards.css">
+    <link rel="stylesheet" href="css/footer-modals.css">
+    <link rel="stylesheet" href="css/portal-ai.css">
+<!-- Leaflet Map CSS & JS -->
+    <link rel="stylesheet" href="css/vendor/leaflet/leaflet.css" />
+    <script src="js/vendor/leaflet-1.9.4.js"></script>
+</head>
+<body>
+
+    <div class="bg-layer bg-ocean"></div>
+    <div class="grid-container">
+        <div class="tech-grid"></div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="layout-container">
+
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <!-- LA BÀN HÀNG HẢI 3D + NHÃN (TRÁI) -->
+                <div class="header-widget" id="widget-dealer" onclick="openDealerModal()" title="Tìm Đại lý">
+                    <div class="compass-wrapper">
+                        <div class="compass-3d">
+                            <div class="compass-ring-outer"></div>
+                            <div class="compass-ring-inner"></div>
+                            <div class="compass-star">
+                                <div class="needle north"></div>
+                                <div class="needle south"></div>
+                                <div class="needle east"></div>
+                                <div class="needle west"></div>
+                            </div>
+                            <div class="compass-center"></div>
+                            <div class="compass-markers">
+                                <span class="marker n">N</span>
+                                <span class="marker s">S</span>
+                                <span class="marker e">E</span>
+                                <span class="marker w">W</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="widget-label" id="text-compass-hint">Tìm Đại Lý</div>
+                </div>
+
+                <img src="img/logo-acme.png" alt="Acme Marine Logo" class="logo" />
+
+                <!-- QUẢ ĐỊA CẦU 3D + NHÃN (PHẢI) -->
+                <div class="header-widget" id="widget-location" onclick="openMapModal()" title="Xem vị trí nhà máy">
+                    <div class="globe-container">
+                        <div class="globe-orbit"></div>
+                        <div class="globe-sphere">
+                            <div class="globe-map"></div>
+                        </div>
+                    </div>
+                    <div class="widget-label" id="text-globe-hint">Xem Vị Trí</div>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <a class="btn-about" onclick="openLegacyModal()" style="cursor: pointer;">
+                    <i data-lucide="info" style="width: 14px; height: 14px;"></i>
+                    <span id="text-about">About Acme Marine</span>
+                </a>
+
+                <div class="user-info">
+                    <div class="user-info-row">
+                        <i data-lucide="user" style="width: 12px; height: 12px; color: var(--cyan-400);"></i>
+                        <span id="text-author" class="author-highlight">Author: Demo Admin</span>
+                        <span style="opacity: 0.3; margin: 0 4px;">|</span>
+                        <span id="text-dept" class="dept-badge">Technical Dept.</span>
+                    </div>
+                    <div class="user-info-row">
+                        <i data-lucide="mail" style="width: 12px; height: 12px;"></i>
+                        <span class="email-link" onclick="copyEmail(event, 'demo.admin@example.com')">demo.admin@example.com</span>
+                    </div>
+                    <!-- THÊM NÚT GỬI PHẢN HỒI -->
+                    <div class="user-info-row mt-1">
+                        <button onclick="openFeedbackModal()" class="flex items-center gap-1.5 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm transition-all border border-cyan-300">
+                            <i data-lucide="message-square-plus" style="width: 12px; height: 12px;"></i>
+                            <span id="text-btn-feedback">Gửi Phản Hồi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="setLanguage('vi')">VI</button>
+                    <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="setLanguage('tr')">TR</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- THANH THÔNG BÁO NỘI BỘ: lưu trong Postgres, quản trị M365 chỉnh ngay trên trang (js/portal-admin.js), tự ẩn khi không có tin -->
+        <div class="announce-bar" id="announce-bar">
+            <div class="announce-text-wrap">
+                <span class="announce-text" id="announce-text"></span>
+            </div>
+            <span class="announce-count" id="announce-count"></span>
+        </div>
+
+        <div class="middle-content-wrapper">
+
+            <!-- Main Hero -->
+            <main class="hero-section">
+                <div class="subtitle-wrapper">
+                    <div class="subtitle-line" style="background: linear-gradient(to right, transparent, var(--cyan-500));"></div>
+                    <h2 class="subtitle" id="text-subtitle">Trải nghiệm Hàng hải Tích hợp AI</h2>
+                    <div class="subtitle-line" style="background: linear-gradient(to left, transparent, var(--cyan-500));"></div>
+                </div>
+                <h1 class="title">
+                    <span id="text-title-1">Sinh ra cho những Thủy thủ Đích thực.</span><br />
+                    <span class="title-gradient" id="text-title-2">Vận hành bằng Trí tuệ Nhân tạo.</span>
+                </h1>
+                <p class="desc" id="text-desc">
+                    Một nền tảng thông minh kết nối con người, kiến thức và vận hành trong mọi trải nghiệm cùng Acme Marine.
+                </p>
+            </main>
+
+            <!-- Portals Interactive Section -->
+            <section class="portals-section">
+                <div class="section-header">
+                    <div class="dot-indicator"></div>
+                    <h3 class="section-title" id="text-choose-portal">Chọn Cổng Thông Tin</h3>
+                    <div class="dot-indicator"></div>
+                </div>
+
+                <div class="cards-container" id="portals-container">
+
+                    <!-- CON TÀU CHẠY BÊN NGOÀI ĐÃ ĐƯỢC PHỤC HỒI LẠI (BOAT 2D -> ẢNH THỰC TẾ) -->
+                    <div class="global-ship-wrapper" id="global-ship">
+                        <div class="boat-2d-container" id="ship-model" data-scale="1">
+                            <div class="boat-bobbing">
+                                <!-- Hiệu ứng sóng/bọt nước dưới hai thân tàu Catamaran -->
+                                <div class="b-wake"></div>
+                                <div class="b-wake-2"></div>
+                                <!-- Ảnh tàu Catamaran thực tế đã tách nền trắng -->
+                                <img src="acme_catamaran_real.png" alt="Acme Marine Catamaran" class="real-boat-img" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nơi các card sẽ được sinh ra từ Javascript -->
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="quote-container">
+                <span class="quote-mark">"</span>
+                <p class="quote-text">
+                    <span id="text-quote-1">Thiết kế bởi thủy thủ.</span><br />
+                    <span id="text-quote-2">Chế tạo chuẩn xác.</span><br />
+                    <span class="quote-highlight" id="text-quote-3">Vận hành bằng trí tuệ.</span>
+                </p>
+            </div>
+
+            <div class="footer-features" id="footer-features-container">
+                <!-- Javascript sẽ tự động sinh HTML kèm bảng chọn Mạng xã hội vào đây -->
+            </div>
+        </footer>
+    </div>
+
+    <!-- MAP MODAL -->
+    <div class="custom-modal-overlay" id="map-modal" onclick="if(event.target === this) closeMapModal()">
+        <div class="custom-modal-box">
+            <button class="close-map-btn" onclick="closeMapModal()">
+                <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+            </button>
+
+            <!-- HEADER CỦA BẢN ĐỒ -->
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; width: 100%; padding-right: 40px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i data-lucide="map-pin" style="color: var(--cyan-400);"></i>
+                    <div>
+                        <h3 class="modal-title" id="map-modal-title" style="margin-bottom: 0; text-align: left; font-size: 1.1rem;">Acme Marine · Site A</h3>
+                        <p class="modal-desc" id="map-modal-desc" style="margin-bottom: 0; text-align: left; font-size: 0.8rem;">Cơ sở sản xuất & lắp ráp</p>
+                    </div>
+                </div>
+
+                <!-- NÚT GẠT CHỌN VỊ TRÍ -->
+                <div class="location-switch">
+                    <button class="loc-btn active" id="btn-loc-vn" onclick="changeMapLocation('vn')">Cơ sở A</button>
+                    <button class="loc-btn" id="btn-loc-tr" onclick="changeMapLocation('tr')">Cơ sở B</button>
+                </div>
+            </div>
+
+            <!-- BỌC MAP VÀ MÁY BAY VÀO CHUNG 1 KHUNG -->
+            <div style="position: relative; flex-grow: 1; width: 100%; margin-top: 1rem; border-radius: 1rem; overflow: hidden; border: 1px solid var(--cyan-800);">
+                <div id="map-container" style="width: 100%; height: 100%; background: #000;"></div>
+
+                <!-- MÁY BAY THEO DÕI CAMERA (TRACKING PLANE DÀNH RIÊNG CHO BẢN ĐỒ) -->
+                <div id="tracking-plane">
+                    <div class="plane-2d-container" id="map-plane-model">
+                        <div class="plane-bobbing">
+                            <!-- Icon chuẩn xác xoay mũi ngang sang Phải -->
+                            <i data-lucide="plane" class="vehicle-icon"></i>
+                            <div class="vehicle-trail"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DEALER MODAL (TÌM ĐẠI LÝ) -->
+    <div class="custom-modal-overlay" id="dealer-modal" onclick="if(event.target === this) closeDealerModal()">
+        <div class="custom-modal-box" style="max-width: 1000px; height: 85vh; display: flex; flex-direction: column; padding: 1.5rem; background: rgba(2, 8, 19, 0.95);">
+            <button class="close-map-btn" onclick="closeDealerModal()">
+                <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+            </button>
+
+            <!-- HEADER CỦA CỬA SỔ -->
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                <i data-lucide="compass" style="color: var(--cyan-400);"></i>
+                <h3 class="modal-title" id="text-dealer-title" style="margin-bottom: 0; text-align: left; font-size: 1.1rem;">Tìm Đại Lý</h3>
+            </div>
+
+            <!-- KHUNG NHÚNG TRANG WEB GỐC (IFRAME) -->
+            <div style="position: relative; flex-grow: 1; width: 100%; border-radius: 1rem; overflow: hidden; border: 1px solid var(--cyan-800); background: #fff;">
+                <iframe src="dealers.html" style="width: 100%; height: 100%; border: none;" title="Find a Dealer"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEGACY MODAL: EVOLUTION OF ACME MARINE (1982 -> NAY) -->
+    <div class="custom-modal-overlay" id="legacy-modal" onclick="if(event.target === this) closeLegacyModal()">
+        <div class="custom-modal-box">
+            <button class="close-map-btn" onclick="closeLegacyModal()">
+                <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+            </button>
+
+            <div class="legacy-header">
+                <h3>
+                    <i data-lucide="history" style="color: var(--cyan-400); width: 22px; height: 22px;"></i>
+                    <span id="text-legacy-title">Hành Trình Phát Triển Acme Marine</span>
+                </h3>
+                <span class="legacy-since" id="text-legacy-since">Since 1982</span>
+            </div>
+
+            <!-- Thanh tiến trình auto-play của slide hiện tại -->
+            <div class="legacy-progress"><div class="legacy-progress-bar" id="legacy-progress-bar"></div></div>
+
+            <div class="legacy-body">
+                <div class="legacy-card" id="legacy-card">
+                    <h4 id="legacy-slide-title"></h4>
+                    <p id="legacy-slide-desc"></p>
+                </div>
+                <div class="legacy-visual" id="legacy-visual">
+                    <div class="legacy-visual-img" id="legacy-visual-img"></div>
+                    <div class="v-content">
+                        <div class="icon-circle lg"><i id="legacy-slide-icon" data-lucide="anchor" class="icon-active"></i></div>
+                        <div class="legacy-year-big" id="legacy-slide-year">1982</div>
+                    </div>
+                    <div class="legacy-visual-wave"></div>
+                </div>
+            </div>
+
+            <div class="legacy-controls">
+                <div class="legacy-counter">
+                    <span id="text-legacy-timeline">Dòng thời gian</span>
+                    <span style="opacity:0.3">|</span>
+                    <b id="legacy-counter-num">1/1</b>
+                </div>
+                <a class="legacy-website-link" href="https://example.org/about-us/" target="_blank" rel="noopener noreferrer">
+                    <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+                    <span id="text-legacy-website">Xem website chính thức</span>
+                </a>
+                <div class="legacy-nav">
+                    <button class="legacy-nav-btn" onclick="legacyNav(-1)"><i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i></button>
+                    <button class="legacy-nav-btn" onclick="legacyNav(1)"><i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></button>
+                </div>
+            </div>
+
+            <!-- Dải timeline chấm năm, tự trượt theo slide -->
+            <div class="legacy-track-wrap" id="legacy-track-wrap">
+                <div class="legacy-track" id="legacy-track"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="custom-modal-overlay" id="login-modal" onclick="if(event.target === this) closeLoginModal()">
+        <div class="custom-modal-box">
+            <div class="modal-icon-wrapper">
+                <i data-lucide="lock" style="width: 2rem; height: 2rem;"></i>
+            </div>
+            <h3 class="modal-title" id="modal-title-text">Yêu Cầu Đăng Nhập</h3>
+            <p class="modal-desc" id="modal-desc-text">Cổng Dịch Vụ Khách Hàng chứa dữ liệu bảo mật. Vui lòng đăng nhập bằng tài khoản Acme Marine để tiếp tục.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeLoginModal()" id="modal-btn-cancel">Hủy</button>
+                <button class="btn-primary" onclick="redirectToLogin()" id="modal-btn-login">Đăng Nhập</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div class="custom-modal-overlay" id="feedback-modal" onclick="if(event.target === this) closeFeedbackModal()">
+        <div class="custom-modal-box" style="max-width: 450px; background: rgba(2, 8, 19, 0.95); text-align: left; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem; margin-bottom: 1rem;">
+                <h3 class="modal-title" style="margin-bottom: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; color: var(--cyan-400);">
+                    <i data-lucide="send" style="width: 20px; height: 20px;"></i>
+                    <span id="text-fb-title">Gửi Yêu Cầu & Phản Hồi</span>
+                </h3>
+                <button onclick="closeFeedbackModal()" style="background: transparent; border: none; color: var(--text-gray-400); cursor: pointer;"><i data-lucide="x" style="width: 20px; height: 20px;"></i></button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div>
+                    <label id="text-fb-type" style="display: block; font-size: 0.75rem; color: var(--text-gray-300); margin-bottom: 0.5rem; font-weight: 600;">Loại yêu cầu</label>
+                    <select id="feedbackType" style="width: 100%; padding: 0.6rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: rgba(255,255,255,0.05); color: white; outline: none; font-size: 0.875rem;">
+                        <option value="Feedback" id="fb-opt-feedback" style="color: black;">Feedback (Góp ý)</option>
+                        <option value="Report Issue" id="fb-opt-issue" style="color: black;">Report Issue (Báo cáo lỗi)</option>
+                        <option value="Other" id="fb-opt-other" style="color: black;">Other (Khác)</option>
+                    </select>
+                </div>
+                <div>
+                    <label id="text-fb-email" style="display: block; font-size: 0.75rem; color: var(--text-gray-300); margin-bottom: 0.5rem; font-weight: 600;">Email của bạn</label>
+                    <input type="email" id="emailInput" placeholder="VD: name@example.com" style="width: 100%; padding: 0.6rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: rgba(255,255,255,0.05); color: white; outline: none; font-size: 0.875rem;">
+                </div>
+                <div>
+                    <label id="text-fb-desc" style="display: block; font-size: 0.75rem; color: var(--text-gray-300); margin-bottom: 0.5rem; font-weight: 600;">Nội dung chi tiết</label>
+                    <textarea id="feedbackInput" placeholder="Mô tả chi tiết vấn đề của bạn..." style="width: 100%; padding: 0.6rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: rgba(255,255,255,0.05); color: white; outline: none; font-size: 0.875rem; height: 100px; resize: none;"></textarea>
+                </div>
+
+                <!-- ẢNH ĐÍNH KÈM: chọn nhiều ảnh, nén Full HD tại trình duyệt, click preview để phóng to -->
+                <div>
+                    <label id="text-fb-attach" style="display: block; font-size: 0.75rem; color: var(--text-gray-300); margin-bottom: 0.5rem; font-weight: 600;">Ảnh đính kèm (tối đa 5)</label>
+                    <div class="image-preview-list" id="image-preview-list">
+                        <button type="button" class="btn-add-image" id="btn-add-image" onclick="document.getElementById('imageInput').click()">
+                            <i data-lucide="image-plus" style="width: 20px; height: 20px;"></i>
+                            <span id="text-fb-attach-btn">Thêm ảnh</span>
+                        </button>
+                    </div>
+                    <div class="attach-hint" id="text-fb-attach-hint">Ảnh tự động nén về Full HD (1920px) trước khi gửi. Click ảnh để xem lớn.</div>
+                    <input type="file" id="imageInput" accept="image/*" multiple style="display: none;" onchange="handleImageSelect(event)">
+                </div>
+
+                <button id="btn-submit-fb" onclick="submitFeedbackForm()" class="btn-primary" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 0.5rem;">
+                    <i data-lucide="check-circle" style="width: 16px; height: 16px;"></i>
+                    <span id="text-fb-btn">Gửi Đi</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX PHÓNG TO ẢNH ĐÍNH KÈM -->
+    <div id="lightbox-modal" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Preview" />
+    </div>
+
+    <div class="toast-msg" id="toast-msg">
+        <i data-lucide="check-circle" style="width: 16px; height: 16px;"></i>
+        <span id="toast-text">Đã copy email!</span>
+    </div>
+
+    <script src="js/i18n-translations.js"></script>
+    <script src="js/i18n-tr.js"></script>
+    <script src="js/tracking-render-core.js"></script>
+    <script src="js/announcements-status.js"></script>
+    <script src="js/clock-visits.js"></script>
+    <script src="js/feedback-modal.js"></script>
+    <script src="js/map-modal.js"></script>
+    <script src="js/legacy-modal.js"></script>
+    <script src="js/dealer-modal.js"></script>
+    <script src="js/i18n-portal-ai.js"></script>
+    <script src="js/portal-chat.js"></script>
+    <script src="js/portal-admin.js"></script>
+</body>
+</html>
